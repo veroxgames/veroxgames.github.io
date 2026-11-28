@@ -4304,7 +4304,8 @@ function viewOwner() {
     .map(([v, l]) => `<button data-act="owner:${g}add:${v}">${label} ${l}</button>`).join("")}</div>`;
   const tabs = subtabsHtml([["bal", "💰 Balans"], ["promo", "🎫 Promokod"], ["vex", "🪙 VEX"], ["ban", "🚫 Bloklash"], ["players", "👥 O'yinchilar"]], tab, "owner:tab");
   const head = `<section class="panel help"><h2>👑 Ega paneli</h2>
-    <p class="hint">Faqat siz ko'rasiz. Bu ko'rinish Telegram ID bo'yicha; haqiqiy himoya uchun Firebase Authentication kerak.</p>${tabs}</section>`;
+    <p class="hint">Faqat siz ko'rasiz. Bu ko'rinish Telegram ID bo'yicha; haqiqiy himoya uchun Firebase Authentication kerak.</p>
+    <p class="hint">Hozirgi Firebase uid: <code>${FB_AUTH && FB_AUTH.uid ? esc(FB_AUTH.uid) : "yo'q (kirilmagan)"}</code> · ega uid: ${FB_AUTH && FB_AUTH.uid === OWNER_UID ? "mos ✅" : "mos emas ❌"}</p>${tabs}</section>`;
   let body;
   if (tab === "bal") {
     body = `<section class="panel"><h3>☕ Kafe balansi: ${fmt(S.cafe.money)}</h3>${bal("c", "☕")}
@@ -4415,6 +4416,7 @@ async function dbCheck() {
 async function ownerPutPromo(game, code, body, label) {
   if (!FIREBASE_URL) return toast("Firebase ulanmagan", "bad");
   if (!FB_AUTH || !FB_AUTH.idToken) return toast("Ega sifatida Firebase'ga kirilmagan. Hisob bo'limida ega hisobi bilan kiring", "bad");
+  if (FB_AUTH.uid !== OWNER_UID) return toast("Hozirgi Firebase uid: " + FB_AUTH.uid + " — ega uid emas. Ega hisobi bilan kiring", "bad");
   await loadPromoCatalog();
   if (PROMO_CAT[game] && PROMO_CAT[game][code]) return toast("Bu kod allaqachon mavjud", "bad");
   try {
