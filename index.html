@@ -4058,9 +4058,12 @@ function applyRemote(g, rev) {
 }
 
 function fetchT(url, opts) {
+  const o = Object.assign({}, opts || {});
+  const ms = o.timeout || 6000;
+  delete o.timeout;
   const ac = new AbortController();
-  const t = setTimeout(() => ac.abort(), 6000);
-  return fetch(url, Object.assign({ signal: ac.signal, cache: "no-store" }, opts || {})).finally(() => clearTimeout(t));
+  const t = setTimeout(() => ac.abort(), ms);
+  return fetch(url, Object.assign({ signal: ac.signal, cache: "no-store" }, o)).finally(() => clearTimeout(t));
 }
 
 async function syncPull() {
@@ -4313,7 +4316,7 @@ function viewOwner() {
       <div class="field"><input class="input" type="number" inputmode="numeric" data-draft="ownMax" placeholder="Necha marta ishlaydi (0 = cheksiz)" value="${esc(d.ownMax || "")}"></div>
       <div class="field"><input class="input" type="number" inputmode="numeric" data-draft="ownDays" placeholder="Necha kun amal qiladi (0 = cheksiz)" value="${esc(d.ownDays || "")}"></div>
       <div class="field"><input class="input" type="number" inputmode="numeric" data-draft="ownVex" placeholder="Qo'shimcha VEX (ixtiyoriy, bo'sh = yo'q)" value="${esc(d.ownVex || "")}"></div>
-      <div class="seg"><button data-act="owner:promo:cafe">☕ Kafe uchun yaratish</button><button data-act="owner:promo:club">🎮 Club uchun yaratish</button></div></section>`;
+      <div class="seg"><button data-act="owner:promo:cafe">☕ Kafe uchun yaratish</button><button data-act="owner:promo:club">🎮 Club uchun yaratish</button><button data-act="owner:dbcheck">🔌 Ulanishni tekshirish</button></div></section>`;
   } else if (tab === "vex") {
     body = `<section class="panel"><h3>🪙 VEX promokod yaratish</h3>
       <p class="hint">Bu kod VEX tokenini beradi. Mukofot VEX da hisoblanadi.</p>
@@ -4321,7 +4324,7 @@ function viewOwner() {
       <div class="field"><input class="input" type="number" inputmode="numeric" data-draft="vxReward" placeholder="VEX miqdori (masalan: 50)" value="${esc(d.vxReward || "")}"></div>
       <div class="field"><input class="input" type="number" inputmode="numeric" data-draft="vxMax" placeholder="Necha marta ishlaydi (0 = cheksiz)" value="${esc(d.vxMax || "")}"></div>
       <div class="field"><input class="input" type="number" inputmode="numeric" data-draft="vxDays" placeholder="Necha kun amal qiladi (0 = cheksiz)" value="${esc(d.vxDays || "")}"></div>
-      <div class="seg"><button data-act="owner:vexpromo">🪙 VEX promokod yaratish</button></div></section>`;
+      <div class="seg"><button data-act="owner:vexpromo">🪙 VEX promokod yaratish</button><button data-act="owner:dbcheck">🔌 Ulanishni tekshirish</button></div></section>`;
   } else if (tab === "ban") {
     body = banAdminBlock();
   } else {
@@ -4333,6 +4336,7 @@ function viewOwner() {
 async function ownerAct(a, b) {
   if (!isOwner()) return;
   if (a === "tab") { ui.ownTab = b; render(); return; }
+  if (a === "dbcheck") return dbCheck();
   if (a === "ban") return ownerBan(b);
   if (a === "quick") { ui.draft.ownBanLogin = b; return ownerBan("add"); }
   if (a === "list") {
@@ -4374,14 +4378,47 @@ async function ownerAct(a, b) {
 }
 
 // Promokodni Firebase katalogiga yozadi (kafe / club / vex). Kod mavjud bo'lsa yozmaydi.
+// Firebase'ga yozish: tarmoq xatosida qayta urinadi, 401/403 da tokenni yangilab bir marta qayta urinadi
+async function dbWrite(path, body) {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await fbEnsure();
+      const r = await fetchT(fbUrl(path), { method: "PUT", body: JSON.stringify(body), timeout: 15000 });
+      if ((r.status === 401 || r.status === 403) && attempt === 0 && FB_AUTH && FB_AUTH.refreshToken) {
+        if (await fbRefresh()) continue;
+      }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r;
+    } catch (e) {
+      lastErr = e;
+      if (/HTTP/.test(String((e && e.message) || ""))) break;   // server javob berdi: qayta urinmaymiz
+      await new Promise((res) => setTimeout(res, 800 * (attempt + 1)));
+    }
+  }
+  throw lastErr;
+}
+
+// Firebase ulanishini tekshiradi va haqiqiy natijani ko'rsatadi
+async function dbCheck() {
+  if (!FIREBASE_URL) return toast("Firebase manzili sozlanmagan", "bad");
+  const t0 = Date.now();
+  try {
+    const r = await fetchT(fbUrl("/promo.json?shallow=true"), { timeout: 8000 });
+    if (r.ok) return toast(`✅ Firebase ulangan (${Date.now() - t0} ms, HTTP ${r.status})`, "good");
+    return toast(`⚠️ Firebase javobi: HTTP ${r.status}${(r.status === 401 || r.status === 403) ? " — hisob yoki qoida muammosi" : ""}`, "bad");
+  } catch (e) {
+    return toast(`❌ Ulanib bo'lmadi (${e && e.name ? e.name : "xato"}): internet, VPN yoki blok`, "bad");
+  }
+}
+
 async function ownerPutPromo(game, code, body, label) {
   if (!FIREBASE_URL) return toast("Firebase ulanmagan", "bad");
   if (!FB_AUTH || !FB_AUTH.idToken) return toast("Ega sifatida Firebase'ga kirilmagan. Hisob bo'limida ega hisobi bilan kiring", "bad");
   await loadPromoCatalog();
   if (PROMO_CAT[game] && PROMO_CAT[game][code]) return toast("Bu kod allaqachon mavjud", "bad");
   try {
-    const r = await fetchT(fbUrl(`/promo/${game}/${code}.json`), { method: "PUT", body: JSON.stringify(body) });
-    if (!r.ok) throw new Error("http " + r.status);
+    await dbWrite(`/promo/${game}/${code}.json`, body);
     await loadPromoCatalog();
     return toast(`🎫 ${code} (${label}) yaratildi`, "good");
   } catch (e) {
@@ -5025,9 +5062,10 @@ const PROMO_NET_MSG = "❌ Internet bilan aloqa yo'q. Qayta urinib ko'ring";
 // Xatoning haqiqiy sababini aytadi: ruxsat (401/403), server vaqti, yoki internet
 function netMsg(e) {
   const m = String((e && e.message) || "");
-  if (/HTTP (401|403)/.test(m)) return "❌ Ruxsat yo'q: bu amal uchun Firebase'ga hisob bilan kirilmagan yoki qoida ruxsat bermadi. Hisob bo'limidan kiring";
+  if (/HTTP (401|403)/i.test(m)) return "❌ Ruxsat yo'q (" + m.match(/\d{3}/)[0] + "): Firebase qoidasi bu amalni rad etdi. Ega paneli uchun ega hisobi bilan kiring";
   if (e && e.name === "AbortError") return "❌ Server javob bermadi (vaqt tugadi). Qayta urinib ko'ring";
-  if (/HTTP \d+/.test(m)) return "❌ Server xatosi: " + m.match(/HTTP \d+/)[0];
+  if (/HTTP \d+/i.test(m)) return "❌ Server xatosi: " + m.match(/HTTP \d+/i)[0];
+  if (e && e.name === "TypeError") return "❌ Firebase serveriga ulanib bo'lmadi (internet, VPN yoki blok). Ega paneli → Promokod → «🔌 Ulanishni tekshirish»";
   return PROMO_NET_MSG;
 }
 let PROMO_CAT = { cafe: {}, club: {} };
