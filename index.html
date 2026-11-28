@@ -2408,6 +2408,7 @@ async function loadPromoCatalog() {
     PROMO_CAT = {
       cafe: d.cafe && typeof d.cafe === "object" ? d.cafe : {},
       club: d.club && typeof d.club === "object" ? d.club : {},
+      vex: d.vex && typeof d.vex === "object" ? d.vex : {},
     };
     return true;
   } catch (e) { return false; }
@@ -4921,7 +4922,7 @@ function uzLatin(str) {
 
 function uzFixText(n) {
   const tag = n.parentNode && n.parentNode.tagName;
-  if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") return;
+  if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "CODE") return;  // <code> (uid, kodlar) o'zgarmaydi
   const v = n.nodeValue;
   const t = LANG === "uz" ? uzLatin(v) : trUI(v);
   if (t !== v) n.nodeValue = t;
