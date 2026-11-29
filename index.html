@@ -196,7 +196,7 @@
   .bar{position:relative}
   .bar i{position:relative;overflow:hidden}
   .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-100%);animation:shim 1.8s linear infinite}
-  .eyebrow{animation:glow 3s ease-in-out infinite}
+  .eyebrow{}
   .hero-home h1 span{display:inline-block;animation:floaty 3.5s ease-in-out infinite}
   .gc-ico{display:inline-block;animation:floaty 3.2s ease-in-out infinite}
   .spinning{animation:pulse 1s infinite,spinwob .8s ease-in-out infinite}
@@ -258,7 +258,7 @@
   body.club-mode .fx-bg{background:radial-gradient(ellipse at 50% 0%,rgba(34,211,238,.18),transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(168,85,247,.18),transparent 55%),#070b16}
   .fx-grid{position:absolute;left:-50%;right:-50%;bottom:-6%;height:62%;opacity:0;transition:opacity .6s ease;
     background-image:linear-gradient(rgba(34,211,238,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.28) 1px,transparent 1px);
-    background-size:48px 48px;transform:perspective(380px) rotateX(62deg);animation:fxgrid 3.2s linear infinite}
+    background-size:48px 48px;transform:perspective(380px) rotateX(62deg)}
   body.club-mode .fx-grid{opacity:1}
   @keyframes fxgrid{from{background-position:0 0}to{background-position:0 48px}}
   .fx-p{position:absolute;bottom:-24px;border-radius:50%;opacity:0;animation:fxup var(--d) linear var(--dl) infinite}
@@ -361,14 +361,15 @@
 
   /* ===== v22: yorqin ranglar, gradientlar va animatsiyalar ===== */
   :root{--vx1:#ff4d8d;--vx2:#8b5cf6;--vx3:#22d3ee;--vx4:#facc15;--vx5:#34d399}
-  body::before{content:"";position:fixed;inset:-25%;background:conic-gradient(from 0deg,#ff4d8d,#8b5cf6,#22d3ee,#facc15,#34d399,#ff4d8d);opacity:.09;filter:blur(70px);animation:vxSpin 45s linear infinite;z-index:-1;pointer-events:none}
+  body::before{content:"";position:fixed;inset:-25%;background:conic-gradient(from 0deg,#ff4d8d,#8b5cf6,#22d3ee,#facc15,#34d399,#ff4d8d);opacity:.07;z-index:-1;pointer-events:none}
   @keyframes vxSpin{to{transform:rotate(360deg)}}
   @keyframes vxGrad{0%{background-position:0% 50%}100%{background-position:300% 50%}}
   @keyframes vxFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   @keyframes vxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   @keyframes vxGlow{0%,100%{box-shadow:0 0 12px rgba(255,77,141,.35)}50%{box-shadow:0 0 26px rgba(139,92,246,.7)}}
-  h1,h2{background:linear-gradient(90deg,#ffd166,#ff4d8d,#8b5cf6,#22d3ee,#ffd166);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vxGrad 9s linear infinite}
-  .panel{border:1px solid transparent;background:linear-gradient(#170f26,#170f26) padding-box,linear-gradient(135deg,var(--vx1),var(--vx2),var(--vx3)) border-box;border-radius:18px;box-shadow:0 8px 30px rgba(139,92,246,.18);transition:transform .25s,box-shadow .25s;animation:vxFadeUp .5s ease both}
+  h1,h2{background:linear-gradient(90deg,#ffd166,#ff4d8d,#8b5cf6,#22d3ee,#ffd166);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .panel{border:1px solid transparent;background:linear-gradient(#170f26,#170f26) padding-box,linear-gradient(135deg,var(--vx1),var(--vx2),var(--vx3)) border-box;border-radius:18px;box-shadow:0 8px 30px rgba(139,92,246,.18);transition:transform .25s,box-shadow .25s}
+  .enter .panel{animation:vxFadeUp .5s ease both}
   .panel:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,77,141,.25)}
   .btn:not(.btn-gold):not(.btn-teal):not(.btn-ghost){position:relative;overflow:hidden;background:linear-gradient(135deg,var(--vx2),var(--vx1));color:#fff;border:0;box-shadow:0 6px 18px rgba(236,72,153,.35)}
   .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s;pointer-events:none}
@@ -382,7 +383,7 @@
   .tab:nth-child(3) .ic{filter:drop-shadow(0 0 4px #facc15)}
   .tab:nth-child(4) .ic{filter:drop-shadow(0 0 4px #22d3ee)}
   .tab:nth-child(5) .ic{filter:drop-shadow(0 0 4px #34d399)}
-  .tab.on{background:linear-gradient(135deg,#ffd166,var(--vx1),var(--vx2));color:#fff;box-shadow:0 0 18px rgba(255,77,141,.55);animation:vxGlow 2.4s ease-in-out infinite}
+  .tab.on{background:linear-gradient(135deg,#ffd166,var(--vx1),var(--vx2));color:#fff;box-shadow:0 0 18px rgba(255,77,141,.55)}
   .subtabs{display:flex;flex-wrap:wrap;gap:6px}
   .subtabs button{flex:1 1 auto;white-space:nowrap;background:rgba(255,255,255,.06);border:1px solid rgba(139,92,246,.35);color:#e2e8f0}
   .subtabs button.on{background:linear-gradient(135deg,var(--vx3),var(--vx2));color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(34,211,238,.5)}
@@ -394,7 +395,7 @@
   .home-tile:nth-child(3){background:linear-gradient(160deg,#be185d,#4a044e)!important;border-color:rgba(255,77,141,.6)!important}
   .ht-ico{display:inline-block;animation:vxBob 2.4s ease-in-out infinite;font-size:1.8rem}
   .ht-val{text-shadow:0 0 12px rgba(250,204,21,.35)}
-  .event-soon,.event-banner{background:linear-gradient(90deg,var(--vx1),#facc15,var(--vx3),var(--vx1));background-size:300% 100%;animation:vxGrad 6s linear infinite;color:#1b0b1f;font-weight:700;border-radius:14px;padding:10px 14px;margin:8px 0}
+  .event-soon,.event-banner{background:linear-gradient(90deg,var(--vx1),#facc15,var(--vx3),var(--vx1));background-size:300% 100%;color:#1b0b1f;font-weight:700;border-radius:14px;padding:10px 14px;margin:8px 0}
   .game-card{transition:transform .25s,box-shadow .25s}
   .game-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(255,77,141,.3)}
   .lb-row{transition:background .2s}
@@ -453,9 +454,56 @@
 .imp-banner small{display:block;font-weight:600;font-size:13px;margin-top:4px}
 @media (max-width:360px){.imp-board{gap:2px}}
 
-.gm-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(92vw,400px);aspect-ratio:1/1;margin:10px auto;border-radius:10px;overflow:hidden;border:2px solid #3b2f5c;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.gm-sq{border:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,36px);line-height:1;cursor:pointer;position:relative;background:#e8d9bd;min-height:0}
-.gm-sq.dk{background:#8a6a48}
+/* Shaxmat va shashka doskasi: aniq 8x8 katakchalar, yog'och ramka, realistik donalar */
+.gm-defs{position:absolute;width:0;height:0;overflow:hidden}
+.gm-frame{width:min(92vw,420px);margin:10px auto;padding:10px;box-sizing:border-box;border-radius:14px;background:linear-gradient(145deg,#a06a37,#4f2d13 60%,#2e1a0b);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
+.gm-board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;aspect-ratio:1/1;container-type:inline-size;overflow:hidden;border-radius:4px;box-shadow:0 0 0 2px #2b1808;user-select:none;-webkit-user-select:none}
+.gm-sq{position:relative;margin:0;padding:0;border:0;width:100%;height:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:0;overflow:visible;-webkit-tap-highlight-color:transparent}
+.gm-sq.lt{background:#f0d9b5}
+.gm-sq.dk{background:#b58863}
+.gm-board.drau .gm-sq.lt{background:#eadbb8}
+.gm-board.drau .gm-sq.dk{background:#6b4226}
+.gm-sq::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none}
+.gm-sq.last::before{background:rgba(255,226,89,.55)}
+.gm-sq.hintsq::before{background:rgba(59,130,246,.45)}
+.gm-sq.sel::before{background:rgba(120,200,90,.62)}
+.gm-sq.chk::before{background:radial-gradient(circle,rgba(239,68,68,1) 0%,rgba(239,68,68,.6) 42%,rgba(239,68,68,0) 72%)}
+.gm-sq.tgt::after,.gm-sq.cap::after{content:"";position:absolute;z-index:1;pointer-events:none}
+.gm-sq.tgt::after{width:30%;height:30%;border-radius:50%;background:rgba(20,30,20,.3)}
+.gm-sq.cap::after{inset:5%;border-radius:50%;border:max(3px,1.2cqw) solid rgba(20,30,20,.32)}
+.gm-sq .co{position:absolute;z-index:2;font-size:max(9px,2.3cqw);font-weight:700;line-height:1;pointer-events:none;font-style:normal}
+.gm-sq .co.rk{top:3px;left:4px}
+.gm-sq .co.fl{bottom:2px;right:4px}
+.lt .co{color:#b58863}
+.dk .co{color:#f0d9b5}
+.gm-board.drau .lt .co{color:#6b4226}
+.gm-board.drau .dk .co{color:#eadbb8}
+/* Shaxmat donalari */
+.gm-pc{position:relative;z-index:2;display:block;width:84%;height:84%;color:#fbf8f0;stroke:#2c2118;stroke-width:1.2;stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.42));pointer-events:none}
+.gm-pc.b{color:#2b2b30;stroke:#070707}
+/* Shashka donalari */
+.gm-disc{position:relative;z-index:2;width:76%;height:76%;border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 4px 6px rgba(0,0,0,.45),inset 0 -4px 0 rgba(0,0,0,.16)}
+.gm-disc.w{background:radial-gradient(circle at 36% 30%,#ffffff 0%,#f3eadb 42%,#c9bb9d 100%)}
+.gm-disc.b{background:radial-gradient(circle at 36% 30%,#6a6a72 0%,#2b2b30 48%,#0a0a0c 100%)}
+.gm-disc::before{content:"";position:absolute;inset:16%;border-radius:50%;border:2px solid rgba(0,0,0,.16)}
+.gm-disc.b::before{border-color:rgba(255,255,255,.12)}
+.gm-disc svg{position:relative;z-index:1;width:52%;height:52%;fill:#d4a017;stroke:#6b4a00;stroke-width:.7;stroke-linejoin:round}
+.gm-sq.must .gm-disc{box-shadow:0 0 0 3px #facc15,0 4px 6px rgba(0,0,0,.45)}
+/* Olingan donalar, yurishlar, tugmalar */
+.gm-capt{display:grid;gap:6px;margin:6px 0 4px;font-size:13px}
+.gm-cap{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:22px;color:var(--muted)}
+.gm-cap .lbl{margin-right:4px}
+.gm-cap b{color:var(--cream)}
+.gm-mini{width:20px;height:20px;display:inline-block;color:#fbf8f0;stroke:#2c2118;stroke-width:1.2}
+.gm-mini.b{color:#2b2b30;stroke:#070707}
+.gm-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.gm-moves{list-style:none;margin:6px 0 8px;padding:8px 10px;max-height:170px;overflow:auto;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.75;font-variant-numeric:tabular-nums}
+.gm-moves li{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px}
+.gm-moves .n{color:var(--muted)}
+.gm-promo{background:rgba(255,255,255,.04);border:1px solid var(--gold);border-radius:12px;padding:10px;margin:8px 0;text-align:center}
+.gm-prow{display:flex;gap:8px;justify-content:center;margin:6px 0 8px;flex-wrap:wrap}
+.gm-pbtn{width:64px;height:64px;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.gm-pbtn .gm-pc{width:100%;height:100%}
 .invite-banner{border:1px solid #facc15;background:rgba(250,204,21,.08);margin-bottom:10px}
 /* Dengiz jangi */
 .bs-board{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:100%;max-width:400px;margin:10px auto;padding:4px;border-radius:12px;background:#0a2538;border:2px solid #1d4f74;box-shadow:0 8px 24px rgba(0,0,0,.35);box-sizing:border-box}
@@ -476,11 +524,6 @@ button.bs-c:hover{background:rgba(56,140,190,.42)}
 .howto-list li{margin-bottom:8px}
 .howto-btn{width:100%}
 .howto-btn:disabled{opacity:.55;cursor:not-allowed}
-.gm-sq.sel{box-shadow:inset 0 0 0 3px #facc15}
-.gm-sq.chk{box-shadow:inset 0 0 0 3px #ef4444}
-.gm-sq.tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(34,197,94,.85)}
-.gm-sq .pw{color:#fff;text-shadow:0 0 2px #000,0 0 3px #000}
-.gm-sq .pb{color:#111}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -492,6 +535,7 @@ button.bs-c:hover{background:rgba(56,140,190,.42)}
     <nav class="tabs">
       <button class="tab" data-screen="home" data-act="go:home"><i class="ic">🏠</i> <span data-i18n="home">Bosh</span></button>
       <button class="tab" data-screen="play" data-act="go:play"><i class="ic">🎮</i> <span>O'ynash</span></button>
+      <button class="tab" data-screen="social" data-act="go:social"><i class="ic">👥</i> <span>Ijtimoiy</span></button>
       <button class="tab" data-screen="lb" data-act="go:lb"><i class="ic">🏆</i> <span data-i18n="lb">Reyting</span></button>
       
       <button class="tab" data-screen="acc" data-act="go:acc"><i class="ic">👤</i> <span>Profil</span></button>
@@ -2443,7 +2487,7 @@ function isAuto(game) { return !!(S[game] && S[game].auto) && autoUnlocked(game)
 
 function autoBox(game) {
   const n = autoCount(game);
-  if (!autoUnlocked(game)) return `<p class="hint mt">🔒 ${T("auto")}: ${GAME_NAME[game]} uchun ${AUTO_REF} ta do'st taklif qiling (hozir: ${n}/${AUTO_REF})</p>`;
+  if (!autoUnlocked(game)) return "";  // qulflangan holatda matn ko'rsatilmaydi
   const on = !!S[game].auto;
   return `<div class="mt">${btn("🤖 " + T("auto") + ": " + (on ? T("on") : T("off")), "auto:" + game, { small: true, cls: on ? "btn-gold" : "btn-ghost" })}</div>`;
 }
@@ -3639,6 +3683,19 @@ function syncTG() {
   } catch (e) { /* eski Telegram versiyasi */ }
 }
 
+// Ijtimoiy bo'lim: do'stlar, taklif havolasi va umumiy chat
+function onFriends() { return (ui.screen === "social" && (ui.socTab || "friends") === "friends") || ui.screen === "friends"; }
+function viewSocial() {
+  const acc = loadAccount();
+  const t = ui.socTab || "friends";
+  if (!acc) return `<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>👥 Ijtimoiy</h2><p>Do'stlar, taklif va chat uchun avval hisobga kiring.</p></section>
+    <section class="panel">${btn("👤 Profilga o'tish", "go:acc", { cls: "btn-gold", block: true })}</section>`;
+  const tabs = subtabsHtml([["friends", "👥 Do'stlar"], ["ref", "🎁 Taklif"], ["chat", "💬 Chat"]], t, "soc");
+  if (t === "ref") return `<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>🎁 Taklif</h2><p>Do'stlaringizni taklif qiling va mukofot oling.</p></section>${tabs}<section class="panel">${referralBlock(acc)}</section>`;
+  if (t === "chat") return `${tabs}${GCHAT.block()}`;
+  return `${tabs}${FR.view()}`;
+}
+
 function viewAccountMain() {
   const acc = loadAccount();
   if (acc) {
@@ -3648,8 +3705,6 @@ function viewAccountMain() {
       <p class="hint">Hisob bulutda saqlanadi. Boshqa telefon yoki brauzerda shu login va parol bilan kirsangiz o'yiningiz qaytadi.</p>
       ${kvHtml([["☕ Kafe kunlari", S.cafe.days], ["💰 Kafe balansi", fmt(S.cafe.money)],
         ["🎮 Club", S.club.open ? fmt(S.club.money) : "hali ochilmagan"]])}
-      <div class="mt">${btn("👥 Do'stlar", "go:friends", { cls: "btn-gold", block: true })}</div>
-      ${referralBlock(acc)}
       ${syncStatusHtml(acc)}
       ${errLine("logout")}
       <div class="mt">${btn("🚪 Hisobdan chiqish", "reg:reset", { cls: "btn-ghost", block: true })}</div>
@@ -3844,8 +3899,14 @@ function profileBlock() {
   // serverga yuborilishi kerak bo'lgan yangi o'yinchi
 function refReward(n) { return n >= CFG.REF_BONUS_FROM ? CFG.REF_BONUS : CFG.REF_BASE; }
 
+// Telegram Mini App havolasi: do'st Telegram ichida ochiladi (brauzerda emas).
+// BotFather'dagi bot username va Mini App qisqa nomini shu yerga yozing.
+const TG_BOT_USER = "";   // masalan: "veroxgames_bot" (@ belgisiz)
+const TG_APP_NAME = "";   // BotFather → Mini App → qisqa nom
+
 function refLink(game, login) {
-  return `${location.origin}${location.pathname}?game=${game}&ref=${encodeURIComponent(login)}`;
+  if (!TG_BOT_USER || !TG_APP_NAME) return "";
+  return `https://t.me/${TG_BOT_USER}/${TG_APP_NAME}?startapp=ref_${game}_${encodeURIComponent(login)}`;
 }
 
 function isTyping() { return !!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)); }
@@ -3853,6 +3914,13 @@ function isTyping() { return !!(document.activeElement && /^(INPUT|TEXTAREA)$/.t
 // Havola bo'yicha kelgan taklifni eslab qolamiz. Hisobi bor qurilmada taklif e'tiborga olinmaydi.
 function captureRef() {
   if (loadAccount()) return;
+  // 1) Mini App havolasi: start_param = ref_<o'yin>_<login>
+  try {
+    const sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || "";
+    const m = /^ref_(cafe|club)_([a-z0-9_]{3,20})$/.exec(sp);
+    if (m) { localStorage.setItem(REF_LINK_KEY, JSON.stringify({ game: m[1], ref: m[2] })); return; }
+  } catch (e) { /* xotira yopiq */ }
+  // 2) Eski brauzer havolasi (?ref=...) — moslik uchun
   const q = new URLSearchParams(location.search);
   const ref = (q.get("ref") || "").trim().toLowerCase();
   if (!LOGIN_OK.test(ref)) return;
@@ -3940,6 +4008,7 @@ function copyRef(game) {
   const acc = loadAccount();
   if (!acc) return;
   const url = refLink(game, acc.login);
+  if (!url) return toast("⚠️ Taklif havolasi hali sozlanmagan", "bad");
   const ok = () => toast("🔗 Havola nusxalandi", "good");
   const fallback = () => {
     const ta = document.createElement("textarea");
@@ -3982,6 +4051,7 @@ function shareRef(game) {
   const acc = loadAccount();
   if (!acc) return toast("Avval hisob yarating", "bad");
   const url = refLink(game, acc.login);
+  if (!url) return toast("⚠️ Taklif havolasi hali sozlanmagan", "bad");
   const text = "VEROX GAMES: kafe oching va o'ynang!";
   const link = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
   try {
@@ -4795,7 +4865,7 @@ function render() {
   else if (ui.screen === "shop") html = viewShop();
   else if (ui.screen === "roles") html = viewRoles();
   else if (ui.screen === "lb") html = viewLB();
-  else if (ui.screen === "friends") html = FR.view();
+  else if (ui.screen === "social" || ui.screen === "friends") html = viewSocial();
   else if (ui.screen === "gm") html = GM.view();
   else if (ui.screen === "battle") html = BS.view();
   else if (ui.screen === "mf") html = viewMafia();
@@ -4804,9 +4874,11 @@ function render() {
   if (isBanned()) html = viewBanned();
   html = LIVE.banner() + html;
   if (ui.spinning) html = `<div class="spinning">🎡 G'ildirak aylanmoqda...<br>🔄 🔄 🔄</div>` + html;
-  app.innerHTML = applySiteRepl(html);
+  const finalHtml = applySiteRepl(html);
+  const replaced = entering || finalHtml !== ui.lastHtml || !app.childNodes.length;
+  if (replaced) { ui.lastHtml = finalHtml; app.innerHTML = finalHtml; }
   ambient(ui.screen === "cafe" ? "cafe" : ui.screen === "club" ? "club" : "calm");
-  if (entering) {
+  if (entering && replaced) {
     ["panel,.game-card,.hero-home,.screen-head,.subtabs,.bar.small", "row,.ach-row,.kv>div,.seg button,.lines>div"].forEach((sel, g) => {
       let i = 0;
       app.querySelectorAll("." + sel).forEach((el) => { el.style.setProperty("--i", Math.min(i++, g ? 14 : 8)); });
@@ -4910,7 +4982,7 @@ function handleAct(act) {
     return;
   }
   switch (verb) {
-    case "go": if (a === "owner" && !isOwner()) break; ui.screen = a; ui.err = null; if (a === "acc") refreshReferrals(); if (a === "lb") fetchLB(); if (a === "mf") mfEnter(); if (a === "imp") IMP.enter(); if (a === "friends") FR.enter(); if (a === "chess" || a === "checkers") GM.open(a); if (a === "battle") BS.open(); if (HOWTO.has(a)) HOWTO.show(a); break;
+    case "go": if (a === "owner" && !isOwner()) break; ui.screen = a; ui.err = null; if (a === "acc") refreshReferrals(); if (a === "lb") fetchLB(); if (a === "mf") mfEnter(); if (a === "imp") IMP.enter(); if (a === "social" || a === "friends") { if (!ui.socTab) ui.socTab = "friends"; if (ui.socTab === "friends") FR.enter(); if (ui.socTab === "ref") refreshReferrals(); } if (a === "chess" || a === "checkers") GM.open(a); if (a === "battle") BS.open(); if (HOWTO.has(a)) HOWTO.show(a); break;
     case "owner": ownerAct(a, b); break;
     case "reg": if (a === "reset") resetAccount(); else doRegister(); break;
     case "signin": doSignIn(); break;
@@ -4933,6 +5005,7 @@ function handleAct(act) {
     case "fire": fireStaff(); break;
     case "setpol": setCafePolicy(a); break;
     case "dish": buyDish(a); break;
+    case "soc": ui.socTab = a; if (a === "friends") FR.enter(); if (a === "ref") refreshReferrals(); render(); break;
     case "fr": FR.act(a, b); break;
     case "gm": GM.act(a, b); break;
     case "bs": BS.act(a, b); break;
@@ -5381,7 +5454,7 @@ setTimeout(() => {
   try { const s = JSON.parse(localStorage.getItem(MF_KEY) || "null"); if (s && s.code) { MF.code = s.code; mfStartPoll(); mfRefresh(true); } } catch (e) { /* ignore */ }
 }, 2500);
 
-const NAV_OF = { cafe: "play", club: "play", mf: "play", imp: "play", friends: "acc", gm: "play", battle: "play", help: "acc", owner: "acc" };
+const NAV_OF = { cafe: "play", club: "play", mf: "play", imp: "play", friends: "social", social: "social", gm: "play", battle: "play", help: "acc", owner: "acc" };
 /* ===================== VEX TOKEN, O'YNASH HUBI, DO'KON, ROLLAR ===================== */
 // VEX — saytdagi o'yin tokeni. Manbalari: promokod va onlayn Mafia o'yinidagi natija. Narxlar shunga qarab belgilangan.
 const VEX_ITEMS = [
@@ -5605,7 +5678,7 @@ const FR = (() => {
     } catch (e) {
       ui.err = { k: "fr", msg: e instanceof FrErr ? e.message : "❌ " + netMsg(e) };
     }
-    if (ui.screen === "friends") render();
+    if (onFriends()) render();
   }
 
   // O'zining faolligini belgilaydi: do'stlar uni "onlayn" deb ko'radi
@@ -5619,7 +5692,7 @@ const FR = (() => {
     started = true;
     beat();
     setInterval(() => { if (!document.hidden) beat(); }, BEAT_MS);
-    setInterval(() => { if (ui.screen === "friends" && !busy && !isTyping() && !document.hidden) load(); }, REFRESH_MS);
+    setInterval(() => { if (onFriends() && !busy && !isTyping() && !document.hidden) load(); }, REFRESH_MS);
   }
 
   function enter() {
@@ -5718,7 +5791,7 @@ const FR = (() => {
       .map(([x, f]) => ({ x, f, on: now - (online[x] || 0) < ONLINE_MS }))
       .sort((p, q) => (Number(q.on) - Number(p.on)) || String(p.f.login).localeCompare(String(q.f.login)))
       .map(({ x, f, on }) => row(on ? "🟢" : "⚪", esc(f.login), "ID: " + esc(f.id) + " · " + (on ? "onlayn" : "oflayn"),
-        btn("🗑", "fr:remove:" + x, { small: true, cls: "btn-ghost" }))).join("");
+        (on ? [["♟️", "chess"], ["🏁", "checkers"], ["🚢", "battle"]].map(([ic, g]) => btn(ic, "live:invite:" + x + ":" + g, { small: true, cls: "btn-teal" })).join("") : "") + btn("🗑", "fr:remove:" + x, { small: true, cls: "btn-ghost" }))).join("");
     return `<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>👥 Do'stlar</h2>
         <p>Do'stlaringiz sizni ID orqali topadi.</p></section>
       <section class="panel"><h3>🆔 Sizning ID'ingiz</h3>
@@ -5745,11 +5818,14 @@ const CHESS = (() => {
   const DB = [[-1,-1],[-1,1],[1,-1],[1,1]];
   const DR = [[-1,0],[1,0],[0,-1],[0,1]];
   const VAL = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 0 };
+  const PROMO = ["Q", "R", "B", "N"];
+  const FILES = "abcdefgh";
   const sq = (r, c) => r * 8 + c;
   const rr = (s) => s >> 3;
   const cc = (s) => s & 7;
   const inb = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
   const opp = (col) => (col === "w" ? "b" : "w");
+  const sqName = (s) => FILES[cc(s)] + (8 - rr(s));
 
   function init() {
     const b = new Array(64).fill("");
@@ -5784,8 +5860,10 @@ const CHESS = (() => {
   function kingSq(b, col) { return b.indexOf(col + "K"); }
   function inCheck(b, col) { const k = kingSq(b, col); return k >= 0 && attacked(b, k, opp(col)); }
 
+  // Piyoda oxirgi qatorga yetsa — to'rt xil donaga aylanish mumkin (vazir, ruh, fil, ot)
   function addP(out, f, t, promo) {
-    if (promo) out.push({ f, t, pr: "Q" }); else out.push({ f, t });
+    if (promo) for (const pr of PROMO) out.push({ f, t, pr });
+    else out.push({ f, t });
   }
 
   // Qoida bo'yicha (shoh xavfsizligini hisobga olmasdan) barcha yurishlar
@@ -5858,8 +5936,10 @@ const CHESS = (() => {
     let c = st.c;
     if (p[1] === "K") c = c.replace(col === "w" ? /[KQ]/g : /[kq]/g, "");
     const rm = (s) => {
-      if (s === 0) c = c.replace("q", ""); if (s === 7) c = c.replace("k", "");
-      if (s === 56) c = c.replace("Q", ""); if (s === 63) c = c.replace("K", "");
+      if (s === 0) c = c.replace("q", "");
+      if (s === 7) c = c.replace("k", "");
+      if (s === 56) c = c.replace("Q", "");
+      if (s === 63) c = c.replace("K", "");
     };
     rm(m.f); rm(m.t);
     return { b, t: o, c, ep, hm };
@@ -5869,24 +5949,47 @@ const CHESS = (() => {
     return pseudo(st).filter((m) => !inCheck(apply(st, m).b, st.t));
   }
 
+  // Yetarli material yo'q: faqat shohlar, yoki shoh + bitta yengil dona
+  function insufficient(b) {
+    let minors = 0;
+    for (const p of b) {
+      if (!p || p[1] === "K") continue;
+      if (p[1] === "N" || p[1] === "B") { minors++; continue; }
+      return false;
+    }
+    return minors <= 1;
+  }
+
   function status(st) {
     if (legal(st).length === 0) {
       if (inCheck(st.b, st.t)) return { over: true, win: opp(st.t), why: "mate" };
       return { over: true, win: null, why: "stalemate" };
     }
+    if (insufficient(st.b)) return { over: true, win: null, why: "insuf" };
     if (st.hm >= 100) return { over: true, win: null, why: "fifty" };
     return { over: false, win: null, why: "" };
   }
 
+  // Pozitsion baho: markazni egallash, piyodalarning ilgarilashi, ot va filning markaziy joylashuvi
   function evalFor(st) {
     let v = 0;
     for (let s = 0; s < 64; s++) {
       const p = st.b[s];
       if (!p) continue;
-      const val = VAL[p[1]];
-      v += p[0] === "w" ? val : -val;
+      const col = p[0], k = p[1], r = rr(s), c = cc(s);
+      const cen = 3.5 - Math.max(Math.abs(r - 3.5), Math.abs(c - 3.5));   // 0 (burchak) .. 3 (markaz)
+      let val = VAL[k];
+      if (k === "P") val += (col === "w" ? 6 - r : r - 1) * 6 + cen * 4;
+      else if (k === "N" || k === "B") val += cen * 10;
+      v += col === "w" ? val : -val;
     }
     return st.t === "w" ? v : -v;
+  }
+
+  // Qidiruvni tezlashtirish: avval urishlar va promotsiyalar
+  function ordered(st, ms) {
+    const v = (m) => (st.b[m.t] ? VAL[st.b[m.t][1]] : 0) + (m.pr ? 800 : 0);
+    return ms.map((m) => [m, v(m)]).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
   }
 
   function search(st, depth, alpha, beta) {
@@ -5894,7 +5997,7 @@ const CHESS = (() => {
     if (!ms.length) return inCheck(st.b, st.t) ? -100000 - depth : 0;
     if (depth <= 0) return evalFor(st);
     let best = -Infinity;
-    for (const m of ms) {
+    for (const m of ordered(st, ms)) {
       const v = -search(apply(st, m), depth - 1, -beta, -alpha);
       if (v > best) best = v;
       if (v > alpha) alpha = v;
@@ -5909,17 +6012,47 @@ const CHESS = (() => {
     if (!ms.length) return null;
     if (rnd && Math.random() < rnd) return ms[Math.floor(Math.random() * ms.length)];
     let best = null, bv = -Infinity;
-    for (const m of ms.slice().sort(() => Math.random() - 0.5)) {
+    for (const m of ordered(st, ms.slice().sort(() => Math.random() - 0.5))) {
       const v = -search(apply(st, m), depth - 1, -Infinity, Infinity);
       if (v > bv) { bv = v; best = m; }
     }
     return best;
   }
 
+  // Yurishni algebraik yozuvda (SAN) qaytaradi: Nf3, exd5, O-O, e8=Q, Qh4#
+  function san(st, m) {
+    if (m.cs) {
+      var s = m.t > m.f ? "O-O" : "O-O-O";
+    } else {
+      const p = st.b[m.f], k = p[1];
+      const cap = !!st.b[m.t] || (k === "P" && m.t === st.ep);
+      s = k === "P" ? (cap ? FILES[cc(m.f)] : "") : k;
+      if (k !== "P") {
+        const amb = legal(st).filter((x) => x !== m && x.t === m.t && x.f !== m.f && st.b[x.f] === p);
+        if (amb.length) {
+          const sameFile = amb.some((x) => cc(x.f) === cc(m.f));
+          const sameRank = amb.some((x) => rr(x.f) === rr(m.f));
+          s += !sameFile ? FILES[cc(m.f)] : !sameRank ? String(8 - rr(m.f)) : sqName(m.f);
+        }
+      }
+      if (cap) s += "x";
+      s += sqName(m.t);
+      if (m.pr) s += "=" + m.pr;
+    }
+    const nx = apply(st, m);
+    if (inCheck(nx.b, nx.t)) s += legal(nx).length ? "+" : "#";
+    return s;
+  }
+
   return {
-    init, legal, apply, status, bestMove, inCheck: (st) => inCheck(st.b, st.t),
-    from: (m) => m.f, to: (m) => m.t, key: (m) => m.f + "-" + m.t,
-    matchKey: (legalMs, key) => legalMs.find((m) => m.f + "-" + m.t === key) || null,
+    init, legal, apply, status, bestMove, san,
+    inCheck: (st) => inCheck(st.b, st.t),
+    forced: () => new Set(),
+    path: (m) => [m.f, m.t],
+    from: (m) => m.f, to: (m) => m.t,
+    key: (m) => m.f + "-" + m.t + (m.pr || ""),
+    matchKey: (legalMs, key) => legalMs.find((m) => m.f + "-" + m.t + (m.pr || "") === key) || null,
+    posKey: (st) => st.b.join(",") + st.t + st.c + st.ep,
   };
 })();
 
@@ -5930,6 +6063,8 @@ const DRAUGHTS = (() => {
   const cc = (s) => s & 7;
   const sq = (r, c) => r * 8 + c;
   const inb = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+  const sqName = (s) => "abcdefgh"[cc(s)] + (8 - rr(s));
+  const HM_LIMIT = 60;                      // shuncha yarim yurish urish va oddiy dona yurishisiz durang
 
   function init() {
     const b = new Array(64).fill("");
@@ -5940,7 +6075,7 @@ const DRAUGHTS = (() => {
     return { b, t: "w", hm: 0 };
   }
 
-  // Dona (b[s]) uchun bitta sakrash variantlari. Olingan donalar taken to'plamida: ular joyida qoladi va qayta urib bo'lmaydi.
+  // Dona (b[pos]) uchun bitta sakrash variantlari. Olingan donalar taken to'plamida: ular joyida qoladi va qayta urib bo'lmaydi.
   function jumps(b, pos, piece, taken) {
     const r = rr(pos), c = cc(pos), col = piece.toLowerCase(), king = piece !== col;
     const res = [];
@@ -6004,10 +6139,12 @@ const DRAUGHTS = (() => {
     return out;
   }
 
-  // Majburiy urish: bo'lsa, faqat urish yurishlari ruxsat etiladi
+  // Majburiy urish: bo'lsa, faqat urish yurishlari; eng ko'p dona urgan yurish majburiy (maksimal urish qoidasi)
   function legal(st) {
     const caps = captures(st);
-    return caps.length ? caps : steps(st);
+    if (!caps.length) return steps(st);
+    const mx = Math.max(...caps.map((m) => m.caps.length));
+    return caps.filter((m) => m.caps.length === mx);
   }
 
   function apply(st, m) {
@@ -6017,15 +6154,15 @@ const DRAUGHTS = (() => {
     const manMoved = p === col;                 // oddiy dona (dama emas)
     b[start] = "";
     for (const cs of m.caps) b[cs] = "";
-    if (manMoved && rr(end) === (col === "w" ? 0 : 7)) p = col.toUpperCase();   // oxirgi qatorga yetsa — dama
+    if (manMoved && rr(end) === (col === "w" ? 0 : 7)) p = col.toUpperCase();   // oxirgi qatorga yetsa — dama (yurish oxirida)
     b[end] = p;
-    const hm = (m.caps.length || manMoved) ? 0 : st.hm + 1;   // urish yoki oddiy dona yurishi — hisobni nolga tushiradi
+    const hm = (m.caps.length || manMoved) ? 0 : st.hm + 1;
     return { b, t: opp, hm };
   }
 
   function status(st) {
     if (legal(st).length === 0) return { over: true, win: st.t === "w" ? "b" : "w", why: "noMoves" };
-    if (st.hm >= 60) return { over: true, win: null, why: "fifty" };
+    if (st.hm >= HM_LIMIT) return { over: true, win: null, why: "fifty" };
     return { over: false, win: null, why: "" };
   }
 
@@ -6035,8 +6172,10 @@ const DRAUGHTS = (() => {
       const p = st.b[s];
       if (!p) continue;
       const col = p.toLowerCase(), king = p !== col;
-      const adv = col === "w" ? 7 - rr(s) : rr(s);
-      const val = (king ? 160 : 100) + (king ? 0 : adv * 4);
+      const r = rr(s), c = cc(s);
+      const adv = col === "w" ? 7 - r : r;                 // oldinga yurish
+      const mid = c >= 2 && c <= 5 ? 3 : 0;                // markaziy ustunlar
+      const val = king ? 170 + mid : 100 + adv * 4 + mid;
       v += col === "w" ? val : -val;
     }
     return st.t === "w" ? v : -v;
@@ -6068,10 +6207,22 @@ const DRAUGHTS = (() => {
     return best;
   }
 
+  // Yozuv: c3-d4 (oddiy yurish), c3xe5xg7 (urish), =D — dama bo'ldi
+  function san(st, m) {
+    const p = st.b[m.path[0]];
+    let s = m.path.map(sqName).join(m.caps.length ? "x" : "-");
+    if (p === st.t && rr(m.path[m.path.length - 1]) === (st.t === "w" ? 0 : 7)) s += "=D";
+    return s;
+  }
+
   return {
-    init, legal, apply, status, bestMove,
-    from: (m) => m.path[0], to: (m) => m.path[m.path.length - 1], key: (m) => m.path.join("-"),
+    init, legal, apply, status, bestMove, san,
+    path: (m) => m.path,
+    from: (m) => m.path[0], to: (m) => m.path[m.path.length - 1],
+    key: (m) => m.path.join("-"),
     matchKey: (legalMs, key) => legalMs.find((m) => m.path.join("-") === key) || null,
+    forced: (st) => { const ms = legal(st); return new Set(ms.length && ms[0].caps.length ? ms.map((m) => m.path[0]) : []); },
+    posKey: (st) => st.b.join(",") + st.t,
   };
 })();
 
@@ -6083,10 +6234,22 @@ const GM = (() => {
     chess: [{ n: "Oson", d: 1, r: 0.35 }, { n: "O'rtacha", d: 2, r: 0.08 }, { n: "Qiyin", d: 3, r: 0 }],
     checkers: [{ n: "Oson", d: 2, r: 0.35 }, { n: "O'rtacha", d: 3, r: 0.08 }, { n: "Qiyin", d: 5, r: 0 }],
   };
-  const GLYPH = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
   const WIN_VEX = 30, DAILY_VEX = 150;     // onlayn g'alaba uchun VEX (kunlik limit bilan)
   const QUEUE_MS = 60000, POLL_MS = 1500;
-  const WHY = { mate: "mat", stalemate: "pat", fifty: "50 yurish qoidasi", noMoves: "yurish qolmadi", resign: "taslim" };
+  const WHY = { mate: "mat", stalemate: "pat", fifty: "50 yurish qoidasi", noMoves: "yurish qolmadi", resign: "taslim", repeat: "takroriy pozitsiya (3 marta)", insuf: "yetarli material yo'q" };
+  const WHY_CHECKERS = { fifty: "uzoq yurishsiz durang" };
+  const INIT_CHESS = { Q: 1, R: 2, B: 2, N: 2, P: 8 };
+  const CROWN = '<svg viewBox="0 0 24 24"><path d="M3 8 L7.5 12.5 L12 5 L16.5 12.5 L21 8 L19 18.5 H5 Z"/></svg>';
+  const BASE = "M9.5 33.5 H35.5 V36.5 Q35.5 39.5 32.5 39.5 H12.5 Q9.5 39.5 9.5 36.5 Z";
+  // Shaxmat donalari (45x45 koordinata). Rang CSS orqali currentColor bilan beriladi.
+  const SPRITE = `<svg class="gm-defs" aria-hidden="true"><defs>
+<g id="c-P" fill="currentColor" stroke-width="1.4"><circle cx="22.5" cy="15.5" r="4.8"/><path d="M17 33.5 C17 28.5 19.5 26 20.6 22.5 H24.4 C25.5 26 28 28.5 28 33.5 Z"/><rect x="15.5" y="21" width="14" height="2.6" rx="1.3"/><path d="${BASE}"/></g>
+<g id="c-R" fill="currentColor" stroke-width="1.4"><path d="M15 33.5 V18 H30 V33.5 Z"/><path d="M12 18 V10 H16.5 V13.5 H20.5 V10 H24.5 V13.5 H28.5 V10 H33 V18 Z"/><path d="${BASE}"/></g>
+<g id="c-B" fill="currentColor" stroke-width="1.4"><path d="M16 33.5 C16 29 18.5 26 22.5 22 C26.5 26 29 29 29 33.5 Z"/><path d="M22.5 7.5 C25.5 9.5 27 13 26 16.5 C25 18.5 24 19 22.5 19.5 C21 19 20 18.5 19 16.5 C18 13 19.5 9.5 22.5 7.5 Z"/><rect x="17.5" y="22" width="10" height="2.4" rx="1.2"/><path d="M20.6 14.2 L24.4 17" fill="none" stroke-width="1.6"/><path d="${BASE}"/></g>
+<g id="c-N" fill="currentColor" stroke-width="1.4"><path d="M15.5 33.5 L15 27.5 C14.2 24.5 12.8 22 13.8 18.8 C14.4 16.8 15.8 15.2 17.6 13.6 L15.6 11 C19.2 9.2 21.2 6.2 24.4 5.8 L28.2 8.4 C31 10.4 32.2 13.6 31.6 17.8 C31.2 21 30.6 24 31.4 27 L33.2 33.5 Z"/><circle cx="22.6" cy="13.8" r="1.5" fill="none" stroke-width="1.8"/><path d="${BASE}"/></g>
+<g id="c-Q" fill="currentColor" stroke-width="1.4"><path d="M14 33.5 L12.5 19 L17.4 25.2 L18.2 14 L22.5 22.3 L26.8 14 L27.6 25.2 L32.5 19 L31 33.5 Z"/><circle cx="12.5" cy="16.2" r="2.3"/><circle cx="18.2" cy="12.2" r="2.3"/><circle cx="22.5" cy="10.2" r="2.5"/><circle cx="26.8" cy="12.2" r="2.3"/><circle cx="32.5" cy="16.2" r="2.3"/><path d="${BASE}"/></g>
+<g id="c-K" fill="currentColor" stroke-width="1.4"><path d="M16 18.5 Q16 13 22.5 12.5 Q29 13 29 18.5 Z"/><rect x="13" y="18.5" width="19" height="3.5" rx="1.6"/><path d="M15.5 33.5 L16.5 22 H28.5 L29.5 33.5 Z"/><path d="M21 4 H24 V7 H27 V9.5 H24 V12.5 H21 V9.5 H18 V7 H21 Z"/><path d="${BASE}"/></g>
+</defs></svg>`;
 
   let G = null;                  // joriy o'yin holati
   const timers = {};
@@ -6121,10 +6284,19 @@ const GM = (() => {
     G.over = true; G.result = { win, why };
     if (G.mode === "online" && win === G.side) rewardWin();
   }
+
+  // Shu pozitsiya necha marta uchraganini sanaydi (joriy holat ham hisobga olinadi)
+  function posRepeats() {
+    const e = ENG[G.game], k = e.posKey(G.st);
+    let n = 1;
+    for (const h of G.hist) if (e.posKey(h.st) === k) n++;
+    return n;
+  }
   function checkEnd() {
     if (G.over) return;
     const r = ENG[G.game].status(G.st);
-    if (r.over) finish(r.win, r.why);
+    if (r.over) return finish(r.win, r.why);
+    if (posRepeats() >= 3) finish(null, "repeat");
   }
 
   function stopTimers(keep) {
@@ -6132,8 +6304,8 @@ const GM = (() => {
   }
 
   function newGame() {
-    G.st = ENG[G.game].init(); G.sel = null; G.legal = []; G.over = false; G.result = null;
-    G.thinking = false; G.mv = []; G.note = "";
+    G.st = ENG[G.game].init(); G.sel = null; G.legal = []; G.path = []; G.over = false; G.result = null;
+    G.thinking = false; G.mv = []; G.hist = []; G.last = null; G.promo = null; G.hint = null; G.note = "";
     stopTimers("q");
     render();
   }
@@ -6153,25 +6325,34 @@ const GM = (() => {
     }, 500);
   }
 
-  function replayOnline() {
-    const e = ENG[G.game], keep = G.mv.slice();
-    G.st = e.init(); G.mv = []; G.over = false; G.result = null;
-    for (const k of keep) {
+  // Yurishni qo'llaydi va tarixga yozadi (tarmoqsiz)
+  function step(m, k) {
+    const e = ENG[G.game];
+    G.hist.push({ st: G.st, san: e.san(G.st, m), last: e.path(m) });
+    G.mv.push(k);
+    G.st = e.apply(G.st, m);
+    G.last = e.path(m);
+    G.sel = null; G.legal = []; G.path = []; G.promo = null; G.hint = null;
+  }
+
+  // Yurishlar ro'yxatidan holatni qayta quradi (onlayn sinxronizatsiya)
+  function replayFrom(keys) {
+    const e = ENG[G.game];
+    G.st = e.init(); G.hist = []; G.mv = []; G.last = null; G.over = false; G.result = null;
+    for (const k of keys) {
       const m = e.matchKey(e.legal(G.st), k);
       if (!m) break;
-      G.st = e.apply(G.st, m); G.mv.push(k);
+      step(m, k);
     }
     checkEnd();
   }
 
   function doMove(m, fromBot) {
-    const e = ENG[G.game];
-    G.st = e.apply(G.st, m); G.sel = null; G.legal = [];
+    const n = G.mv.length, k = ENG[G.game].key(m);
+    step(m, k);
     if (G.mode === "online" && !fromBot) {
-      const n = G.mv.length, k = e.key(m);
-      G.mv.push(k);
       gReq("PUT", "/gm/" + G.match.id + "/mv/" + n + ".json", { k }).catch(() => {
-        G.mv.length = n; replayOnline(); G.note = "⚠️ Yurish saqlanmadi, qayta sinxronlandi";
+        replayFrom(G.mv.slice(0, n)); G.note = "⚠️ Yurish saqlanmadi, qayta sinxronlandi";
         render();
       });
     }
@@ -6180,58 +6361,182 @@ const GM = (() => {
     render();
   }
 
+  // Yo'l (path) boshi bilan mos keladimi
+  function prefixOk(p, path) {
+    if (p.length < path.length) return false;
+    for (let i = 0; i < path.length; i++) if (p[i] !== path[i]) return false;
+    return true;
+  }
+
+  // Bosish: avval donani tanlang, so'ng maqsad katakni. Shashkada urish zanjirini bosib davom ettirasiz.
   function click(s) {
-    if (!G || G.over || G.thinking) return;
+    if (!G || G.over || G.thinking || G.promo) return;
     if (G.mode === "online" && !G.match) return;
     if (G.st.t !== G.side) return;
-    const e = ENG[G.game], ms = e.legal(G.st);
+    const e = ENG[G.game];
+    G.hint = null;
     if (G.sel !== null) {
-      const cands = ms.filter((m) => e.from(m) === G.sel && e.to(m) === s);
-      if (cands.length) return doMove(cands[0], false);
+      const ext = G.legal.filter((m) => { const p = e.path(m); return prefixOk(p, G.path) && p.length > G.path.length && p[G.path.length] === s; });
+      if (ext.length) {
+        G.path = G.path.concat([s]);
+        const now = G.legal.filter((m) => prefixOk(e.path(m), G.path));
+        const done = now.filter((m) => e.path(m).length === G.path.length);
+        const more = now.filter((m) => e.path(m).length > G.path.length);
+        if (done.length && !more.length) {
+          if (done.length > 1) { G.promo = done; return render(); }   // piyoda aylanishi: donani tanlash
+          return doMove(done[0], false);
+        }
+        return render();
+      }
     }
-    const own = G.st.b[s];
-    if (own && own[0].toLowerCase() === G.side) {
-      const from = ms.filter((m) => e.from(m) === s);
-      G.sel = from.length ? s : null; G.legal = from;
-    } else { G.sel = null; G.legal = []; }
+    const ms = e.legal(G.st);
+    const from = ms.filter((m) => e.path(m)[0] === s);
+    const own = !!G.st.b[s] && G.st.b[s][0].toLowerCase() === G.side;
+    if (own && from.length) {
+      G.sel = s; G.path = [s]; G.legal = from;
+    } else {
+      if (own && !from.length && e.forced(G.st).size) toast("⚠️ Majburiy urish: urish mumkin bo'lgan donani tanlang", "info");
+      G.sel = null; G.path = []; G.legal = [];
+    }
     render();
   }
 
-  function boardHtml() {
-    const e = ENG[G.game], st = G.st, flip = G.side === "b";
-    const targets = new Set(G.legal.map((m) => e.to(m)));
-    const chk = G.game === "chess" && e.inCheck(st);
-    let cells = "";
-    for (let d = 0; d < 64; d++) {
-      const s = flip ? 63 - d : d;
-      const r = s >> 3, c = s & 7, dark = (r + c) % 2 === 1;
-      const p = st.b[s];
-      let glyph = "", pc = "";
-      if (p) {
-        pc = p[0].toLowerCase() === "w" ? "pw" : "pb";
-        if (G.game === "chess") glyph = GLYPH[p[1]];
-        else glyph = p !== p.toLowerCase() ? "♛" : "●";
-      }
-      const cls = ["gm-sq", dark ? "dk" : "lt"];
-      if (s === G.sel) cls.push("sel");
-      if (targets.has(s)) cls.push("tgt");
-      if (chk && p === st.t + "K") cls.push("chk");
-      cells += `<button class="${cls.join(" ")}" data-act="gm:sq:${s}">${glyph ? `<span class="${pc}">${glyph}</span>` : ""}</button>`;
-    }
-    return `<div class="gm-board">${cells}</div>`;
+  function pick(l) {
+    if (!G || !G.promo) return;
+    const m = G.promo.find((x) => x.pr === l) || G.promo[0];
+    G.promo = null;
+    doMove(m, false);
+  }
+
+  const canUndo = () => !!G && G.mode === "bot" && !G.thinking && !G.promo && G.hist.length > 0;
+
+  // Bot bilan: oxirgi yurish va botning javobini qaytaradi, navbat yana sizda bo'ladi
+  function undo() {
+    if (!canUndo()) return;
+    clearTimeout(timers.bot);
+    G.over = false; G.result = null; G.sel = null; G.legal = []; G.path = []; G.hint = null;
+    do {
+      const h = G.hist.pop();
+      G.mv.pop();
+      G.st = h.st;
+    } while (G.hist.length && G.st.t !== G.side);
+    G.last = G.hist.length ? G.hist[G.hist.length - 1].last : null;
+    render();
+  }
+
+  // Bot bilan: eng yaxshi yurishni ko'rsatadi (qisqa qidiruv)
+  function hint() {
+    if (!G || G.mode !== "bot" || G.over || G.thinking || G.promo || G.st.t !== G.side) return;
+    const e = ENG[G.game];
+    const m = e.bestMove(G.st, Math.min(LEVELS[G.game][2].d, 3), 0);
+    G.hint = m ? e.path(m) : null;
+    G.sel = null; G.legal = []; G.path = [];
+    render();
   }
 
   function statusText() {
     if (G.over) {
-      const r = G.result, why = WHY[r.why] ? " · " + WHY[r.why] : "";
+      const r = G.result, why = whyTxt(r.why);
       if (r.win === null || r.win === undefined) return "🤝 Durang" + why;
       return r.win === G.side ? "🏆 Siz yutdingiz!" + why : "😔 Siz yutqazdingiz" + why;
     }
     if (G.thinking) return "🤖 Bot o'ylayapti...";
     if (G.st.t === G.side) {
-      return G.game === "chess" && ENG.chess.inCheck(G.st) ? "⚠️ Shoh xavf ostida. Sizning navbatingiz" : "Sizning navbatingiz";
+      if (G.game === "chess" && ENG.chess.inCheck(G.st)) return "⚠️ Shoh xavf ostida. Sizning navbatingiz";
+      if (G.game === "checkers" && G.sel === null && ENG.checkers.forced(G.st).size) return "⚠️ Majburiy urish! Urish mumkin bo'lgan donani tanlang";
+      return "Sizning navbatingiz";
     }
     return G.mode === "online" ? "⏳ Raqib yurishini kutyapti..." : "🤖 Bot o'ylayapti...";
+  }
+  function whyTxt(why) {
+    if (!why) return "";
+    const t = (G.game === "checkers" && WHY_CHECKERS[why]) || WHY[why];
+    return t ? " · " + t : "";
+  }
+
+  // Doska: 8x8 katakchalar, koordinatalar, oxirgi yurish, shoh xavfi, yurish nuqtalari va donalar
+  function boardHtml() {
+    const e = ENG[G.game], st = G.st, chess = G.game === "chess";
+    const myTurn = !G.over && st.t === G.side;
+    const forced = !chess && myTurn && G.sel === null ? e.forced(st) : new Set();
+    const kingSq = chess && e.inCheck(st) ? st.b.indexOf(st.t + "K") : -1;
+    const nexts = new Map();
+    if (G.sel !== null) {
+      for (const m of G.legal) {
+        const p = e.path(m);
+        if (!prefixOk(p, G.path) || p.length <= G.path.length) continue;
+        const n = p[G.path.length];
+        nexts.set(n, chess && st.b[n] ? "cap" : "tgt");
+      }
+    }
+    const lastSet = new Set(G.last || []), hintSet = new Set(G.hint || []);
+    let cells = "";
+    for (let d = 0; d < 64; d++) {
+      const s = G.flip ? 63 - d : d;
+      const r = s >> 3, c = s & 7, dark = (r + c) % 2 === 1;
+      const dr = d >> 3, dc = d & 7;
+      const cls = ["gm-sq", dark ? "dk" : "lt"];
+      if (lastSet.has(s)) cls.push("last");
+      if (hintSet.has(s)) cls.push("hintsq");
+      if (s === G.sel) cls.push("sel");
+      if (s === kingSq) cls.push("chk");
+      if (forced.has(s)) cls.push("must");
+      if (nexts.has(s)) cls.push(nexts.get(s));
+      const p = st.b[s];
+      let piece = "";
+      if (p) {
+        const side = p[0].toLowerCase() === "w" ? "w" : "b";
+        if (chess) piece = `<svg class="gm-pc ${side}" viewBox="0 0 45 45" aria-hidden="true"><use href="#c-${p[1]}"/></svg>`;
+        else {
+          const king = p !== p.toLowerCase();
+          piece = `<span class="gm-disc ${side}${king ? " k" : ""}">${king ? CROWN : ""}</span>`;
+        }
+      }
+      const co = (dc === 0 ? `<i class="co rk">${8 - r}</i>` : "") + (dr === 7 ? `<i class="co fl">${"abcdefgh"[c]}</i>` : "");
+      cells += `<button type="button" class="${cls.join(" ")}" data-act="gm:sq:${s}">${co}${piece}</button>`;
+    }
+    return `${SPRITE}<div class="gm-frame"><div class="gm-board ${chess ? "chess" : "drau"}">${cells}</div></div>`;
+  }
+
+  // Piyoda aylanishi: qaysi donaga aylanishni tanlash
+  function promoHtml() {
+    if (!G.promo) return "";
+    const col = G.side === "w" ? "w" : "b";
+    const opts = ["Q", "R", "B", "N"].map((l) => `<button type="button" class="gm-pbtn" data-act="gm:pr:${l}" aria-label="${l}"><svg class="gm-pc ${col}" viewBox="0 0 45 45"><use href="#c-${l}"/></svg></button>`).join("");
+    return `<div class="gm-promo"><p class="hint">Piyoda qaysi donaga aylansin?</p><div class="gm-prow">${opts}</div>${btn("✖️ Bekor qilish", "gm:prx", { small: true, cls: "btn-ghost" })}</div>`;
+  }
+
+  // Olingan donalar (shaxmat: ikonlar; shashka: sonlar)
+  function capturedHtml() {
+    if (G.game === "chess") {
+      const cnt = (col) => {
+        const c = { P: 0, N: 0, B: 0, R: 0, Q: 0 };
+        for (const p of G.st.b) if (p && p[0] === col && c[p[1]] !== undefined) c[p[1]]++;
+        return c;
+      };
+      const row = (rem, col) => {
+        let h = "";
+        for (const k of ["Q", "R", "B", "N", "P"]) {
+          for (let i = 0; i < INIT_CHESS[k] - rem[k]; i++) h += `<svg class="gm-mini ${col}" viewBox="0 0 45 45"><use href="#c-${k}"/></svg>`;
+        }
+        return h || "—";
+      };
+      return `<div class="gm-capt"><div class="gm-cap"><span class="lbl">⚪ Oq olgan:</span>${row(cnt("b"), "b")}</div>` +
+        `<div class="gm-cap"><span class="lbl">⚫ Qora olgan:</span>${row(cnt("w"), "w")}</div></div>`;
+    }
+    const men = (col) => G.st.b.filter((p) => p && p.toLowerCase() === col).length;
+    return `<div class="gm-capt"><div class="gm-cap"><span class="lbl">⚪ Oq donalar yo'qotildi:</span><b>${12 - men("w")}</b></div>` +
+      `<div class="gm-cap"><span class="lbl">⚫ Qora donalar yo'qotildi:</span><b>${12 - men("b")}</b></div></div>`;
+  }
+
+  // Yurishlar tarixi (algebraik yozuvda)
+  function movesHtml() {
+    if (!G.hist.length) return "";
+    let rows = "";
+    for (let i = 0; i < G.hist.length; i += 2) {
+      rows += `<li><span class="n">${i / 2 + 1}.</span><span>${esc(G.hist[i].san)}</span><span>${G.hist[i + 1] ? esc(G.hist[i + 1].san) : ""}</span></li>`;
+    }
+    return `<p class="hint">Yurishlar</p><ol class="gm-moves">${rows}</ol>`;
   }
 
   function searchPanel() {
@@ -6251,18 +6556,31 @@ const GM = (() => {
     let body = "";
     if (G.mode === "bot") {
       const lv = LEVELS[G.game].map((l, i) => btn(l.n, "gm:lvl:" + i, { small: true, cls: G.level === i ? "btn-gold" : "btn-ghost" })).join(" ");
-      body = `<div class="field">${lv}</div>${boardHtml()}
+      const canHint = !G.over && !G.thinking && !G.promo && G.st.t === G.side;
+      body = `<div class="field">${lv}</div>${boardHtml()}${promoHtml()}
         <p class="hint">${statusText()}</p>
-        <div class="field">${btn("🔄 Yangi o'yin", "gm:new", { small: true, cls: "btn-teal" })}</div>`;
+        ${capturedHtml()}
+        <div class="gm-tools">
+          ${btn("↩️ Ortga", "gm:undo", { small: true, cls: "btn-ghost", dis: !canUndo() })}
+          ${btn("💡 Maslahat", "gm:hint", { small: true, cls: "btn-teal", dis: !canHint })}
+          ${btn("🔄 Aylantirish", "gm:flip", { small: true, cls: "btn-ghost" })}
+          ${btn("🆕 Yangi o'yin", "gm:new", { small: true, cls: "btn-gold" })}
+        </div>
+        ${movesHtml()}`;
     } else if (!G.match) {
       body = searchPanel() + LIVE.picker(G.game) + GCHAT.block();
     } else {
       const sideTxt = G.side === "w" ? "⚪ oq" : "⚫ qora";
-      body = `<p class="hint">Raqib: <b>${esc(G.opp.login)}</b> · Siz: ${sideTxt}</p>${boardHtml()}
+      body = `<p class="hint">Raqib: <b>${esc(G.opp.login)}</b> · Siz: ${sideTxt}</p>${boardHtml()}${promoHtml()}
         <p class="hint">${statusText()}</p>
-        <div class="field">${G.over
-          ? btn("🔎 Yangi raqib", "gm:again", { small: true, cls: "btn-gold" })
-          : btn("🏳️ Taslim bo'lish", "gm:resign", { small: true, cls: "btn-ghost" })}</div>`;
+        ${capturedHtml()}
+        <div class="gm-tools">
+          ${G.over
+            ? btn("🔎 Yangi raqib", "gm:again", { small: true, cls: "btn-gold" })
+            : btn("🏳️ Taslim bo'lish", "gm:resign", { small: true, cls: "btn-ghost" })}
+          ${btn("🔄 Aylantirish", "gm:flip", { small: true, cls: "btn-ghost" })}
+        </div>
+        ${movesHtml()}`;
     }
     return `<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>${TITLE[G.game]}</h2>
         <p>${G.mode === "bot" ? "Bot bilan o'ynang: darajani tanlang." : "Onlayn raqib bilan o'ynang."}</p></section>
@@ -6339,8 +6657,10 @@ const GM = (() => {
     G.mode = "online";
     G.match = { id: mid, w: data.w, b: data.b };
     G.side = data.w === uid() ? "w" : "b";
+    G.flip = G.side === "b";
     G.opp = { login: G.side === "w" ? data.bl : data.wl };
-    G.st = ENG[G.game].init(); G.mv = []; G.over = false; G.result = null; G.sel = null; G.legal = []; G.note = "";
+    G.st = ENG[G.game].init(); G.mv = []; G.hist = []; G.last = null;
+    G.over = false; G.result = null; G.sel = null; G.legal = []; G.path = []; G.promo = null; G.hint = null; G.note = "";
     timers.poll = setInterval(() => pollMatch(g), POLL_MS);
     render();
   }
@@ -6359,12 +6679,13 @@ const GM = (() => {
         if (!ent || !ent.k) break;
         const m = e.matchKey(e.legal(G.st), ent.k);
         if (!m) break;
-        G.st = e.apply(G.st, m); G.mv.push(ent.k); changed = true;
+        step(m, ent.k); changed = true;
+        checkEnd();
+        if (G.over) break;
       }
-      if (changed) { G.sel = null; G.legal = []; checkEnd(); }
       if (d.res && d.res.by && d.res.by !== uid()) { finish(G.side, "resign"); changed = true; }
       if (changed) render();
-    } catch (e) { /* keyingi so'rovda qayta urinadi */ }
+    } catch (err) { /* keyingi so'rovda qayta urinadi */ }
     finally { pBusy = false; }
   }
 
@@ -6402,8 +6723,8 @@ const GM = (() => {
 
   function open(game) {
     stopAll();
-    G = { game, mode: "bot", level: 0, side: "w", st: null, sel: null, legal: [], mv: [], over: false, result: null,
-      thinking: false, match: null, opp: null, q: null, note: "" };
+    G = { game, mode: "bot", level: 0, side: "w", flip: false, st: null, sel: null, path: [], legal: [], mv: [], hist: [],
+      last: null, promo: null, hint: null, over: false, result: null, thinking: false, match: null, opp: null, q: null, note: "" };
     ui.screen = "gm";
     newGame();
   }
@@ -6418,9 +6739,14 @@ const GM = (() => {
   function act(a, b) {
     if (!G) return;
     if (a === "sq") return click(+b);
+    if (a === "pr") return pick(b);
+    if (a === "prx") { G.promo = null; G.sel = null; G.legal = []; G.path = []; return render(); }
     if (a === "mode") return setMode(b);
     if (a === "lvl") { G.level = +b; return newGame(); }
     if (a === "new") return newGame();
+    if (a === "undo") return undo();
+    if (a === "hint") return hint();
+    if (a === "flip") { G.flip = !G.flip; return render(); }
     if (a === "search") return startSearch();
     if (a === "cancel") return cancelSearch(false);
     if (a === "resign") return resign();
@@ -6430,6 +6756,7 @@ const GM = (() => {
 
   return { open, view, act, inviteFriend, acceptInvite, rewardWin };
 })();
+
 
 
 /* ===================== UMUMIY CHAT (barcha onlayn o'yinlar uchun) ===================== */
@@ -6452,7 +6779,7 @@ const GCHAT = (() => {
       const d = (await r.json()) || {};
       const before = sig();
       msgs = Object.keys(d).sort().map((k) => Object.assign({ k }, d[k])).filter((x) => x && typeof x.m === "string");
-      if (sig() !== before && !isTyping() && ["mf", "imp", "gm", "battle"].includes(ui.screen)) render();
+      if (sig() !== before && !isTyping() && ["mf", "imp", "gm", "battle", "social"].includes(ui.screen)) render();
     } catch (e) { /* keyingi safar qayta uriniladi */ }
   }
 
@@ -6495,7 +6822,7 @@ const GCHAT = (() => {
 
   function start() {
     if (timer) return;
-    timer = setInterval(() => { if (!document.hidden && ["mf", "imp", "gm", "battle"].includes(ui.screen)) load(); }, 3000);
+    timer = setInterval(() => { if (!document.hidden && ["mf", "imp", "gm", "battle", "social"].includes(ui.screen)) load(); }, 3000);
   }
 
   function act(a) { if (a === "send") return send(); }
@@ -6567,7 +6894,8 @@ const LIVE = (() => {
   }
 
   async function invite(to, game) {
-    const f = friends.find((x) => x.uid === to);
+    let f = friends.find((x) => x.uid === to);
+    if (!f) { await loadFriends(); f = friends.find((x) => x.uid === to); }
     if (!f) return toast("Do'st topilmadi", "bad");
     const me = loadAccount();
     try {
@@ -6819,8 +7147,16 @@ const HOWTO = (() => {
   }
 
   // Yo'riqnoma kamida 10 soniya turadi; shundan keyin "Yopish" tugmasi faollashadi
-  function show(game) {
+  // Bugungi sana (mahalliy vaqt bo'yicha) kaliti: o'yin yo'riqnomasi kuniga bir marta chiqadi
+  const dayKey = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  const KEY = (game) => "kafe-howto-" + game;
+  function seenToday(game) { try { return localStorage.getItem(KEY(game)) === dayKey(); } catch (e) { return false; } }
+  function markSeen(game) { try { localStorage.setItem(KEY(game), dayKey()); } catch (e) { /* xotira yopiq */ } }
+
+  function show(game, force) {
     if (!has(game)) return;
+    if (!force && seenToday(game)) return;
+    markSeen(game);
     hide();
     const info = T[game];
     const box = document.createElement("div");
@@ -7964,7 +8300,7 @@ const IMP = (() => {
     if (at.some((q) => q.x === x && q.y === y)) cls += " atk";
     if (sel && sel.x === x && sel.y === y) cls += " sel";
     const f = fx.find((q) => q.x === x && q.y === y);
-    if (f) cls += " fx-" + f.kind;
+    if (f && !f.shown) { cls += " fx-" + f.kind; f.shown = true; }
     let html = "";
     if (rs) html += '<span class="imp-rs">' + RI[rs] + '</span>';
     let center = TI[t] || "";
