@@ -247,7 +247,7 @@
   .btn-gold{position:relative;overflow:hidden}
   .btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-120%)}
   .btn-gold:not(:disabled):hover::after{transform:translateX(120%);transition:transform .7s ease}
-  .chip.ok{animation:pop .3s ease both}
+  .enter .chip.ok{animation:pop .3s ease both}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     .panel:hover,.row:hover{transform:none;padding-left:inherit}
@@ -386,7 +386,8 @@
   .subtabs{display:flex;flex-wrap:wrap;gap:6px}
   .subtabs button{flex:1 1 auto;white-space:nowrap;background:rgba(255,255,255,.06);border:1px solid rgba(139,92,246,.35);color:#e2e8f0}
   .subtabs button.on{background:linear-gradient(135deg,var(--vx3),var(--vx2));color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(34,211,238,.5)}
-  .home-tile{transition:transform .25s,box-shadow .25s;animation:vxFadeUp .6s ease both}
+  .home-tile{transition:transform .25s,box-shadow .25s}
+  .enter .home-tile{animation:vxFadeUp .6s ease both}
   .home-tile:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 14px 30px rgba(255,77,141,.25)}
   .home-tile:nth-child(1){background:linear-gradient(160deg,#4c1d95,#1e1b4b)!important;border-color:rgba(139,92,246,.6)!important}
   .home-tile:nth-child(2){background:linear-gradient(160deg,#0e7490,#052e16)!important;border-color:rgba(34,211,238,.6)!important}
@@ -403,7 +404,7 @@
   .lb-row.rank-3{background:linear-gradient(90deg,rgba(180,83,9,.25),transparent)}
   .lb-row.rank-1 b{color:#facc15}
   .chip{background:linear-gradient(90deg,var(--vx2),var(--vx1));color:#fff;border:0}
-  .mf-chat .m{animation:vxFadeUp .35s ease both}
+  .enter .mf-chat .m{animation:vxFadeUp .35s ease both}
   .no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;transition:none!important}
   @media (prefers-reduced-motion:reduce){body::before,.event-soon,.event-banner,.ht-ico,h1,h2{animation:none!important}}
 
@@ -452,15 +453,34 @@
 .imp-banner small{display:block;font-weight:600;font-size:13px;margin-top:4px}
 @media (max-width:360px){.imp-board{gap:2px}}
 
-/* ---- AI suhbatchi ---- */
-.ai-msgs{max-height:52vh;min-height:160px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;margin-bottom:10px}
-.ai-msg{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.ai-msg.me{background:rgba(124,92,255,.22);align-self:flex-end;max-width:92%}
-.ai-msg b{color:#ffd34d}
-.ai-msg.me b{color:#c4b5fd}
-.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.ai-chip{font-size:12px;padding:7px 10px;background:rgba(255,255,255,.06)}
-@media (max-width:360px){.ai-msgs{max-height:46vh}}
+.gm-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(92vw,400px);aspect-ratio:1/1;margin:10px auto;border-radius:10px;overflow:hidden;border:2px solid #3b2f5c;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.gm-sq{border:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,36px);line-height:1;cursor:pointer;position:relative;background:#e8d9bd;min-height:0}
+.gm-sq.dk{background:#8a6a48}
+.invite-banner{border:1px solid #facc15;background:rgba(250,204,21,.08);margin-bottom:10px}
+/* Dengiz jangi */
+.bs-board{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:100%;max-width:400px;margin:10px auto;padding:4px;border-radius:12px;background:#0a2538;border:2px solid #1d4f74;box-shadow:0 8px 24px rgba(0,0,0,.35);box-sizing:border-box}
+.bs-c{border:0;margin:0;padding:0;min-width:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,3.4vw,16px);line-height:1;color:var(--cream);background:rgba(56,140,190,.20);border-radius:3px}
+button.bs-c{cursor:pointer}
+button.bs-c:hover{background:rgba(56,140,190,.42)}
+.bs-c.ship{background:linear-gradient(180deg,#9aa6b5,#5b6675)}
+.bs-c.hit{background:linear-gradient(180deg,#fb923c,#dc2626);color:#fff}
+.bs-c.sunk{background:linear-gradient(180deg,#7f1d1d,#3f0a0a);color:#fecaca}
+.bs-c.miss{background:rgba(255,255,255,.05);color:var(--muted);cursor:default}
+.bs-c.pend{box-shadow:inset 0 0 0 2px var(--gold)}
+.bs-chip{display:inline-block;color:var(--gold);letter-spacing:-2px;margin:0 2px}
+/* O'yin yo'riqnomasi */
+.howto{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.howto-card{width:100%;max-width:440px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6);box-sizing:border-box}
+.howto-card h3{margin:4px 0 12px;font-size:1.3rem}
+.howto-list{margin:0 0 18px;padding-left:20px;line-height:1.55;color:var(--cream)}
+.howto-list li{margin-bottom:8px}
+.howto-btn{width:100%}
+.howto-btn:disabled{opacity:.55;cursor:not-allowed}
+.gm-sq.sel{box-shadow:inset 0 0 0 3px #facc15}
+.gm-sq.chk{box-shadow:inset 0 0 0 3px #ef4444}
+.gm-sq.tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(34,197,94,.85)}
+.gm-sq .pw{color:#fff;text-shadow:0 0 2px #000,0 0 3px #000}
+.gm-sq .pb{color:#111}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -473,7 +493,7 @@
       <button class="tab" data-screen="home" data-act="go:home"><i class="ic">🏠</i> <span data-i18n="home">Bosh</span></button>
       <button class="tab" data-screen="play" data-act="go:play"><i class="ic">🎮</i> <span>O'ynash</span></button>
       <button class="tab" data-screen="lb" data-act="go:lb"><i class="ic">🏆</i> <span data-i18n="lb">Reyting</span></button>
-      <button class="tab" data-screen="ai" data-act="go:ai"><i class="ic">🤖</i> <span>AI</span></button>
+      
       <button class="tab" data-screen="acc" data-act="go:acc"><i class="ic">👤</i> <span>Profil</span></button>
       <button class="tab" id="ownerTab" data-screen="owner" data-act="go:owner" style="display:none"><i class="ic">👑</i> <span data-i18n="owner">Ega</span></button>
     </nav>
@@ -685,7 +705,7 @@ function newClub() {
 }
 
 function freshState() {
-  return { v: 1, rev: 0, cafe: newCafe(), club: newClub(), loans: [], nextLoan: 1, vex: { money: 0, promos: [], inv: {}, resv: null, resvGame: null }, ai: { unlocked: false, at: 0 } };
+  return { v: 1, rev: 0, cafe: newCafe(), club: newClub(), loans: [], nextLoan: 1, vex: { money: 0, promos: [], inv: {}, resv: null, resvGame: null } };
 }
 
 function loadState() {
@@ -696,7 +716,6 @@ function loadState() {
       if (s && s.v === 1) {
         if (!s.vex) s.vex = { money: 0, promos: [], inv: {}, resv: null, resvGame: null };
         s.vex.inv = s.vex.inv || {}; s.vex.promos = s.vex.promos || [];
-        if (!s.ai) s.ai = { unlocked: false, at: 0 };
         return s;
       }
     }
@@ -2612,6 +2631,9 @@ function viewPlay() {
     card("g-cafe", "☕", "Kafe imperiyasi", "Kafe oching, mijozlarni jalb qiling, franchayzing qiling.", "go:cafe", `💰 ${fmt(S.cafe.money)}`) +
     card("g-club", "🎮", "Game club", "PC, VIP xona va PlayStation bilan klub boshqaring.", "go:club", S.club.open ? `💰 ${fmt(S.club.money)}` : "🔒 Hali ochilmagan") +
     card("g-mf", "🕵️", "VEROX MAFIA", "Jonli o'yin: haqiqiy o'yinchilar yoki botlar bilan.", "go:mf", "🪙 Onlayn g'alaba uchun VEX") +
+    card("g-chess", "♟️", "Shaxmat", "Bot bilan yoki onlayn raqib bilan. Raqib topilganda o'yin avtomatik boshlanadi.", "go:chess", "🆓 Bepul o'yin") +
+    card("g-checkers", "🏁", "Shashka", "Majburiy urish va dama bilan klassik shashka. Bot yoki onlayn raqib bilan.", "go:checkers", "🆓 Bepul o'yin") +
+    card("g-battle", "🚢", "Dengiz jangi", "Flotingizni joylang va raqib kemalarini cho'ksin. Bot yoki onlayn raqib bilan.", "go:battle", "🆓 Bepul o'yin") +
     card("g-imp", "🏰", "Mini imperiya", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn xonada.", "go:imp", "🆓 Bepul o'yin");
 }
 
@@ -2637,11 +2659,15 @@ function viewRoles() {
     `<section class="panel"><h3>🎒 Yordamchilar</h3>${helpers}</section>`;
 }
 
-function vexProfileBlock() {
-  return `<section class="vex-hero"><div class="eyebrow">Sizning balansingiz</div><h2>🪙 ${fmtVex(S.vex.money)} VEX</h2>
-      <p class="hint">VEX onlayn Mafia g'alabasi va promokodlar orqali olinadi.</p></section>
-    <section class="panel"><h3>🎫 VEX promokod</h3>${promoBlock("vex")}</section>
-    <section class="panel"><h3>📚 Bo'limlar</h3><div class="field">${btn("❓ Qoidalar", "go:help", { small: true })}${isOwner() ? btn("👑 Ega paneli", "go:owner", { small: true }) : ""}</div></section>`;
+function helpBlock() {
+  return `<section class="panel"><h3>📚 Bo'limlar</h3><div class="field">${btn("❓ Qoidalar", "go:help", { small: true })}${isOwner() ? btn("👑 Ega paneli", "go:owner", { small: true }) : ""}</div></section>`;
+}
+
+// VEX balansi va promokod: faqat VEROX MAFIA ichida ko'rinadi
+function mfWalletBlock() {
+  return `<section class="vex-hero"><div class="eyebrow">Sizning VEX balansingiz</div><h2>🪙 ${fmtVex(S.vex.money)} VEX</h2>
+      <p class="hint">VEX onlayn Mafia g'alabasi va promokodlar orqali olinadi. Yordamchilarni 🛒 Do'kon bo'limida sotib olasiz.</p></section>
+    <section class="panel"><h3>🎫 VEX promokod</h3>${promoBlock("vex")}</section>`;
 }
 
 
@@ -2776,6 +2802,47 @@ async function mfJoin(raw) {
     MF.code = code; MF.err = ""; mfSaveLocal(); ui.draft.mfCode = "";
     await mfRefresh(true);
   } catch (e) { mfErr(mtE("net")); }
+}
+
+const MF_WAIT_MS = 110000;   // tezkor o'yin: lobbi shu vaqt ichida to'ladi (1 daqiqa 50 soniya)
+
+async function mfCreateAuto() {
+  const uid = mfUid(), now = Date.now();
+  const code = Array.from({ length: 6 }, () => MF_CODE_CH[Math.floor(Math.random() * MF_CODE_CH.length)]).join("");
+  const players = { [uid]: { name: mfMyName(), alive: true, seen: now } };
+  try {
+    await mfPut(`rooms/${code}`, { host: uid, mode: "online", phase: "lobby", day: 0, ends: 0, players, auto: true, created: now, lobbyEnds: now + MF_WAIT_MS });
+    MF.code = code; MF.err = ""; mfSaveLocal();
+    await mfRefresh(true);
+  } catch (e) { mfErr(mtE("createFail")); }
+}
+
+// Tezkor o'yin: ochiq lobbi bo'lsa unga qo'shiladi, bo'lmasa yangi lobbi ochiladi
+async function mfQuick() {
+  const uid = mfUid();
+  if (!uid) return mfErr(mt("needAcc2"));
+  if (MF.code) return;
+  try {
+    const now = Date.now();
+    const all = (await mfReq("GET", "rooms", undefined, 'orderBy="created"&startAt=' + (now - MF_WAIT_MS))) || {};
+    const open = Object.keys(all).map((c) => Object.assign({ code: c }, all[c]))
+      .filter((r) => r && r.auto && r.mode === "online" && r.phase === "lobby" && r.lobbyEnds > now && !(r.players || {})[uid] && Object.keys(r.players || {}).length < MF_MAX)
+      .sort((a, b) => Object.keys(b.players || {}).length - Object.keys(a.players || {}).length);
+    if (open.length) return mfJoin(open[0].code);
+    return mfCreateAuto();
+  } catch (e) { mfErr(mtE("net")); }
+}
+
+// Lobbi egasi (xost) vaqtni va odamlar sonini kuzatadi: to'lsa yoki vaqt tugasa boshlaydi
+async function mfAutoStep(room) {
+  const n = Object.keys(room.players || {}).length, now = Date.now();
+  if (n >= MF_MAX || (now >= room.lobbyEnds && n >= MF_MIN)) return mfStart();
+  if (now >= room.lobbyEnds && n < MF_MIN) {
+    const code = MF.code;
+    try { await mfDel(`rooms/${code}`); } catch (e) { /* keyingi so'rovda qayta urinadi */ }
+    try { localStorage.removeItem(mfHostKey(code)); } catch (e) { /* ignore */ }
+    mfForget("⌛ " + MF_MIN + " ta o'yinchi yig'ilmadi: o'yin bekor qilindi. «Tezkor o'yin»ni qayta bosing.");
+  }
 }
 
 async function mfLeave() {
@@ -3125,6 +3192,7 @@ async function mfRefresh(force) {
     if (!room) return mfForget(mtE("closed"));
     if (!room.players || !room.players[uid]) return mfForget(room.phase === "lobby" ? "" : mtE("kicked"));
     MF.room = room;
+    if (room.auto && room.phase === "lobby" && mfIsHost()) await mfAutoStep(room);
     if (room.phase !== "lobby" && S.vex && S.vex.resv && S.vex.resvGame === code) { S.vex.resv = null; S.vex.resvGame = null; saveState(); }
     if (!MF.roles && mfIsHost() && room.gen) {
       try { MF.roles = JSON.parse(localStorage.getItem(mfHostKey(code)) || "null"); } catch (e) { MF.roles = null; }
@@ -3181,6 +3249,7 @@ function mfAct(a, b) {
   if (a === "gsend") return gchatSend();
   if (a === "joincode") return mfJoin(b);
   if (a === "view") { ui.mfView = b === "roles" || b === "shop" ? b : null; render(); return; }
+  if (a === "quick") return mfQuick();
   if (a === "create") return mfCreate("online");
   if (a === "botroom") return mfCreate("bot");
   if (a === "join") return mfJoin(ui.draft.mfCode);
@@ -3211,56 +3280,11 @@ function mfPlayerRows(room, uid) {
   }).join("");
 }
 
-// ---- Umumiy chat (barcha o'yinchilar uchun): 6 talik xona kodi tashlansa, "Qo'shilish" tugmasi chiqadi ----
-const GCHAT_KEY = "lobby";
-const GCHAT_RE = /\b[A-Z0-9]{6}\b/g;
-
-function gchatHtml(text) {
-  const safe = esc(text);
-  return safe.replace(GCHAT_RE, (c) => MF_CODE_CH.indexOf(c[0]) >= 0 && /[A-Z]/.test(c)
-    ? `<span class="code-tag">${c}</span> <button class="btn btn-teal btn-tiny" data-act="mf:joincode:${c}">➕ Qo'shilish</button>`
-    : c);
-}
-
-function gchatBlock() {
-  const msgs = (MF.gchat || []).slice(-40).map((m) => `<div class="m"><b>${esc(m.n)}:</b> ${gchatHtml(m.m)}</div>`).join("")
-    || `<div class="hint">Hozircha xabar yo'q. Xona kodini tashlang: masalan ABC234</div>`;
-  return `<section class="panel"><h3>🌐 Umumiy chat</h3>
-    <p class="hint">Ochiq xona kodini yozing, boshqalar «Qo'shilish» tugmasi orqali shu xonaga kiradi.</p>
-    <div class="mf-chat g-chat" id="gchatBox">${msgs}</div>
-    <div class="field"><input class="input" data-draft="gchat" maxlength="200" placeholder="Xabar yoki xona kodi..." value="${esc(ui.draft.gchat || "")}"/>${btn("📨 Yuborish", "mf:gsend", { small: true, cls: "btn-teal" })}</div></section>`;
-}
-
-async function gchatLoad(render_) {
-  if (!mfUid() || !FIREBASE_URL) return;
-  try {
-    const d = (await mfGet(`chat/${GCHAT_KEY}`, 'orderBy="$key"&limitToLast=40')) || {};
-    const list = Object.values(d).filter((x) => x && typeof x.m === "string").sort((a, b) => (a.ts || 0) - (b.ts || 0));
-    const changed = list.length !== (MF.gchat || []).length || (list.length && list[list.length - 1].ts !== (MF.gchat[MF.gchat.length - 1] || {}).ts);
-    MF.gchat = list;
-    const active = document.activeElement && document.activeElement.tagName === "INPUT";
-    if (changed && render_ && !active && ui.screen === "mf" && !MF.code && !ui.mfView) render();
-  } catch (e) { /* chat vaqtincha ishlamasa, keyingi safar */ }
-}
-
-function gchatStart() {
-  if (MF.gTimer) return;
-  MF.gTimer = setInterval(() => { if (ui.screen === "mf" && !MF.code) gchatLoad(true); }, 3000);
-}
-
-async function gchatSend() {
-  const text = String(ui.draft.gchat || "").trim().slice(0, 200);
-  const uid = mfUid();
-  if (!text || !uid) return;
-  if (MF.gLast && Date.now() - MF.gLast < 2000) return toast("Biroz kuting: 2 soniyada bitta xabar", "info");
-  MF.gLast = Date.now();
-  try {
-    await mfPost(`chat/${GCHAT_KEY}`, { n: mfMyName(), u: uid, m: text, ts: Date.now() });
-    ui.draft.gchat = "";
-    await gchatLoad(false);
-    render();
-  } catch (e) { toast(fbErrText(e), "bad"); }
-}
+// ---- Umumiy chat endi GCHAT modulida (barcha onlayn o'yinlar uchun) ----
+function gchatBlock() { return GCHAT.block(); }
+function gchatLoad() { return GCHAT.load(); }
+function gchatStart() { GCHAT.start(); }
+async function gchatSend() { return GCHAT.send(); }
 
 function mfChatHtml() {
   const msgs = MF.chat.slice(-40).map((m) => `<div class="m"><b>${esc(m.n)}:</b> ${esc(m.m)}</div>`).join("") || `<div class="hint">${mt("noMsg")}</div>`;
@@ -3296,10 +3320,10 @@ function viewMafia() {
     return mfTabs("hub") + `
     <section class="hero-home"><div class="eyebrow">Verox Games</div><h2>${mt("title")}</h2>
       <p>${mt("intro", MF_MIN, MF_MAX)}</p></section>
-    <section class="panel"><h3>${mt("onlineTitle")}</h3>
-      <p class="hint">${mt("onlineHint")}</p>
-      <div class="field">${btn(mt("createBtn"), "mf:create", { cls: "btn-gold" })}</div>
-      <div class="field"><input class="input" data-draft="mfCode" maxlength="6" placeholder="${mt("codePh")}" value="${esc(ui.draft.mfCode || "")}"/>${btn(mt("joinBtn"), "mf:join", { cls: "btn-teal" })}</div></section>
+    ${mfWalletBlock()}
+    <section class="panel"><h3>🌐 Tezkor onlayn o'yin</h3>
+      <p class="hint">Bosing: 1 daqiqa 50 soniya ichida kamida 4 kishi yig'iladi va o'yin avtomatik boshlanadi. Xona kodi kerak emas.</p>
+      <div class="field">${btn("🔎 Tezkor o'yin", "mf:quick", { cls: "btn-gold" })}</div></section>
     <section class="panel"><h3>${mt("botTitle")}</h3>
       <p class="hint">${mt("botHint")}</p>
       <div class="field">${btn(mt("botBtn"), "mf:botroom", { cls: "btn-gold" })}</div></section>
@@ -3316,9 +3340,9 @@ function viewMafia() {
   const phaseName = mt("phase")[room.phase] || room.phase;
   const timer = room.phase !== "lobby" && room.phase !== "over" && room.ends ? `<span class="mf-timer" data-mfend="${room.ends}"></span>` : "";
   const isBot = room.mode === "bot";
-  const head = `<section class="hero-home"><div class="eyebrow">${isBot ? mt("modeBot") : mt("codeLabel") + " · " + mt("modeOnline")}</div>${isBot ? "" : `<div class="mf-code">${esc(MF.code)}</div>
+  const head = `<section class="hero-home"><div class="eyebrow">${isBot ? mt("modeBot") : room.auto ? "🔎 Tezkor o'yin" : mt("codeLabel") + " · " + mt("modeOnline")}</div>${isBot || room.auto ? "" : `<div class="mf-code">${esc(MF.code)}</div>
     <div class="field">${btn(mt("copyBtn"), "mf:copy", { small: true })}</div>`}
-    <p><b>${phaseName}</b> ${room.day && room.phase !== "lobby" ? `· ${mt("dayN", room.day)}` : ""} ${timer}</p></section>`;
+    <p><b>${phaseName}</b> ${room.day && room.phase !== "lobby" ? `· ${mt("dayN", room.day)}` : ""} ${timer}${room.auto && room.phase === "lobby" ? `<span class="mf-timer" data-mfend="${room.lobbyEnds}"></span>` : ""}</p></section>`;
 
   let roleCard = "";
   if (room.phase !== "lobby" && MF.role) {
@@ -3336,7 +3360,7 @@ function viewMafia() {
       ? `<p class="hint">${mt("hostHint", ids.length, MF_MIN)}</p>
          ${room.mode === "bot" ? `<div class="field">${btn(mt("addBot"), "mf:addbot", { small: true, dis: ids.length >= MF_MAX })}${btn(mt("removeBots"), "mf:rmbots", { small: true, dis: !ids.some((id) => players[id].bot) })}</div>` : ""}<div class="field">${btn(mt("startBtn"), "mf:start", { cls: "btn-gold", dis: ids.length < MF_MIN })}</div>`
       : `<p class="hint">${mt("waitHost")}</p>`;
-    action += mfHelperPanel();
+    action += (room.auto ? LIVE.picker("mafia") : "") + mfHelperPanel();
   } else if (room.phase === "night") {
     if (!amAlive) action = `<p class="hint">${mt("dead")}</p>`;
     else if (!ACT_ROLES.includes(MF.role)) action = `<p class="hint">${mt("nightNone")}</p>`;
@@ -3624,6 +3648,7 @@ function viewAccountMain() {
       <p class="hint">Hisob bulutda saqlanadi. Boshqa telefon yoki brauzerda shu login va parol bilan kirsangiz o'yiningiz qaytadi.</p>
       ${kvHtml([["☕ Kafe kunlari", S.cafe.days], ["💰 Kafe balansi", fmt(S.cafe.money)],
         ["🎮 Club", S.club.open ? fmt(S.club.money) : "hali ochilmagan"]])}
+      <div class="mt">${btn("👥 Do'stlar", "go:friends", { cls: "btn-gold", block: true })}</div>
       ${referralBlock(acc)}
       ${syncStatusHtml(acc)}
       ${errLine("logout")}
@@ -3770,8 +3795,8 @@ function settingsBlock() {
 function viewAccount() {
   if (!loadAccount()) return viewAccountMain() + settingsBlock();   // hisob yo'q: kirish/ro'yxatdan o'tish
   const t = ui.accTab || "acc";
-  const tabs = subtabsHtml([["acc", "👤 Hisob"], ["vex", "🪙 VEX va promo"], ["set", "⚙️ Sozlamalar"]], t, "acctab");
-  const body = t === "vex" ? vexProfileBlock() : t === "set" ? settingsBlock() : viewAccountMain() + profileBlock();
+  const tabs = subtabsHtml([["acc", "👤 Hisob"], ["set", "⚙️ Sozlamalar"]], t, "acctab");
+  const body = t === "set" ? settingsBlock() : viewAccountMain() + profileBlock() + helpBlock();
   return tabs + body;
 }
 
@@ -4616,9 +4641,8 @@ function viewHelp() {
 
 /* ===================== BOSH EKRAN VA TADBIRLAR ===================== */
 function viewHome() {
-  const c = S.cafe, l = S.club, v = S.vex;
+  const c = S.cafe, l = S.club;
   const acc = loadAccount();
-  const invCount = Object.values(v.inv || {}).reduce((a, b) => a + (Number(b) || 0), 0);
   const tile = (ico, label, val, sub) =>
     `<div class="home-tile"><div class="ht-ico">${ico}</div><div class="ht-label">${label}</div><div class="ht-val">${val}</div><div class="ht-sub">${sub}</div></div>`;
   return `
@@ -4630,7 +4654,6 @@ function viewHome() {
   <div class="home-grid">
     ${tile("☕", "Kafe balansi", fmt(c.money), `${c.days || 0} kun · franchayzing ${c.prestige || 0}`)}
     ${tile("🎮", "Club balansi", l.open ? fmt(l.money) : "🔒", l.open ? `${l.days || 0} kun · franchayzing ${l.prestige || 0}` : "Hali ochilmagan")}
-    ${tile("🪙", "VEX balansi", fmtVex(v.money), `${invCount} ta yordamchi`)}
   </div>
   <section class="panel">
     <h3>🎫 Promokod</h3>
@@ -4740,6 +4763,9 @@ function tipLine() {
 function render() {
   const app = document.getElementById("app");
   const locked = !loadAccount();  // hisob yaratilmagan: faqat "Hisob" bo'limi ochiq, qolgani yopiq
+  FR.start();
+  LIVE.start();
+  GCHAT.start();
   if (locked) ui.screen = "acc";
   if (ui.screen === "roles") { ui.screen = "mf"; ui.mfView = "roles"; }
   if (ui.screen === "shop") { ui.screen = "mf"; ui.mfView = "shop"; }   // Do'kon endi Mafia ichida  // eski havola: Rollar endi Mafia ichida
@@ -4769,11 +4795,14 @@ function render() {
   else if (ui.screen === "shop") html = viewShop();
   else if (ui.screen === "roles") html = viewRoles();
   else if (ui.screen === "lb") html = viewLB();
+  else if (ui.screen === "friends") html = FR.view();
+  else if (ui.screen === "gm") html = GM.view();
+  else if (ui.screen === "battle") html = BS.view();
   else if (ui.screen === "mf") html = viewMafia();
   else if (ui.screen === "imp") html = IMP.view();
-  else if (ui.screen === "ai") html = AIC.view();
   else html = viewHelp();
   if (isBanned()) html = viewBanned();
+  html = LIVE.banner() + html;
   if (ui.spinning) html = `<div class="spinning">🎡 G'ildirak aylanmoqda...<br>🔄 🔄 🔄</div>` + html;
   app.innerHTML = applySiteRepl(html);
   ambient(ui.screen === "cafe" ? "cafe" : ui.screen === "club" ? "club" : "calm");
@@ -4881,7 +4910,7 @@ function handleAct(act) {
     return;
   }
   switch (verb) {
-    case "go": if (a === "owner" && !isOwner()) break; ui.screen = a; ui.err = null; if (a === "acc") refreshReferrals(); if (a === "lb") fetchLB(); if (a === "mf") mfEnter(); if (a === "imp") IMP.enter(); if (a === "ai") AIC.enter(); break;
+    case "go": if (a === "owner" && !isOwner()) break; ui.screen = a; ui.err = null; if (a === "acc") refreshReferrals(); if (a === "lb") fetchLB(); if (a === "mf") mfEnter(); if (a === "imp") IMP.enter(); if (a === "friends") FR.enter(); if (a === "chess" || a === "checkers") GM.open(a); if (a === "battle") BS.open(); if (HOWTO.has(a)) HOWTO.show(a); break;
     case "owner": ownerAct(a, b); break;
     case "reg": if (a === "reset") resetAccount(); else doRegister(); break;
     case "signin": doSignIn(); break;
@@ -4897,7 +4926,6 @@ function handleAct(act) {
     case "lbf": ui.lbF = a; break;
     case "mf": mfAct(a, b); break;
     case "imp": IMP.act(parts[1], parts[2], parts[3]); break;
-    case "ai": AIC.act(parts[1], parts[2]); break;
     case "shop": shopAct(a, b); break;
     case "modal": if (a === "all") ui.modalQ = []; closeModal(); break;
     case "day": if (a === "start") beginDay("cafe"); break;
@@ -4905,6 +4933,11 @@ function handleAct(act) {
     case "fire": fireStaff(); break;
     case "setpol": setCafePolicy(a); break;
     case "dish": buyDish(a); break;
+    case "fr": FR.act(a, b); break;
+    case "gm": GM.act(a, b); break;
+    case "bs": BS.act(a, b); break;
+    case "live": LIVE.act(parts[1], parts[2], parts[3]); break;
+    case "gchat": GCHAT.act(parts[1]); break;
     case "dprice": setDishPrice(a, ui.draft["pr_" + a]); break;
     case "bbuy": buyBoost(a); break;
     case "bonus": claimCafeBonus(); break;
@@ -5348,7 +5381,7 @@ setTimeout(() => {
   try { const s = JSON.parse(localStorage.getItem(MF_KEY) || "null"); if (s && s.code) { MF.code = s.code; mfStartPoll(); mfRefresh(true); } } catch (e) { /* ignore */ }
 }, 2500);
 
-const NAV_OF = { cafe: "play", club: "play", mf: "play", imp: "play", help: "acc", owner: "acc" };
+const NAV_OF = { cafe: "play", club: "play", mf: "play", imp: "play", friends: "acc", gm: "play", battle: "play", help: "acc", owner: "acc" };
 /* ===================== VEX TOKEN, O'YNASH HUBI, DO'KON, ROLLAR ===================== */
 // VEX — saytdagi o'yin tokeni. Manbalari: promokod va onlayn Mafia o'yinidagi natija. Narxlar shunga qarab belgilangan.
 const VEX_ITEMS = [
@@ -5416,7 +5449,6 @@ let FB_AUTH = null;  // { idToken, refreshToken, uid, exp } — Firebase Authent
 try { FB_AUTH = JSON.parse(localStorage.getItem(FBAUTH_KEY) || "null"); } catch (e) { FB_AUTH = null; }
 const FIREBASE_API_KEY = "AIzaSyC_RsK-D9VX1dnFHQHfLp6-dXm-aki3qwc";  // Firebase Web API key (ochiq kalit; xavfsizlik qoidalari bilan himoyalanadi)
 const FIREBASE_URL = "https://verox-games-default-rtdb.europe-west1.firebasedatabase.app";  // botdagi FIREBASE_URL bilan BIR XIL
-const AI_ENDPOINT = "https://gentle-mode-9c92.aslanbekabdullayev99.workers.dev/";  // AI suhbatchi proksi manzili (ai-proxy/worker.js), masalan "https://verox-ai.<hisob>.workers.dev"
 const SYNC_POLL_MS = 15000;   // jonli oqim uzilganda zaxira so'rov oralig'i
 const LEAD_MS = 3000;         // kun boshlanishi: hozirdan shuncha ms keyin (sayt va botda bir xil)
 const GRACE_MS = 60000;       // kunni boshlagan tomon yakunlamasa, ikkinchi tomon shuncha kutib yakunlaydi
@@ -5503,10 +5535,8 @@ Object.assign(UI_TR.ru, {"Umumiy chat": "Общий чат", "Yuborish": "Отп
 Object.assign(UI_TR.en, {"Umumiy chat": "Global chat", "Yuborish": "Send", "Hozircha xabar yo'q. Xona kodini tashlang: masalan ABC234": "No messages yet. Post a room code, e.g. ABC234", "Ochiq xona kodini yozing, boshqalar «Qo'shilish» tugmasi orqali shu xonaga kiradi.": "Post an open room code; others join with the Join button.", "Qo'shilish": "Join", "Xabar yoki xona kodi...": "Message or room code...", "O'yin": "Game", "Rollar": "Roles", "Do'kon": "Shop", "Hisob": "Account", "VEX va promo": "VEX & promo", "Sozlamalar": "Settings", "{n} kun": "{n} days", "{n} ta yordamchi": "{n} helpers", "franchayzing": "franchise", "Balanslaringiz, statistikangiz va promokodlar shu yerda. O'ynash uchun \"O'ynash\" bo'limiga o'ting.": "Your balances, stats and promo codes are here. Open the Games section to play.", "Kafe balansi": "Cafe balance", "Club balansi": "Club balance", "VEX balansi": "VEX balance", "Hali ochilmagan": "Not opened yet", "Promokod": "Promo code", "Saqlash": "Saving", "O'tkazib yuborish": "Skip", "Keyingisi ➡️": "Next ➡️", "Kafe, club yoki VEX promokodini shu yerga kiriting. Tizim mos o'yinni o'zi topadi.": "Enter a cafe, club or VEX promo code here. The system finds the right game.", "Orqaga": "Back", "Rollar va yordamchilar": "Roles and helpers", "Rollarni ko'rish": "View roles", "Yordamchilar": "Helpers", "Mafia rollari, ularning vazifalari va do'kondagi yordamchilar ro'yxati.": "Mafia roles, their tasks and the list of shop helpers.", "Qo'llash": "Apply", "Bo'limlar": "Sections", "Sizning balansingiz": "Your balance", "VEX onlayn Mafia g'alabasi va promokodlar orqali olinadi.": "VEX is earned by winning online Mafia and through promo codes.", "✔️ Qo'llash": "✔️ Apply", "📚 Bo'limlar": "📚 Sections"});
 Object.assign(UI_TR.ru, {"Mini imperiya": "Мини-империя", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn xonada.": "Пошаговая стратегия: с ботом или онлайн в комнате с друзьями", "Bepul o'yin": "Бесплатная игра", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn.": "Пошаговая стратегия: с ботом или онлайн с друзьями.", "Bot bilan": "С ботом", "Onlayn": "Онлайн", "Bot bilan boshlash": "Начать с ботом", "Onlayn xona yaratish": "Создать онлайн-комнату", "Yoki xona kodini kiriting:": "Или введите код комнаты:", "Kirish": "Войти", "Ochiq xonalar": "Открытые комнаты", "Hozircha ochiq xona yo'q. Yangi xona yarating.": "Открытых комнат пока нет. Создайте новую.", "Yangilash": "Обновить", "Saqlangan o'yinni davom ettirish": "Продолжить сохранённую игру", "Xona kodi (raqibga yuboring):": "Код комнаты (отправьте сопернику):", "Raqib kutilmoqda...": "Ждём соперника...", "Xonadan chiqish": "Выйти из комнаты", "Qoidalar": "Правила", "Navbatni tugatish": "Завершить ход", "Menyu": "Меню", "Qurilish": "Строительство", "Armiya": "Армия", "Sizning navbatingiz": "Ваш ход", "Raqib navbati — kuting": "Ход соперника — ждите", "Bot o'ynayapti...": "Бот ходит...", "Xona chati": "Чат комнаты", "Xabar yozing...": "Напишите сообщение...", "Hali xabar yo'q": "Сообщений пока нет", "Jurnal": "Журнал", "Statistika": "Статистика", "Birlikni tanlang yoki katakka bosing: ma'lumot shu yerda chiqadi.": "Выберите юнита или клетку — информация появится здесь.", "Maqsad: raqibning shahrini (25 jon) yo'q qilish yoki 60 navbatdan keyin kuchliroq bo'lish.": "Цель: уничтожить город соперника (25 жизней) или стать сильнее к 60 ходу.", "Birlikni tanlang, yashil katakka yuring (navbatda bir marta). Yurgandan keyin yonidagi dushmanga hujum qilishingiz mumkin.": "Выберите юнита и идите на зелёную клетку (один раз за ход). После хода можно атаковать врага рядом.", "Suv o'tib bo'lmaydi. O'rmon va tog' himoya beradi, lekin yurish sarfi ko'p.": "Вода непроходима. Лес и горы дают защиту, но на них тратится больше хода.", "🪙 va 🌾 resurs katakchalarini egallasangiz, har navbatda daromad beradi. Shahar har navbatda 2 🪙 soliq beradi.": "Захват клеток 🪙 и 🌾 даёт доход каждый ход. Город приносит 2 🪙 налога в ход.", "3 tadan ortiq birlik har navbatda 1 🌾 oziq sarflaydi. Oziq yetmasa, birliklar zaiflashadi.": "Больше 3 юнитов каждый ход едят 1 🌾. Если еды не хватает, юниты слабеют.", "🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "🏹 Лучник стреляет на 2 клетки и не получает ответного удара.", "Har 6 navbatda tasodifiy voqea bo'ladi (yomg'ir, qurg'oqchilik, yarmarka, vabo).": "Каждые 6 ходов случается событие (дождь, засуха, ярмарка, чума).", "Onlayn: ikkala o'yinchi bir xil xona kodini kiritadi. Harakatlar darhol raqibga ko'rinadi.": "Онлайн: оба игрока вводят один код комнаты. Ходы сразу видны сопернику.", "Yangi o'yin (bot, ": "Новая игра (бот, ", "Yangi o'yin": "Новая игра", "Qiyin": "Сложный", "O'rta": "Средний", "Oson": "Лёгкий", "Vaqt tugadi: durang!": "Время вышло: ничья!", "Bu yerga yurib bo'lmaydi": "Туда нельзя пойти", "Sizning shahar": "Ваш город", "Armiya to'lgan (10 ta)": "Армия полная (10)", "Resurs yetarli emas": "Недостаточно ресурсов", "Bu navbatda shahar allaqachon qurilgan": "В этом ходу город уже строил", "Bu bino allaqachon bor": "Это здание уже есть", "Shahar atrofida bo'sh joy yo'q": "Вокруг города нет свободного места", "Kod 6 ta harf yoki raqamdan iborat bo'lsin": "Код должен состоять из 6 букв или цифр", "Bunday xona topilmadi": "Такая комната не найдена", "Bu xona allaqachon to'lgan": "Эта комната уже заполнена", "Xona boshqa o'yinchi bilan band bo'ldi": "Комната уже занята другим игроком", "Xonaga ulanilmoqda...": "Подключение к комнате...", "Xona yaratilmoqda...": "Создаём комнату...", "Xona o'chirilgan": "Комната удалена", "Onlayn o'yindan chiqsangiz, raqib xonada yolg'iz qoladi. Chiqilsinmi?": "Если выйдете из онлайн-игры, соперник останется в комнате один. Выйти?", "Ro'yxatni yuklab bo'lmadi (Firebase qoidasida mini/rooms ruxsatini tekshiring)": "Не удалось загрузить список (проверьте в правилах Firebase доступ mini/rooms)", "Sizning xonangiz": "Ваша комната", "Qayta kirish": "Вернуться"});
 Object.assign(UI_TR.ru, {"Navbat": "Ход", "armiya": "армия", "Statistika": "Статистика", "zarar": "урон", "yo'qotish": "потери", "yo'q qilish": "уничтожено", "resurs": "ресурсы", "🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "🏹 Лучник стреляет на 2 клетки и не получает ответного удара.", "Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "Лучник стреляет на 2 клетки и не получает ответного удара.", "30 🪙 · +3 oziq/navbat": "30 🪙 · +3 🌾 в ход", "40 🪙 · +2 oltin/navbat": "40 🪙 · +2 🪙 в ход", "25 🪙 · 10 🌾 · 🏛 Kazarma kerak": "25 🪙 · 10 🌾 · 🏛 нужна Казарма", "30 🪙 · 8 🌾 · 🏛 Kazarma kerak": "30 🪙 · 8 🌾 · 🏛 нужна Казарма", "50 🪙 · 15 🌾 · 🏛 Otxona kerak": "50 🪙 · 15 🌾 · 🏛 нужна Конюшня", "Yangi o'yin (bot, Oson). Siz ko'k shahar bilan chap yuqorida.": "Новая игра (бот, Лёгкий). Ваш город — слева вверху.", "Yangi o'yin (bot, O'rta). Siz ko'k shahar bilan chap yuqorida.": "Новая игра (бот, Средний). Ваш город — слева вверху.", "Yangi o'yin (bot, Qiyin). Siz ko'k shahar bilan chap yuqorida.": "Новая игра (бот, Сложный). Ваш город — слева вверху."});
-Object.assign(UI_TR.ru, {"AI suhbatchi": "AI-собеседник", "Yozma suhbat: o'yinlarni tushuntiradi va qanday o'ynashni o'rgatadi.": "Письменный чат: объясняет игры и учит, как в них играть.", "Yozma savol-javob: o'yinlarni tushuntiradi va o'rgatadi.": "Письменные вопросы и ответы: объясняет игры и учит играть.", "Ochilmagan": "Не открыто", "Ochilgan": "Открыто", "Ochish": "Открыть", "Suhbatni tozalash": "Очистить чат", "Savolingizni yozing...": "Напишите вопрос...", "Yozmoqda...": "Печатает...", "Salom! Savolingizni yozing yoki pastdagi tayyor savollardan birini tanlang.": "Привет! Напишите вопрос или выберите один из готовых вопросов ниже.", "Kafeni qanday boshlayman?": "Как начать кафе?", "Game club qanday o'ynaladi?": "Как играть в игровой клуб?", "VEX nima va qanday olinadi?": "Что такое VEX и как его получить?", "Mini imperiyada qanday g'alaba qozonaman?": "Как выиграть в Мини-империи?", "Javob kechikdi. Qayta urinib ko'ring.": "Ответ задерживается. Попробуйте ещё раз.", "AI javob bermadi. Keyinroq urinib ko'ring.": "AI не ответил. Попробуйте позже.", "AI serveri hali ulanmagan. Admin AI_ENDPOINT manzilini sozlashi kerak.": "AI-сервер ещё не подключён. Администратору нужно задать AI_ENDPOINT.", "AI serveri sozlanmagan": "AI-сервер не настроен", "AI serveri hali ulanmagan": "AI-сервер ещё не подключён", "AI suhbatchi ochildi!": "AI-собеседник открыт!", "Men faqat matn bilan yordam beraman": "Я помогаю только текстом"});
 Object.assign(UI_TR.en, {"Mini imperiya": "Mini Empire", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn xonada.": "Turn-based strategy: vs a bot or online in a room with friends.", "Bepul o'yin": "Free game", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn.": "Turn-based strategy: vs a bot or online with friends.", "Bot bilan": "vs Bot", "Onlayn": "Online", "Bot bilan boshlash": "Start vs bot", "Onlayn xona yaratish": "Create online room", "Yoki xona kodini kiriting:": "Or enter a room code:", "Kirish": "Join", "Ochiq xonalar": "Open rooms", "Hozircha ochiq xona yo'q. Yangi xona yarating.": "No open rooms yet. Create a new one.", "Yangilash": "Refresh", "Saqlangan o'yinni davom ettirish": "Continue saved game", "Xona kodi (raqibga yuboring):": "Room code (send it to your opponent):", "Raqib kutilmoqda...": "Waiting for opponent...", "Xonadan chiqish": "Leave room", "Qoidalar": "Rules", "Navbatni tugatish": "End turn", "Menyu": "Menu", "Qurilish": "Build", "Armiya": "Army", "Sizning navbatingiz": "Your turn", "Raqib navbati — kuting": "Opponent's turn — wait", "Bot o'ynayapti...": "Bot is playing...", "Xona chati": "Room chat", "Xabar yozing...": "Write a message...", "Hali xabar yo'q": "No messages yet", "Jurnal": "Log", "Statistika": "Stats", "Birlikni tanlang yoki katakka bosing: ma'lumot shu yerda chiqadi.": "Select a unit or a tile — details appear here.", "Maqsad: raqibning shahrini (25 jon) yo'q qilish yoki 60 navbatdan keyin kuchliroq bo'lish.": "Goal: destroy the opponent's city (25 HP) or be stronger after 60 turns.", "Birlikni tanlang, yashil katakka yuring (navbatda bir marta). Yurgandan keyin yonidagi dushmanga hujum qilishingiz mumkin.": "Select a unit and move to a green tile (once per turn). After moving you can attack an adjacent enemy.", "Suv o'tib bo'lmaydi. O'rmon va tog' himoya beradi, lekin yurish sarfi ko'p.": "Water is impassable. Forests and mountains give defence but cost more movement.", "🪙 va 🌾 resurs katakchalarini egallasangiz, har navbatda daromad beradi. Shahar har navbatda 2 🪙 soliq beradi.": "Capturing 🪙 and 🌾 tiles gives income each turn. The city pays 2 🪙 tax per turn.", "3 tadan ortiq birlik har navbatda 1 🌾 oziq sarflaydi. Oziq yetmasa, birliklar zaiflashadi.": "More than 3 units eat 1 🌾 per turn. If food runs out, units weaken.", "🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "🏹 Archer shoots 2 tiles away and takes no return fire.", "Har 6 navbatda tasodifiy voqea bo'ladi (yomg'ir, qurg'oqchilik, yarmarka, vabo).": "Every 6 turns a random event happens (rain, drought, fair, plague).", "Onlayn: ikkala o'yinchi bir xil xona kodini kiritadi. Harakatlar darhol raqibga ko'rinadi.": "Online: both players enter the same room code. Moves are visible to the opponent at once.", "Yangi o'yin (bot, ": "New game (bot, ", "Yangi o'yin": "New game", "Qiyin": "Hard", "O'rta": "Normal", "Oson": "Easy", "Vaqt tugadi: durang!": "Time is up: draw!", "Bu yerga yurib bo'lmaydi": "Can't move there", "Sizning shahar": "Your city", "Armiya to'lgan (10 ta)": "Army is full (10)", "Resurs yetarli emas": "Not enough resources", "Bu navbatda shahar allaqachon qurilgan": "The city already built this turn", "Bu bino allaqachon bor": "This building already exists", "Shahar atrofida bo'sh joy yo'q": "No free space around the city", "Kod 6 ta harf yoki raqamdan iborat bo'lsin": "The code must be 6 letters or digits", "Bunday xona topilmadi": "Room not found", "Bu xona allaqachon to'lgan": "This room is already full", "Xona boshqa o'yinchi bilan band bo'ldi": "The room was taken by another player", "Xonaga ulanilmoqda...": "Connecting to room...", "Xona yaratilmoqda...": "Creating room...", "Xona o'chirilgan": "Room was deleted", "Onlayn o'yindan chiqsangiz, raqib xonada yolg'iz qoladi. Chiqilsinmi?": "If you leave the online game, your opponent stays in the room alone. Leave?", "Ro'yxatni yuklab bo'lmadi (Firebase qoidasida mini/rooms ruxsatini tekshiring)": "Couldn't load the list (check mini/rooms access in Firebase rules)", "Sizning xonangiz": "Your room", "Qayta kirish": "Rejoin"});
 Object.assign(UI_TR.en, {"Navbat": "Turn", "armiya": "army", "Statistika": "Stats", "zarar": "damage", "yo'qotish": "losses", "yo'q qilish": "kills", "resurs": "resources", "🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "🏹 Archer shoots 2 tiles away and takes no return fire.", "Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "Archer shoots 2 tiles away and takes no return fire.", "30 🪙 · +3 oziq/navbat": "30 🪙 · +3 🌾 per turn", "40 🪙 · +2 oltin/navbat": "40 🪙 · +2 🪙 per turn", "25 🪙 · 10 🌾 · 🏛 Kazarma kerak": "25 🪙 · 10 🌾 · 🏛 needs Barracks", "30 🪙 · 8 🌾 · 🏛 Kazarma kerak": "30 🪙 · 8 🌾 · 🏛 needs Barracks", "50 🪙 · 15 🌾 · 🏛 Otxona kerak": "50 🪙 · 15 🌾 · 🏛 needs Stable", "Yangi o'yin (bot, Oson). Siz ko'k shahar bilan chap yuqorida.": "New game (bot, Easy). Your city is top-left.", "Yangi o'yin (bot, O'rta). Siz ko'k shahar bilan chap yuqorida.": "New game (bot, Normal). Your city is top-left.", "Yangi o'yin (bot, Qiyin). Siz ko'k shahar bilan chap yuqorida.": "New game (bot, Hard). Your city is top-left."});
-Object.assign(UI_TR.en, {"AI suhbatchi": "AI chat", "Yozma suhbat: o'yinlarni tushuntiradi va qanday o'ynashni o'rgatadi.": "Written chat: explains the games and teaches you how to play.", "Yozma savol-javob: o'yinlarni tushuntiradi va o'rgatadi.": "Written Q&A: explains the games and teaches you how to play.", "Ochilmagan": "Locked", "Ochilgan": "Unlocked", "Ochish": "Unlock", "Suhbatni tozalash": "Clear chat", "Savolingizni yozing...": "Type your question...", "Yozmoqda...": "Typing...", "Salom! Savolingizni yozing yoki pastdagi tayyor savollardan birini tanlang.": "Hi! Type your question or pick one of the ready questions below.", "Kafeni qanday boshlayman?": "How do I start the cafe?", "Game club qanday o'ynaladi?": "How is the game club played?", "VEX nima va qanday olinadi?": "What is VEX and how do I get it?", "Mini imperiyada qanday g'alaba qozonaman?": "How do I win in Mini Empire?", "Javob kechikdi. Qayta urinib ko'ring.": "The answer is taking too long. Try again.", "AI javob bermadi. Keyinroq urinib ko'ring.": "The AI did not answer. Try later.", "AI serveri hali ulanmagan. Admin AI_ENDPOINT manzilini sozlashi kerak.": "The AI server is not connected yet. The admin must set AI_ENDPOINT.", "AI serveri sozlanmagan": "AI server is not configured", "AI serveri hali ulanmagan": "AI server is not connected yet", "AI suhbatchi ochildi!": "AI chat unlocked!", "Men faqat matn bilan yordam beraman": "I can only help with text"});
 const UI_TR_PAT = Object.entries(UI_TR.ru).filter(([k]) => k.includes("{n}"));
 const UI_TR_SUB = Object.keys(UI_TR.ru).filter((k) => k.length >= 12 && !k.includes("{n}")).sort((a, b) => b.length - a.length);
 const UI_CORE = /^(\s*[^A-Za-zʻ’'‘ÀÖÇĞŞÜ0-9{]*)([\s\S]*?)(\s*)$/;
@@ -5514,6 +5544,1806 @@ const UI_CORE = /^(\s*[^A-Za-zʻ’'‘ÀÖÇĞŞÜ0-9{]*)([\s\S]*?)(\s*)$/;
 /* ===================== O'ZBEK LOTIN ALIFBOSI (faqat uz rejimi, ekrandagi matn) ===================== */
 // sh→ş, ch→ç, o'→ö, g'→ğ. Kod va tugmalar o'zgarmaydi: faqat ko'rinadigan matn (text node) almashtiriladi.
 const UZ_APOS = "['’ʻ‘`]";
+/* ===================== DO'STLAR (ID orqali) ===================== */
+// Firebase joylari: /fid/<ID> (ID egasi), /users/<uid> (ID va login), /friends/<uid>/<do'st uid>,
+// /freq/<kimga>/<kimdan> (kiruvchi so'rov), /fsent/<kimdan>/<kimga> (yuborilgan so'rov), /online/<uid> (faollik vaqti)
+class FrErr extends Error {}
+const FR = (() => {
+  const ONLINE_MS = 150000;   // shu vaqt ichida faol bo'lsa "onlayn" hisoblanadi
+  const BEAT_MS = 60000;      // faollik signali oralig'i
+  const REFRESH_MS = 10000;   // do'stlar ekranini yangilash oralig'i
+  let myId = null, myUid = null;
+  let friends = {}, incoming = {}, sent = {}, online = {};
+  let loaded = false, busy = false, started = false;
+
+  const uid = () => (FB_AUTH && FB_AUTH.uid) || null;
+  const ready = () => !!(uid() && loadAccount() && FIREBASE_URL);
+
+  async function req(method, path, body) {
+    await fbEnsure();
+    const opt = { method, headers: { "Content-Type": "application/json" } };
+    if (body !== undefined) opt.body = JSON.stringify(body);
+    const r = await fetchT(fbUrl(path), opt);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  }
+
+  // Har hisobga bir marta 6 xonali ID beriladi
+  async function ensureMyId() {
+    const u = uid(), a = loadAccount();
+    if (myId && myUid === u) return myId;
+    const prof = await req("GET", "/users/" + u + ".json");
+    if (prof && prof.id) { myId = String(prof.id); myUid = u; return myId; }
+    for (let i = 0; i < 25; i++) {
+      const cand = String(100000 + Math.floor(Math.random() * 900000));
+      if (await req("GET", "/fid/" + cand + ".json")) continue;
+      await req("PUT", "/fid/" + cand + ".json", { uid: u, login: a.login });
+      await req("PUT", "/users/" + u + ".json", { id: cand, login: a.login });
+      myId = cand; myUid = u;
+      return myId;
+    }
+    throw new FrErr("ID yaratib bo'lmadi, qayta urinib ko'ring");
+  }
+
+  async function load() {
+    if (!ready()) return;
+    try {
+      await ensureMyId();
+      const u = uid();
+      const [f, i, s] = await Promise.all([
+        req("GET", "/friends/" + u + ".json"),
+        req("GET", "/freq/" + u + ".json"),
+        req("GET", "/fsent/" + u + ".json"),
+      ]);
+      friends = f || {}; incoming = i || {}; sent = s || {};
+      const ids = Object.keys(friends);
+      const seen = await Promise.all(ids.map((x) => req("GET", "/online/" + x + ".json").catch(() => 0)));
+      online = {};
+      ids.forEach((x, k) => { online[x] = Number(seen[k]) || 0; });
+      loaded = true;
+    } catch (e) {
+      ui.err = { k: "fr", msg: e instanceof FrErr ? e.message : "❌ " + netMsg(e) };
+    }
+    if (ui.screen === "friends") render();
+  }
+
+  // O'zining faolligini belgilaydi: do'stlar uni "onlayn" deb ko'radi
+  async function beat() {
+    if (!ready()) return;
+    try { await req("PUT", "/online/" + uid() + ".json", Date.now()); } catch (e) { /* keyingi safar qayta uriniladi */ }
+  }
+
+  function start() {
+    if (started || !ready()) return;
+    started = true;
+    beat();
+    setInterval(() => { if (!document.hidden) beat(); }, BEAT_MS);
+    setInterval(() => { if (ui.screen === "friends" && !busy && !isTyping() && !document.hidden) load(); }, REFRESH_MS);
+  }
+
+  function enter() {
+    if (myUid !== uid()) { myId = null; myUid = null; }
+    loaded = false;
+    load();
+  }
+
+  async function run(fn) {
+    if (busy) return;
+    busy = true; ui.err = null; render();
+    try {
+      const done = await fn();
+      if (done) toast(done, "good");
+      if (ui.draft.frId && done && done.indexOf("So'rov yuborildi") === 0) ui.draft.frId = "";
+      await load();
+    } catch (e) {
+      ui.err = { k: "fr", msg: e instanceof FrErr ? e.message : "❌ " + netMsg(e) };
+    } finally {
+      busy = false; render();
+    }
+  }
+
+  // Ikki tomonlama do'stlik: ikkala ro'yxatga ham yoziladi
+  async function acceptFrom(x, r) {
+    const t = Date.now();
+    await req("PUT", "/friends/" + uid() + "/" + x + ".json", { login: r.login, id: r.id, since: t });
+    await req("PUT", "/friends/" + x + "/" + uid() + ".json", { login: loadAccount().login, id: myId, since: t });
+    await req("DELETE", "/freq/" + uid() + "/" + x + ".json");
+    await req("DELETE", "/fsent/" + x + "/" + uid() + ".json").catch(() => {});
+  }
+
+  async function addById() {
+    const raw = String(ui.draft.frId || "").trim();
+    if (!/^\d{6}$/.test(raw)) throw new FrErr("ID 6 ta raqamdan iborat bo'lishi kerak");
+    await ensureMyId();
+    if (raw === myId) throw new FrErr("O'zingizni do'st qilib bo'lmaydi");
+    const t = await req("GET", "/fid/" + raw + ".json");
+    if (!t || !t.uid) throw new FrErr("Bunday ID topilmadi");
+    if (friends[t.uid]) throw new FrErr("Bu o'yinchi allaqachon do'stingiz");
+    if (incoming[t.uid]) {   // u allaqachon so'rov yuborgan bo'lsa, darhol qabul qilamiz
+      await acceptFrom(t.uid, incoming[t.uid]);
+      return "✅ Do'st bo'ldingiz: " + t.login;
+    }
+    if (sent[t.uid]) throw new FrErr("So'rov allaqachon yuborilgan");
+    const at = Date.now();
+    await req("PUT", "/freq/" + t.uid + "/" + uid() + ".json", { login: loadAccount().login, id: myId, at });
+    await req("PUT", "/fsent/" + uid() + "/" + t.uid + ".json", { login: t.login, id: raw, at });
+    return "So'rov yuborildi: " + t.login;
+  }
+
+  function copyId() {
+    if (!myId) return;
+    const ok = () => toast("📋 ID nusxalandi", "good");
+    try { navigator.clipboard.writeText(myId).then(ok, () => toast("ID: " + myId, "info")); } catch (e) { toast("ID: " + myId, "info"); }
+  }
+
+  function act(a, b) {
+    if (a === "add") return run(addById);
+    if (a === "accept") return run(async () => {
+      const r = incoming[b]; if (!r) throw new FrErr("So'rov topilmadi");
+      await acceptFrom(b, r);
+      return "✅ Do'st bo'ldingiz: " + r.login;
+    });
+    if (a === "reject") return run(async () => {
+      await req("DELETE", "/freq/" + uid() + "/" + b + ".json");
+      await req("DELETE", "/fsent/" + b + "/" + uid() + ".json").catch(() => {});
+      return "So'rov rad etildi";
+    });
+    if (a === "cancel") return run(async () => {
+      await req("DELETE", "/freq/" + b + "/" + uid() + ".json");
+      await req("DELETE", "/fsent/" + uid() + "/" + b + ".json").catch(() => {});
+      return "So'rov bekor qilindi";
+    });
+    if (a === "remove") {
+      if (!confirm("Bu do'stni o'chirasizmi?")) return;
+      return run(async () => {
+        await req("DELETE", "/friends/" + uid() + "/" + b + ".json");
+        await req("DELETE", "/friends/" + b + "/" + uid() + ".json").catch(() => {});
+        return "Do'st o'chirildi";
+      });
+    }
+    if (a === "reload") return load();
+    if (a === "copy") return copyId();
+  }
+
+  function view() {
+    if (!ready()) return `<section class="panel"><h3>👥 Do'stlar</h3><p class="hint">Do'stlar ro'yxati uchun avval hisobga kiring.</p></section>`;
+    const now = Date.now();
+    const myIdText = myUid === uid() && myId ? myId : "…";
+    const inc = Object.entries(incoming).map(([x, r]) => row("📩", esc(r.login), "ID: " + esc(r.id),
+      btn("✅ Qabul", "fr:accept:" + x, { small: true, cls: "btn-teal" }) + " " + btn("✖", "fr:reject:" + x, { small: true, cls: "btn-ghost" }))).join("");
+    const out = Object.entries(sent).map(([x, r]) => row("📤", esc(r.login), "ID: " + esc(r.id) + " · kutilmoqda",
+      btn("↩️ Bekor", "fr:cancel:" + x, { small: true, cls: "btn-ghost" }))).join("");
+    const list = Object.entries(friends)
+      .map(([x, f]) => ({ x, f, on: now - (online[x] || 0) < ONLINE_MS }))
+      .sort((p, q) => (Number(q.on) - Number(p.on)) || String(p.f.login).localeCompare(String(q.f.login)))
+      .map(({ x, f, on }) => row(on ? "🟢" : "⚪", esc(f.login), "ID: " + esc(f.id) + " · " + (on ? "onlayn" : "oflayn"),
+        btn("🗑", "fr:remove:" + x, { small: true, cls: "btn-ghost" }))).join("");
+    return `<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>👥 Do'stlar</h2>
+        <p>Do'stlaringiz sizni ID orqali topadi.</p></section>
+      <section class="panel"><h3>🆔 Sizning ID'ingiz</h3>
+        <p class="hint">Bu raqamni do'stingizga yuboring. U sizga do'stlik so'rovi yuboradi.</p>
+        <div class="field"><b style="font-size:22px;letter-spacing:2px">${esc(myIdText)}</b>${btn("📋 Nusxalash", "fr:copy", { small: true, cls: "btn-ghost" })}</div></section>
+      <section class="panel"><h3>➕ Do'st qo'shish</h3>
+        <div class="field"><input class="input ${errClass("fr")}" data-draft="frId" inputmode="numeric" maxlength="6" placeholder="Do'stingizning 6 xonali ID" value="${esc(ui.draft.frId || "")}">${btn("📨 So'rov", "fr:add", { cls: "btn-teal" })}</div>
+        ${errLine("fr")}</section>
+      ${inc ? `<section class="panel"><h3>📩 Kiruvchi so'rovlar</h3>${inc}</section>` : ""}
+      <section class="panel"><h3>👫 Do'stlar (${Object.keys(friends).length})</h3>
+        ${!loaded ? '<p class="hint">Yuklanmoqda...</p>' : list || '<p class="hint">Hali do\'stlar yo\'q. ID orqali so\'rov yuboring.</p>'}</section>
+      ${out ? `<section class="panel"><h3>📤 Yuborilgan so'rovlar</h3>${out}</section>` : ""}
+      <div class="mt">${btn("🔄 Yangilash", "fr:reload", { small: true, cls: "btn-ghost" })}</div>`;
+  }
+
+  return { view, act, enter, start };
+})();
+
+/* ===================== SHAXMAT VA SHASHKA QOIDALARI ===================== */
+// Ikkala o'yin ham sof funksiyalar: holat (state) o'zgarmaydi, apply() yangi holat qaytaradi.
+const CHESS = (() => {
+  const DN = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+  const DK = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+  const DB = [[-1,-1],[-1,1],[1,-1],[1,1]];
+  const DR = [[-1,0],[1,0],[0,-1],[0,1]];
+  const VAL = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 0 };
+  const sq = (r, c) => r * 8 + c;
+  const rr = (s) => s >> 3;
+  const cc = (s) => s & 7;
+  const inb = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+  const opp = (col) => (col === "w" ? "b" : "w");
+
+  function init() {
+    const b = new Array(64).fill("");
+    const back = ["R", "N", "B", "Q", "K", "B", "N", "R"];
+    for (let c = 0; c < 8; c++) {
+      b[sq(0, c)] = "b" + back[c]; b[sq(1, c)] = "bP";
+      b[sq(6, c)] = "wP"; b[sq(7, c)] = "w" + back[c];
+    }
+    return { b, t: "w", c: "KQkq", ep: -1, hm: 0 };
+  }
+
+  // s katakdagi kare "by" rangi tomonidan urilyaptimi?
+  function attacked(b, s, by) {
+    const r = rr(s), c = cc(s);
+    const pr = by === "w" ? r + 1 : r - 1;          // oq piyoda pastdan (r+1) uradi, qora piyoda yuqoridan (r-1)
+    for (const dc of [-1, 1]) if (inb(pr, c + dc) && b[sq(pr, c + dc)] === by + "P") return true;
+    for (const [dr, dc] of DN) if (inb(r + dr, c + dc) && b[sq(r + dr, c + dc)] === by + "N") return true;
+    for (const [dr, dc] of DK) if (inb(r + dr, c + dc) && b[sq(r + dr, c + dc)] === by + "K") return true;
+    for (const [dirs, t1, t2] of [[DB, "B", "Q"], [DR, "R", "Q"]]) {
+      for (const [dr, dc] of dirs) {
+        let y = r + dr, x = c + dc;
+        while (inb(y, x)) {
+          const p = b[sq(y, x)];
+          if (p) { if (p === by + t1 || p === by + t2) return true; break; }
+          y += dr; x += dc;
+        }
+      }
+    }
+    return false;
+  }
+
+  function kingSq(b, col) { return b.indexOf(col + "K"); }
+  function inCheck(b, col) { const k = kingSq(b, col); return k >= 0 && attacked(b, k, opp(col)); }
+
+  function addP(out, f, t, promo) {
+    if (promo) out.push({ f, t, pr: "Q" }); else out.push({ f, t });
+  }
+
+  // Qoida bo'yicha (shoh xavfsizligini hisobga olmasdan) barcha yurishlar
+  function pseudo(st) {
+    const out = [], b = st.b, col = st.t, o = opp(col);
+    for (let s = 0; s < 64; s++) {
+      const p = b[s];
+      if (!p || p[0] !== col) continue;
+      const r = rr(s), c = cc(s), k = p[1];
+      if (k === "P") {
+        const dir = col === "w" ? -1 : 1, start = col === "w" ? 6 : 1, last = col === "w" ? 0 : 7;
+        const r1 = r + dir;
+        if (inb(r1, c) && !b[sq(r1, c)]) {
+          addP(out, s, sq(r1, c), r1 === last);
+          const r2 = r + 2 * dir;
+          if (r === start && !b[sq(r2, c)]) out.push({ f: s, t: sq(r2, c) });
+        }
+        for (const dc of [-1, 1]) {
+          if (!inb(r1, c + dc)) continue;
+          const to = sq(r1, c + dc), tp = b[to];
+          if ((tp && tp[0] === o) || (to === st.ep && !tp)) addP(out, s, to, r1 === last);
+        }
+      } else if (k === "N" || k === "K") {
+        const dirs = k === "N" ? DN : DK;
+        for (const [dr, dc] of dirs) {
+          if (!inb(r + dr, c + dc)) continue;
+          const to = sq(r + dr, c + dc), tp = b[to];
+          if (!tp || tp[0] === o) out.push({ f: s, t: to });
+        }
+        if (k === "K") addCastle(out, st, s);
+      } else {
+        const dirs = k === "B" ? DB : k === "R" ? DR : DK.slice();
+        for (const [dr, dc] of dirs) {
+          let y = r + dr, x = c + dc;
+          while (inb(y, x)) {
+            const to = sq(y, x), tp = b[to];
+            if (!tp) out.push({ f: s, t: to });
+            else { if (tp[0] === o) out.push({ f: s, t: to }); break; }
+            y += dr; x += dc;
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function addCastle(out, st, s) {
+    const b = st.b, col = st.t, o = opp(col);
+    const home = col === "w" ? 60 : 4;
+    if (s !== home || attacked(b, home, o)) return;
+    const ks = col === "w" ? "K" : "k", qs = col === "w" ? "Q" : "q";
+    if (st.c.includes(ks) && !b[home + 1] && !b[home + 2] && b[home + 3] === col + "R" &&
+        !attacked(b, home + 1, o) && !attacked(b, home + 2, o)) out.push({ f: home, t: home + 2, cs: 1 });
+    if (st.c.includes(qs) && !b[home - 1] && !b[home - 2] && !b[home - 3] && b[home - 4] === col + "R" &&
+        !attacked(b, home - 1, o) && !attacked(b, home - 2, o)) out.push({ f: home, t: home - 2, cs: 1 });
+  }
+
+  function apply(st, m) {
+    const b = st.b.slice(), col = st.t, o = opp(col);
+    const p = b[m.f], cap = b[m.t];
+    let hm = (cap || p[1] === "P") ? 0 : st.hm + 1;
+    b[m.t] = m.pr ? col + m.pr : p;
+    b[m.f] = "";
+    if (p[1] === "P" && m.t === st.ep && !cap) { b[sq(rr(m.f), cc(m.t))] = ""; hm = 0; }
+    if (m.cs) {
+      if (m.t === m.f + 2) { b[m.f + 3] = ""; b[m.f + 1] = col + "R"; }
+      else { b[m.f - 4] = ""; b[m.f - 1] = col + "R"; }
+    }
+    const ep = (p[1] === "P" && Math.abs(rr(m.t) - rr(m.f)) === 2) ? (m.f + m.t) / 2 : -1;
+    let c = st.c;
+    if (p[1] === "K") c = c.replace(col === "w" ? /[KQ]/g : /[kq]/g, "");
+    const rm = (s) => {
+      if (s === 0) c = c.replace("q", ""); if (s === 7) c = c.replace("k", "");
+      if (s === 56) c = c.replace("Q", ""); if (s === 63) c = c.replace("K", "");
+    };
+    rm(m.f); rm(m.t);
+    return { b, t: o, c, ep, hm };
+  }
+
+  function legal(st) {
+    return pseudo(st).filter((m) => !inCheck(apply(st, m).b, st.t));
+  }
+
+  function status(st) {
+    if (legal(st).length === 0) {
+      if (inCheck(st.b, st.t)) return { over: true, win: opp(st.t), why: "mate" };
+      return { over: true, win: null, why: "stalemate" };
+    }
+    if (st.hm >= 100) return { over: true, win: null, why: "fifty" };
+    return { over: false, win: null, why: "" };
+  }
+
+  function evalFor(st) {
+    let v = 0;
+    for (let s = 0; s < 64; s++) {
+      const p = st.b[s];
+      if (!p) continue;
+      const val = VAL[p[1]];
+      v += p[0] === "w" ? val : -val;
+    }
+    return st.t === "w" ? v : -v;
+  }
+
+  function search(st, depth, alpha, beta) {
+    const ms = legal(st);
+    if (!ms.length) return inCheck(st.b, st.t) ? -100000 - depth : 0;
+    if (depth <= 0) return evalFor(st);
+    let best = -Infinity;
+    for (const m of ms) {
+      const v = -search(apply(st, m), depth - 1, -beta, -alpha);
+      if (v > best) best = v;
+      if (v > alpha) alpha = v;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+
+  // depth — yarim yurishlar soni (plies). rnd — tasodifiy yurish ehtimoli (oson daraja uchun)
+  function bestMove(st, depth, rnd) {
+    const ms = legal(st);
+    if (!ms.length) return null;
+    if (rnd && Math.random() < rnd) return ms[Math.floor(Math.random() * ms.length)];
+    let best = null, bv = -Infinity;
+    for (const m of ms.slice().sort(() => Math.random() - 0.5)) {
+      const v = -search(apply(st, m), depth - 1, -Infinity, Infinity);
+      if (v > bv) { bv = v; best = m; }
+    }
+    return best;
+  }
+
+  return {
+    init, legal, apply, status, bestMove, inCheck: (st) => inCheck(st.b, st.t),
+    from: (m) => m.f, to: (m) => m.t, key: (m) => m.f + "-" + m.t,
+    matchKey: (legalMs, key) => legalMs.find((m) => m.f + "-" + m.t === key) || null,
+  };
+})();
+
+const DRAUGHTS = (() => {
+  const DIR = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+  const isDark = (r, c) => (r + c) % 2 === 1;
+  const rr = (s) => s >> 3;
+  const cc = (s) => s & 7;
+  const sq = (r, c) => r * 8 + c;
+  const inb = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+
+  function init() {
+    const b = new Array(64).fill("");
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      if (!isDark(r, c)) continue;
+      if (r < 3) b[sq(r, c)] = "b"; else if (r > 4) b[sq(r, c)] = "w";
+    }
+    return { b, t: "w", hm: 0 };
+  }
+
+  // Dona (b[s]) uchun bitta sakrash variantlari. Olingan donalar taken to'plamida: ular joyida qoladi va qayta urib bo'lmaydi.
+  function jumps(b, pos, piece, taken) {
+    const r = rr(pos), c = cc(pos), col = piece.toLowerCase(), king = piece !== col;
+    const res = [];
+    for (const [dr, dc] of DIR) {
+      let y = r + dr, x = c + dc;
+      if (king) {
+        while (inb(y, x) && !b[sq(y, x)]) { y += dr; x += dc; }
+        if (!inb(y, x)) continue;
+        const cs = sq(y, x), cp = b[cs];
+        if (!cp || cp.toLowerCase() === col || taken.has(cs)) continue;
+        let ly = y + dr, lx = x + dc;
+        while (inb(ly, lx) && !b[sq(ly, lx)]) { res.push({ to: sq(ly, lx), cap: cs }); ly += dr; lx += dc; }
+      } else {
+        if (!inb(y, x)) continue;
+        const cs = sq(y, x), cp = b[cs];
+        const ly = r + 2 * dr, lx = c + 2 * dc;
+        if (!inb(ly, lx)) continue;
+        const ls = sq(ly, lx);
+        if (cp && cp.toLowerCase() !== col && !taken.has(cs) && !b[ls]) res.push({ to: ls, cap: cs });
+      }
+    }
+    return res;
+  }
+
+  function dfs(b, pos, piece, path, caps, taken, out) {
+    const js = jumps(b, pos, piece, taken);
+    if (!js.length) { if (caps.length) out.push({ path, caps }); return; }
+    for (const j of js) {
+      const t2 = new Set(taken); t2.add(j.cap);
+      dfs(b, j.to, piece, path.concat([j.to]), caps.concat([j.cap]), t2, out);
+    }
+  }
+
+  function captures(st) {
+    const out = [], col = st.t;
+    for (let s = 0; s < 64; s++) {
+      const p = st.b[s];
+      if (!p || p.toLowerCase() !== col) continue;
+      const b2 = st.b.slice(); b2[s] = "";
+      dfs(b2, s, p, [s], [], new Set(), out);
+    }
+    return out;
+  }
+
+  function steps(st) {
+    const out = [], col = st.t, b = st.b;
+    for (let s = 0; s < 64; s++) {
+      const p = b[s];
+      if (!p || p.toLowerCase() !== col) continue;
+      const r = rr(s), c = cc(s), king = p !== col;
+      const dirs = king ? DIR : DIR.filter(([dr]) => (col === "w" ? dr === -1 : dr === 1));
+      for (const [dr, dc] of dirs) {
+        if (king) {
+          let y = r + dr, x = c + dc;
+          while (inb(y, x) && !b[sq(y, x)]) { out.push({ path: [s, sq(y, x)], caps: [] }); y += dr; x += dc; }
+        } else if (inb(r + dr, c + dc) && !b[sq(r + dr, c + dc)]) {
+          out.push({ path: [s, sq(r + dr, c + dc)], caps: [] });
+        }
+      }
+    }
+    return out;
+  }
+
+  // Majburiy urish: bo'lsa, faqat urish yurishlari ruxsat etiladi
+  function legal(st) {
+    const caps = captures(st);
+    return caps.length ? caps : steps(st);
+  }
+
+  function apply(st, m) {
+    const b = st.b.slice(), col = st.t, opp = col === "w" ? "b" : "w";
+    const start = m.path[0], end = m.path[m.path.length - 1];
+    let p = b[start];
+    const manMoved = p === col;                 // oddiy dona (dama emas)
+    b[start] = "";
+    for (const cs of m.caps) b[cs] = "";
+    if (manMoved && rr(end) === (col === "w" ? 0 : 7)) p = col.toUpperCase();   // oxirgi qatorga yetsa — dama
+    b[end] = p;
+    const hm = (m.caps.length || manMoved) ? 0 : st.hm + 1;   // urish yoki oddiy dona yurishi — hisobni nolga tushiradi
+    return { b, t: opp, hm };
+  }
+
+  function status(st) {
+    if (legal(st).length === 0) return { over: true, win: st.t === "w" ? "b" : "w", why: "noMoves" };
+    if (st.hm >= 60) return { over: true, win: null, why: "fifty" };
+    return { over: false, win: null, why: "" };
+  }
+
+  function evalFor(st) {
+    let v = 0;
+    for (let s = 0; s < 64; s++) {
+      const p = st.b[s];
+      if (!p) continue;
+      const col = p.toLowerCase(), king = p !== col;
+      const adv = col === "w" ? 7 - rr(s) : rr(s);
+      const val = (king ? 160 : 100) + (king ? 0 : adv * 4);
+      v += col === "w" ? val : -val;
+    }
+    return st.t === "w" ? v : -v;
+  }
+
+  function search(st, depth, alpha, beta) {
+    const ms = legal(st);
+    if (!ms.length) return -100000 - depth;
+    if (depth <= 0) return evalFor(st);
+    let best = -Infinity;
+    for (const m of ms) {
+      const v = -search(apply(st, m), depth - 1, -beta, -alpha);
+      if (v > best) best = v;
+      if (v > alpha) alpha = v;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+
+  function bestMove(st, depth, rnd) {
+    const ms = legal(st);
+    if (!ms.length) return null;
+    if (rnd && Math.random() < rnd) return ms[Math.floor(Math.random() * ms.length)];
+    let best = null, bv = -Infinity;
+    for (const m of ms.slice().sort(() => Math.random() - 0.5)) {
+      const v = -search(apply(st, m), depth - 1, -Infinity, Infinity);
+      if (v > bv) { bv = v; best = m; }
+    }
+    return best;
+  }
+
+  return {
+    init, legal, apply, status, bestMove,
+    from: (m) => m.path[0], to: (m) => m.path[m.path.length - 1], key: (m) => m.path.join("-"),
+    matchKey: (legalMs, key) => legalMs.find((m) => m.path.join("-") === key) || null,
+  };
+})();
+
+/* ===================== SHAXMAT VA SHASHKA EKRANI (bot va onlayn) ===================== */
+const GM = (() => {
+  const TITLE = { chess: "♟️ Shaxmat", checkers: "🏁 Shashka" };
+  const ENG = { chess: CHESS, checkers: DRAUGHTS };
+  const LEVELS = {
+    chess: [{ n: "Oson", d: 1, r: 0.35 }, { n: "O'rtacha", d: 2, r: 0.08 }, { n: "Qiyin", d: 3, r: 0 }],
+    checkers: [{ n: "Oson", d: 2, r: 0.35 }, { n: "O'rtacha", d: 3, r: 0.08 }, { n: "Qiyin", d: 5, r: 0 }],
+  };
+  const GLYPH = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
+  const WIN_VEX = 30, DAILY_VEX = 150;     // onlayn g'alaba uchun VEX (kunlik limit bilan)
+  const QUEUE_MS = 60000, POLL_MS = 1500;
+  const WHY = { mate: "mat", stalemate: "pat", fifty: "50 yurish qoidasi", noMoves: "yurish qolmadi", resign: "taslim" };
+
+  let G = null;                  // joriy o'yin holati
+  const timers = {};
+  let qBusy = false, pBusy = false;
+
+  const uid = () => (FB_AUTH && FB_AUTH.uid) || null;
+  const ready = () => !!(uid() && loadAccount() && FIREBASE_URL);
+  async function gReq(method, path, body) {
+    await fbEnsure();
+    const opt = { method, headers: { "Content-Type": "application/json" } };
+    if (body !== undefined) opt.body = JSON.stringify(body);
+    const r = await fetchT(fbUrl(path), opt);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  }
+
+  function dayKey() { return new Date().toISOString().slice(0, 10); }
+  function rewardWin() {
+    let rec = { d: "", v: 0 };
+    try { rec = Object.assign(rec, JSON.parse(localStorage.getItem(NS + "gm-daily-v1") || "{}")); } catch (e) { /* xotira yopiq */ }
+    if (rec.d !== dayKey()) rec = { d: dayKey(), v: 0 };
+    if (rec.v + WIN_VEX > DAILY_VEX) return toast(`🏆 Bugungi VEX limiti (${DAILY_VEX}) tugagan`, "info");
+    rec.v += WIN_VEX;
+    try { localStorage.setItem(NS + "gm-daily-v1", JSON.stringify(rec)); } catch (e) { /* xotira yopiq */ }
+    S.vex.money += WIN_VEX; saveState();
+    toast(`🏆 G'alaba! +${WIN_VEX} VEX`, "good");
+  }
+
+  function finish(win, why) {
+    if (G.over) return;
+    G.over = true; G.result = { win, why };
+    if (G.mode === "online" && win === G.side) rewardWin();
+  }
+  function checkEnd() {
+    if (G.over) return;
+    const r = ENG[G.game].status(G.st);
+    if (r.over) finish(r.win, r.why);
+  }
+
+  function stopTimers(keep) {
+    ["bot", "q", "qto", "poll"].forEach((k) => { if (k !== keep) { clearTimeout(timers[k]); clearInterval(timers[k]); timers[k] = null; } });
+  }
+
+  function newGame() {
+    G.st = ENG[G.game].init(); G.sel = null; G.legal = []; G.over = false; G.result = null;
+    G.thinking = false; G.mv = []; G.note = "";
+    stopTimers("q");
+    render();
+  }
+
+  // Bot yurishi: 0.5 soniya "o'ylaydi"
+  function botMove() {
+    clearTimeout(timers.bot);
+    G.thinking = true; render();
+    const g = G;
+    timers.bot = setTimeout(() => {
+      if (G !== g || g.over) return;
+      const lv = LEVELS[g.game][g.level];
+      const m = ENG[g.game].bestMove(g.st, lv.d, lv.r);
+      g.thinking = false;
+      if (m) doMove(m, true);
+      else { checkEnd(); render(); }
+    }, 500);
+  }
+
+  function replayOnline() {
+    const e = ENG[G.game], keep = G.mv.slice();
+    G.st = e.init(); G.mv = []; G.over = false; G.result = null;
+    for (const k of keep) {
+      const m = e.matchKey(e.legal(G.st), k);
+      if (!m) break;
+      G.st = e.apply(G.st, m); G.mv.push(k);
+    }
+    checkEnd();
+  }
+
+  function doMove(m, fromBot) {
+    const e = ENG[G.game];
+    G.st = e.apply(G.st, m); G.sel = null; G.legal = [];
+    if (G.mode === "online" && !fromBot) {
+      const n = G.mv.length, k = e.key(m);
+      G.mv.push(k);
+      gReq("PUT", "/gm/" + G.match.id + "/mv/" + n + ".json", { k }).catch(() => {
+        G.mv.length = n; replayOnline(); G.note = "⚠️ Yurish saqlanmadi, qayta sinxronlandi";
+        render();
+      });
+    }
+    checkEnd();
+    if (!G.over && G.mode === "bot" && G.st.t !== G.side) botMove();
+    render();
+  }
+
+  function click(s) {
+    if (!G || G.over || G.thinking) return;
+    if (G.mode === "online" && !G.match) return;
+    if (G.st.t !== G.side) return;
+    const e = ENG[G.game], ms = e.legal(G.st);
+    if (G.sel !== null) {
+      const cands = ms.filter((m) => e.from(m) === G.sel && e.to(m) === s);
+      if (cands.length) return doMove(cands[0], false);
+    }
+    const own = G.st.b[s];
+    if (own && own[0].toLowerCase() === G.side) {
+      const from = ms.filter((m) => e.from(m) === s);
+      G.sel = from.length ? s : null; G.legal = from;
+    } else { G.sel = null; G.legal = []; }
+    render();
+  }
+
+  function boardHtml() {
+    const e = ENG[G.game], st = G.st, flip = G.side === "b";
+    const targets = new Set(G.legal.map((m) => e.to(m)));
+    const chk = G.game === "chess" && e.inCheck(st);
+    let cells = "";
+    for (let d = 0; d < 64; d++) {
+      const s = flip ? 63 - d : d;
+      const r = s >> 3, c = s & 7, dark = (r + c) % 2 === 1;
+      const p = st.b[s];
+      let glyph = "", pc = "";
+      if (p) {
+        pc = p[0].toLowerCase() === "w" ? "pw" : "pb";
+        if (G.game === "chess") glyph = GLYPH[p[1]];
+        else glyph = p !== p.toLowerCase() ? "♛" : "●";
+      }
+      const cls = ["gm-sq", dark ? "dk" : "lt"];
+      if (s === G.sel) cls.push("sel");
+      if (targets.has(s)) cls.push("tgt");
+      if (chk && p === st.t + "K") cls.push("chk");
+      cells += `<button class="${cls.join(" ")}" data-act="gm:sq:${s}">${glyph ? `<span class="${pc}">${glyph}</span>` : ""}</button>`;
+    }
+    return `<div class="gm-board">${cells}</div>`;
+  }
+
+  function statusText() {
+    if (G.over) {
+      const r = G.result, why = WHY[r.why] ? " · " + WHY[r.why] : "";
+      if (r.win === null || r.win === undefined) return "🤝 Durang" + why;
+      return r.win === G.side ? "🏆 Siz yutdingiz!" + why : "😔 Siz yutqazdingiz" + why;
+    }
+    if (G.thinking) return "🤖 Bot o'ylayapti...";
+    if (G.st.t === G.side) {
+      return G.game === "chess" && ENG.chess.inCheck(G.st) ? "⚠️ Shoh xavf ostida. Sizning navbatingiz" : "Sizning navbatingiz";
+    }
+    return G.mode === "online" ? "⏳ Raqib yurishini kutyapti..." : "🤖 Bot o'ylayapti...";
+  }
+
+  function searchPanel() {
+    if (!ready()) return `<section class="panel"><p class="hint">Onlayn o'yin uchun avval hisobga kiring.</p></section>`;
+    if (G.q) return `<section class="panel"><h3>🔎 Raqib qidirilmoqda...</h3>
+      <p class="hint">Raqib topilishi bilan o'yin avtomatik boshlanadi. ${QUEUE_MS / 1000} soniyada topilmasa, qidiruv to'xtaydi.</p>
+      ${btn("✖️ Bekor qilish", "gm:cancel", { cls: "btn-ghost" })}</section>`;
+    return `<section class="panel"><h3>🌐 Onlayn raqib</h3>
+      <p class="hint">Navbatga qo'shiling: xona kodi kerak emas, raqib topilishi bilan o'yin boshlanadi.</p>
+      ${btn("🔎 Raqib qidirish", "gm:search", { cls: "btn-gold", block: true })}
+      ${G.note ? `<p class="hint">${esc(G.note)}</p>` : ""}</section>`;
+  }
+
+  function view() {
+    if (!G) return "";
+    const modes = subtabsHtml([["bot", "🤖 Bot bilan"], ["online", "🌐 Onlayn"]], G.mode, "gm:mode");
+    let body = "";
+    if (G.mode === "bot") {
+      const lv = LEVELS[G.game].map((l, i) => btn(l.n, "gm:lvl:" + i, { small: true, cls: G.level === i ? "btn-gold" : "btn-ghost" })).join(" ");
+      body = `<div class="field">${lv}</div>${boardHtml()}
+        <p class="hint">${statusText()}</p>
+        <div class="field">${btn("🔄 Yangi o'yin", "gm:new", { small: true, cls: "btn-teal" })}</div>`;
+    } else if (!G.match) {
+      body = searchPanel() + LIVE.picker(G.game) + GCHAT.block();
+    } else {
+      const sideTxt = G.side === "w" ? "⚪ oq" : "⚫ qora";
+      body = `<p class="hint">Raqib: <b>${esc(G.opp.login)}</b> · Siz: ${sideTxt}</p>${boardHtml()}
+        <p class="hint">${statusText()}</p>
+        <div class="field">${G.over
+          ? btn("🔎 Yangi raqib", "gm:again", { small: true, cls: "btn-gold" })
+          : btn("🏳️ Taslim bo'lish", "gm:resign", { small: true, cls: "btn-ghost" })}</div>`;
+    }
+    return `<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>${TITLE[G.game]}</h2>
+        <p>${G.mode === "bot" ? "Bot bilan o'ynang: darajani tanlang." : "Onlayn raqib bilan o'ynang."}</p></section>
+      ${modes}${body}
+      <div class="mt">${btn("⬅️ O'yinlar", "gm:leave", { small: true, cls: "btn-ghost" })}</div>`;
+  }
+
+  function setMode(m) {
+    if (G.mode === m) return;
+    stopTimers("");
+    G.mode = m; G.match = null; G.q = null; G.opp = null;
+    newGame();
+  }
+
+  // ---- Onlayn navbat ----
+  function stopQueue() { clearInterval(timers.q); clearTimeout(timers.qto); timers.q = null; timers.qto = null; if (G) G.q = null; }
+
+  async function startSearch() {
+    if (!ready() || !G || G.q) return;
+    const game = G.game, u = uid(), login = loadAccount().login;
+    G.note = ""; G.q = { at: Date.now() }; render();
+    try { await gReq("PUT", "/gq/" + game + "/" + u + ".json", { login, at: Date.now(), mid: null }); }
+    catch (e) { G.q = null; G.note = "❌ Navbatga qo'shilib bo'lmadi: " + netMsg(e); return render(); }
+    timers.q = setInterval(() => queueTick(game), POLL_MS);
+    timers.qto = setTimeout(() => {
+      if (!G || !G.q) return;
+      cancelSearch(true);
+      G.note = "⌛ Raqib topilmadi. Qayta urinib ko'ring.";
+      render();
+    }, QUEUE_MS);
+  }
+
+  async function cancelSearch(silent) {
+    if (!G || !G.q) return;
+    const game = G.game, u = uid();
+    stopQueue();
+    if (!silent) render();
+    if (u) gReq("DELETE", "/gq/" + game + "/" + u + ".json").catch(() => {});
+    if (!silent) render();
+  }
+
+  // Ikki o'yinchidan kichik ID'li (uid) o'yinchi o'yinni yaratadi va raqibga match ID yozadi
+  async function queueTick(game) {
+    if (qBusy || !G || !G.q || G.game !== game) return;
+    qBusy = true;
+    try {
+      const u = uid(), all = (await gReq("GET", "/gq/" + game + ".json")) || {};
+      const me = all[u];
+      if (!me) {
+        if (G && G.q) await gReq("PUT", "/gq/" + game + "/" + u + ".json", { login: loadAccount().login, at: G.q.at, mid: null });
+        return;
+      }
+      if (me.mid) return joinMatch(me.mid);
+      const now = Date.now();
+      const other = Object.keys(all).filter((x) => x > u && all[x] && !all[x].mid && all[x].at > now - QUEUE_MS)[0];
+      if (other) {
+        const mid = "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        await gReq("PUT", "/gm/" + mid + ".json", { game, w: u, b: other, wl: loadAccount().login, bl: all[other].login, created: now });
+        await gReq("PUT", "/gq/" + game + "/" + other + "/mid.json", mid);
+        await gReq("DELETE", "/gq/" + game + "/" + u + ".json").catch(() => {});
+        return joinMatch(mid);
+      }
+    } catch (e) {
+      if (G) { G.note = "❌ " + netMsg(e); render(); }
+    } finally { qBusy = false; }
+  }
+
+  async function joinMatch(mid) {
+    stopQueue();
+    const g = G;
+    const data = await gReq("GET", "/gm/" + mid + ".json").catch(() => null);
+    if (G !== g) return;
+    if (!data) { G.note = "❌ O'yin topilmadi"; return render(); }
+    G.mode = "online";
+    G.match = { id: mid, w: data.w, b: data.b };
+    G.side = data.w === uid() ? "w" : "b";
+    G.opp = { login: G.side === "w" ? data.bl : data.wl };
+    G.st = ENG[G.game].init(); G.mv = []; G.over = false; G.result = null; G.sel = null; G.legal = []; G.note = "";
+    timers.poll = setInterval(() => pollMatch(g), POLL_MS);
+    render();
+  }
+
+  // Raqibning yurishlarini va taslimini o'qiydi
+  async function pollMatch(g) {
+    if (pBusy || G !== g || !G.match || G.over || ui.screen !== "gm") return;
+    pBusy = true;
+    try {
+      const d = await gReq("GET", "/gm/" + G.match.id + ".json");
+      if (!d || G !== g) return;
+      const e = ENG[G.game], mv = d.mv || {};
+      let changed = false;
+      for (let i = G.mv.length; ; i++) {
+        const ent = mv[i];
+        if (!ent || !ent.k) break;
+        const m = e.matchKey(e.legal(G.st), ent.k);
+        if (!m) break;
+        G.st = e.apply(G.st, m); G.mv.push(ent.k); changed = true;
+      }
+      if (changed) { G.sel = null; G.legal = []; checkEnd(); }
+      if (d.res && d.res.by && d.res.by !== uid()) { finish(G.side, "resign"); changed = true; }
+      if (changed) render();
+    } catch (e) { /* keyingi so'rovda qayta urinadi */ }
+    finally { pBusy = false; }
+  }
+
+  async function resign() {
+    if (!G || !G.match || G.over) return;
+    if (!confirm("Taslim bo'lasizmi?")) return;
+    finish(G.side === "w" ? "b" : "w", "resign");
+    render();
+    gReq("PUT", "/gm/" + G.match.id + "/res.json", { by: uid() }).catch(() => {});
+  }
+
+  // Do'stga taklif: shu o'yin uchun yangi onlayn o'yin yaratiladi va taklif yuboriladi
+  async function inviteFriend(game, toUid, toLogin) {
+    if (!ready()) return;
+    if (!G || G.game !== game) open(game);
+    stopQueue();
+    const mid = "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const login = loadAccount().login;
+    await gReq("PUT", "/gm/" + mid + ".json", { game, w: uid(), b: toUid, wl: login, bl: toLogin, created: Date.now() });
+    await gReq("PUT", "/invites/" + toUid + "/" + uid() + ".json", { login, game, ref: mid, at: Date.now() });
+    await joinMatch(mid);
+  }
+
+  // Taklifni qabul qilish: mavjud o'yinga qo'shiladi
+  async function acceptInvite(game, mid) {
+    if (!G || G.game !== game) open(game);
+    stopQueue();
+    await joinMatch(mid);
+  }
+
+  function stopAll() {
+    stopTimers("");
+    if (G && G.q) cancelSearch(true);
+  }
+
+  function open(game) {
+    stopAll();
+    G = { game, mode: "bot", level: 0, side: "w", st: null, sel: null, legal: [], mv: [], over: false, result: null,
+      thinking: false, match: null, opp: null, q: null, note: "" };
+    ui.screen = "gm";
+    newGame();
+  }
+
+  function leave() {
+    stopAll();
+    G = null;
+    ui.screen = "play";
+    render();
+  }
+
+  function act(a, b) {
+    if (!G) return;
+    if (a === "sq") return click(+b);
+    if (a === "mode") return setMode(b);
+    if (a === "lvl") { G.level = +b; return newGame(); }
+    if (a === "new") return newGame();
+    if (a === "search") return startSearch();
+    if (a === "cancel") return cancelSearch(false);
+    if (a === "resign") return resign();
+    if (a === "again") { G.match = null; G.opp = null; G.over = false; G.result = null; G.note = ""; return startSearch(); }
+    if (a === "leave") return leave();
+  }
+
+  return { open, view, act, inviteFriend, acceptInvite, rewardWin };
+})();
+
+
+/* ===================== UMUMIY CHAT (barcha onlayn o'yinlar uchun) ===================== */
+const GCHAT = (() => {
+  const MAX_LEN = 200, COOL_MS = 3000, WIN_MS = 30000, WIN_MAX = 6;
+  // Haqoratli so'zlar (asosiy ro'yxat). So'z chegarasi bilan solishtiriladi.
+  const BAD = ["fuck", "shit", "bitch", "bastard", "блять", "сука", "пидор", "хуй", "ебать", "qanjiq", "ko'tak", "sik"];
+  const BAD_RE = new RegExp("(^|[^\\p{L}\\p{N}])(" + BAD.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?=[^\\p{L}\\p{N}]|$)", "giu");
+  let msgs = [], lastSent = 0, sentLog = [], busy = false, timer = null;
+
+  function clean(t) { return t.replace(BAD_RE, (m, pre) => pre + "***"); }
+  const sig = () => msgs.length + ":" + (msgs.length ? msgs[msgs.length - 1].k : "");
+
+  async function load() {
+    if (!FIREBASE_URL) return;
+    try {
+      await fbEnsure();
+      const r = await fetchT(fbUrl('/gchat.json?orderBy="$key"&limitToLast=40'), {});
+      if (!r.ok) return;
+      const d = (await r.json()) || {};
+      const before = sig();
+      msgs = Object.keys(d).sort().map((k) => Object.assign({ k }, d[k])).filter((x) => x && typeof x.m === "string");
+      if (sig() !== before && !isTyping() && ["mf", "imp", "gm", "battle"].includes(ui.screen)) render();
+    } catch (e) { /* keyingi safar qayta uriniladi */ }
+  }
+
+  function block() {
+    const list = msgs.slice(-40).map((m) => `<div class="m"><b>${esc(m.n || "O'yinchi")}:</b> ${esc(m.m)}</div>`).join("")
+      || `<div class="hint">Hozircha xabar yo'q. Birinchi bo'ling!</div>`;
+    return `<section class="panel"><h3>🌐 Umumiy chat</h3>
+      <p class="hint">Faqat o'yinchilar yozadi. Haqoratli so'zlar yulduzcha bilan almashtiriladi.</p>
+      <div class="mf-chat g-chat" id="gchatBox">${list}</div>
+      <div class="field"><input class="input" data-draft="gchat" maxlength="${MAX_LEN}" placeholder="Xabar yozing..." value="${esc(ui.draft.gchat || "")}"/>${btn("📨 Yuborish", "gchat:send", { small: true, cls: "btn-teal" })}</div></section>`;
+  }
+
+  async function send() {
+    if (busy) return;
+    const text = String(ui.draft.gchat || "").trim().slice(0, MAX_LEN);
+    const u = (FB_AUTH && FB_AUTH.uid) || null, acc = loadAccount();
+    if (!text) return;
+    if (!u || !acc) return toast("Chat uchun avval hisobga kiring", "bad");
+    if (isBanned()) return toast("🚫 Hisob bloklangan", "bad");
+    const now = Date.now();
+    if (now - lastSent < COOL_MS) return toast("Biroz kuting: 3 soniyada bitta xabar", "info");
+    sentLog = sentLog.filter((t) => now - t < WIN_MS);
+    if (sentLog.length >= WIN_MAX) return toast("Juda ko'p xabar. 30 soniyadan keyin yozing", "info");
+    busy = true;
+    try {
+      await fbEnsure();
+      const key = String(now).padStart(15, "0") + "_" + Math.random().toString(36).slice(2, 6);
+      const r = await fetchT(fbUrl("/gchat/" + key + ".json"), {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ n: acc.login, u, m: clean(text), ts: now }),
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      lastSent = now; sentLog.push(now);
+      ui.draft.gchat = "";
+      await load();
+      render();
+    } catch (e) { toast(fbErrText(e), "bad"); }
+    finally { busy = false; }
+  }
+
+  function start() {
+    if (timer) return;
+    timer = setInterval(() => { if (!document.hidden && ["mf", "imp", "gm", "battle"].includes(ui.screen)) load(); }, 3000);
+  }
+
+  function act(a) { if (a === "send") return send(); }
+  return { block, load, send, start, act };
+})();
+
+/* ===================== DO'ST TAKLIFLARI (Mafia, Mini imperiya, shaxmat, shashka) ===================== */
+const LIVE = (() => {
+  const GAME_NAME = { mafia: "Mafia", imp: "Mini imperiya", chess: "Shaxmat", checkers: "Shashka", battle: "Dengiz jangi" };
+  const INV_MS = 10 * 60000;   // taklif 10 daqiqa amal qiladi
+  const ONLINE_MS = 150000;
+  let invites = [], friends = [], friendsAt = 0, fBusy = false, started = false, invSig = "";
+
+  const uid = () => (FB_AUTH && FB_AUTH.uid) || null;
+  async function get(path) {
+    await fbEnsure();
+    const r = await fetchT(fbUrl(path), {});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  }
+  async function put(path, body) {
+    await fbEnsure();
+    const r = await fetchT(fbUrl(path), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+  }
+  async function del(path) {
+    await fbEnsure();
+    await fetchT(fbUrl(path), { method: "DELETE" }).catch(() => {});
+  }
+
+  async function pollInvites() {
+    if (!uid() || !loadAccount() || !FIREBASE_URL) return;
+    try {
+      const d = (await get("/invites/" + uid() + ".json")) || {};
+      const now = Date.now();
+      invites = Object.keys(d).map((from) => Object.assign({ from }, d[from]))
+        .filter((x) => x && x.ref && x.game && now - (x.at || 0) < INV_MS)
+        .sort((a, b) => (b.at || 0) - (a.at || 0));
+      const s = JSON.stringify(invites.map((x) => [x.from, x.ref]));
+      if (s !== invSig && !isTyping()) { invSig = s; render(); }
+      else invSig = s;
+    } catch (e) { /* keyingi safar */ }
+  }
+
+  async function loadFriends() {
+    if (fBusy || !uid()) return;
+    fBusy = true;
+    try {
+      const f = (await get("/friends/" + uid() + ".json")) || {};
+      const ids = Object.keys(f);
+      const seen = await Promise.all(ids.map((x) => get("/online/" + x + ".json").catch(() => 0)));
+      const now = Date.now();
+      friends = ids.map((x, k) => ({ uid: x, login: f[x].login || "do'st", on: now - (Number(seen[k]) || 0) < ONLINE_MS }))
+        .sort((a, b) => Number(b.on) - Number(a.on) || String(a.login).localeCompare(String(b.login)));
+    } catch (e) { /* keyingi safar */ }
+    finally { friendsAt = Date.now(); fBusy = false; render(); }
+  }
+
+  // Taklif tugmalari bilan do'stlar ro'yxati
+  function picker(game) {
+    if (!uid() || !loadAccount()) return "";
+    if (Date.now() - friendsAt > 15000 && !fBusy) loadFriends();
+    if (!friendsAt) return `<section class="panel"><h3>👥 Do'st taklif qilish</h3><p class="hint">Do'stlar yuklanmoqda...</p></section>`;
+    if (!friends.length) return `<section class="panel"><h3>👥 Do'st taklif qilish</h3><p class="hint">Hali do'stlaringiz yo'q. «👥 Do'stlar» bo'limida ID orqali do'st qo'shing.</p></section>`;
+    const rows = friends.map((f) => row(f.on ? "🟢" : "⚪", esc(f.login), f.on ? "onlayn" : "oflayn",
+      btn("📨 Taklif", "live:invite:" + f.uid + ":" + game, { small: true, cls: "btn-teal" }))).join("");
+    return `<section class="panel"><h3>👥 Do'st taklif qilish</h3>${rows}</section>`;
+  }
+
+  async function invite(to, game) {
+    const f = friends.find((x) => x.uid === to);
+    if (!f) return toast("Do'st topilmadi", "bad");
+    const me = loadAccount();
+    try {
+      if (game === "mafia") {
+        if (!MF.code) return toast("Avval xonaga kiring", "info");
+        await put("/invites/" + to + "/" + uid() + ".json", { login: me.login, game, ref: MF.code, at: Date.now() });
+      } else if (game === "imp") {
+        const code = IMP.getRoomStatus();
+        if (!code) return toast("Avval xona yarating", "info");
+        await put("/invites/" + to + "/" + uid() + ".json", { login: me.login, game, ref: code, at: Date.now() });
+      } else if (game === "battle") {
+        await BS.inviteFriend(to, f.login);
+        return toast("📨 Taklif yuborildi: " + f.login, "good");
+      } else {
+        await GM.inviteFriend(game, to, f.login);     // shaxmat/shashka: darhol o'yin yaratiladi
+        return toast("📨 Taklif yuborildi: " + f.login, "good");
+      }
+      toast("📨 Taklif yuborildi: " + f.login, "good");
+    } catch (e) { toast(fbErrText(e), "bad"); }
+  }
+
+  async function accept(from) {
+    const inv = invites.find((x) => x.from === from);
+    if (!inv) return;
+    invites = invites.filter((x) => x.from !== from); invSig = "";
+    del("/invites/" + uid() + "/" + from + ".json");
+    if (inv.game === "mafia") {
+      ui.screen = "mf"; ui.mfView = null;
+      if (MF.code) await mfLeave();
+      await mfJoin(inv.ref);
+    } else if (inv.game === "imp") {
+      ui.screen = "imp";
+      IMP.act("tab", "online");
+      IMP.act("join", inv.ref);
+    } else if (inv.game === "battle") {
+      ui.screen = "battle";
+      await BS.acceptInvite(inv.ref);
+    } else {
+      await GM.acceptInvite(inv.game, inv.ref);
+    }
+    render();
+  }
+
+  function decline(from) {
+    invites = invites.filter((x) => x.from !== from); invSig = "";
+    del("/invites/" + uid() + "/" + from + ".json");
+    render();
+  }
+
+  function banner() {
+    if (!invites.length || !uid()) return "";
+    const x = invites[0];
+    return `<section class="panel invite-banner"><h3>📨 Taklif</h3>
+      <p><b>${esc(x.login || "Do'st")}</b> sizni <b>${esc(GAME_NAME[x.game] || x.game)}</b> o'yiniga taklif qildi.</p>
+      <div class="field">${btn("✅ Qabul qilish", "live:accept:" + x.from, { small: true, cls: "btn-teal" })}${btn("✖ Rad etish", "live:decline:" + x.from, { small: true, cls: "btn-ghost" })}</div></section>`;
+  }
+
+  function start() {
+    if (started || !uid() || !loadAccount()) return;
+    started = true;
+    pollInvites();
+    setInterval(() => { if (!document.hidden) pollInvites(); }, 6000);
+  }
+
+  function act(a, b, c) {
+    if (a === "invite") return invite(b, c);
+    if (a === "accept") return accept(b);
+    if (a === "decline") return decline(b);
+  }
+
+  return { start, act, banner, picker, loadFriends };
+})();
+
+
+/* ===================== DENGIZ JANGI QOIDALARI ===================== */
+// 10x10 to'r. Kemalar: 4 ta 1x4, 3 ta 1x3, 2 ta 1x2, 4 ta 1x1. Kemalar bir-biriga tegmaydi (diagonal ham).
+// Katakka o'q tegsa — yana otish huquqi (navbat davom etadi). Yonidan o'tsa — navbat raqibga o'tadi.
+const BSE = (() => {
+  const N = 10;
+  const FLEET = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1];
+  const ok = (x, y) => x >= 0 && x < N && y >= 0 && y < N;
+  const nbrs8 = (i) => {
+    const x = i % N, y = (i - x) / N, out = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      if (ok(x + dx, y + dy)) out.push((y + dy) * N + x + dx);
+    }
+    return out;
+  };
+  const nbrs4 = (i) => {
+    const x = i % N, y = (i - x) / N, out = [];
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { if (ok(x + dx, y + dy)) out.push((y + dy) * N + x + dx); });
+    return out;
+  };
+  // i katakdan boshlab size uzunlikdagi kema katakchalari (chegaradan chiqsa — null)
+  const cellsOf = (i, size, horiz) => {
+    const x = i % N, y = (i - x) / N, out = [];
+    for (let k = 0; k < size; k++) {
+      const cx = horiz ? x + k : x, cy = horiz ? y : y + k;
+      if (!ok(cx, cy)) return null;
+      out.push(cy * N + cx);
+    }
+    return out;
+  };
+  // Yangi kema mavjud kemalarga tegmasa va ustiga chiqmasa — joylash mumkin
+  const canPlace = (cells, ships) => {
+    const occ = new Set();
+    ships.forEach((s) => s.forEach((c) => occ.add(c)));
+    return cells.every((c) => !occ.has(c) && nbrs8(c).every((n) => !occ.has(n)));
+  };
+  const randomFleet = () => {
+    for (let attempt = 0; attempt < 5000; attempt++) {
+      const ships = [];
+      let fail = false;
+      for (const size of FLEET) {
+        let placed = false;
+        for (let t = 0; t < 300 && !placed; t++) {
+          const cells = cellsOf(Math.floor(Math.random() * N * N), size, Math.random() < 0.5);
+          if (cells && canPlace(cells, ships)) { ships.push(cells); placed = true; }
+        }
+        if (!placed) { fail = true; break; }
+      }
+      if (!fail) return ships;
+    }
+    throw new Error("fleet generation failed");
+  };
+  // Saqlangan flotni tekshirish: o'lchamlari, chegaralar, takrorlanmaslik va tegmaslik
+  const validFleet = (ships) => {
+    if (!Array.isArray(ships) || ships.length !== FLEET.length) return false;
+    const sizes = ships.map((s) => (Array.isArray(s) ? s.length : -1)).sort((a, b) => b - a);
+    if (sizes.join(",") !== FLEET.join(",")) return false;
+    const owner = new Map();
+    for (let k = 0; k < ships.length; k++) {
+      for (const c of ships[k]) {
+        if (!Number.isInteger(c) || c < 0 || c >= N * N || owner.has(c)) return false;
+        owner.set(c, k);
+      }
+    }
+    for (const [c, k] of owner) for (const n of nbrs8(c)) if (owner.has(n) && owner.get(n) !== k) return false;
+    return true;
+  };
+  // Qabul qilingan o'q natijasi. hits — shu flotdagi urilgan katakchalar (o'zgartiriladi).
+  const resolveOn = (fleet, hits, i) => {
+    const si = fleet.findIndex((s) => s.includes(i));
+    if (si < 0) return { r: "miss" };
+    hits.add(i);
+    const ship = fleet[si];
+    if (!ship.every((c) => hits.has(c))) return { r: "hit" };
+    const all = fleet.every((s) => s.every((c) => hits.has(c)));
+    return { r: "sunk", cells: ship, all };
+  };
+  // Otuvchining bilimi: marks — i => "hit" | "sunk" | "miss"
+  const applyMark = (marks, i, r) => {
+    if (r.r === "miss") { marks.set(i, "miss"); return; }
+    if (r.r === "hit") { marks.set(i, "hit"); return; }
+    r.cells.forEach((c) => marks.set(c, "sunk"));
+    r.cells.forEach((c) => nbrs8(c).forEach((n) => { if (!marks.has(n)) marks.set(n, "miss"); }));
+  };
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  // Bot yurishi. level: 0 — oson, 1 — o'rta, 2 — qiyin (ehtimollik xaritasi)
+  const botPick = (level, marks, remaining, hitCells) => {
+    const free = [];
+    for (let i = 0; i < N * N; i++) if (!marks.has(i)) free.push(i);
+    if (!free.length) return -1;
+    if (level === 0) return pick(free);
+    if (hitCells.length) {
+      const cand = [];
+      hitCells.forEach((h) => nbrs4(h).forEach((n) => { if (!marks.has(n) && !cand.includes(n)) cand.push(n); }));
+      if (cand.length) return pick(cand);
+    }
+    if (level === 1) {
+      const par = free.filter((i) => ((i % N) + Math.floor(i / N)) % 2 === 0);
+      return pick(par.length ? par : free);
+    }
+    const heat = new Array(N * N).fill(0);
+    for (const size of remaining) {
+      for (let s = 0; s < N * N; s++) for (const horiz of [true, false]) {
+        const cells = cellsOf(s, size, horiz);
+        if (!cells) continue;
+        let w = 1, bad = false;
+        for (const c of cells) {
+          const m = marks.get(c);
+          if (m === "miss" || m === "sunk") { bad = true; break; }
+          if (m === "hit") w += 8;
+        }
+        if (bad) continue;
+        for (const c of cells) if (!marks.has(c)) heat[c] += w;
+      }
+    }
+    let best = -1, bi = [];
+    for (let i = 0; i < N * N; i++) {
+      if (marks.has(i)) continue;
+      if (heat[i] > best) { best = heat[i]; bi = [i]; }
+      else if (heat[i] === best) bi.push(i);
+    }
+    return bi.length ? pick(bi) : pick(free);
+  };
+  return { N, FLEET, cellsOf, canPlace, randomFleet, validFleet, resolveOn, applyMark, botPick, nbrs8, nbrs4 };
+})();
+/* ===================== O'YIN YO'RIQNOMASI (har o'yin boshlanishidan oldin) ===================== */
+const HOWTO = (() => {
+  const T = {
+    cafe: { t: "☕ Kafe imperiyasi", s: [
+      "Kafe oching va mijozlarga xizmat ko'rsating.",
+      "Daromad yig'ing va kafeni yangilang.",
+      "Yangi imkoniyatlarni oching va franchayzing qiling.",
+    ] },
+    club: { t: "🎮 Game club", s: [
+      "PC, VIP xona va PlayStation qo'shing.",
+      "Mijozlarni jalb qiling va soatlik daromad oling.",
+      "Klubni kengaytirib, daromadni oshiring.",
+    ] },
+    mf: { t: "🕵️ VEROX MAFIA", s: [
+      "Xonaga kiring yoki «Tezkor o'yin» orqali qo'shiling.",
+      "Rolingiz yashirin: tinch aholi mafiyani topishga harakat qiladi.",
+      "Tunda mafiya bitta o'yinchini tanlaydi, kunduz hamma ovoz beradi.",
+      "Mafiya tinch aholi soniga teng bo'lsa — mafiya yutadi.",
+    ] },
+    imp: { t: "🏰 Mini imperiya", s: [
+      "Navbatli strategiya: shahar quring va askar yollang.",
+      "Resurslarni boshqaring va to'g'ri vaqtda hujum qiling.",
+      "Raqib shahrining jonini (HP) nolga tushiring — g'alaba sizniki.",
+    ] },
+    chess: { t: "♟️ Shaxmat", s: [
+      "Oq birinchi yuradi, navbat bilan yuriladi.",
+      "Donaga bosing, so'ng yuradigan katakka bosing.",
+      "Maqsad — raqib shohini mat qilish.",
+    ] },
+    checkers: { t: "🏁 Shashka", s: [
+      "Donalar diagonal bo'yicha oldinga yuradi.",
+      "Raqib donasini urish majburiy.",
+      "Raqibning barcha donalarini tugating yoki u yura olmaydigan qiling.",
+    ] },
+    battle: { t: "🚢 Dengiz jangi", s: [
+      "Flotni joylang: 1 ta 4 katakli, 2 ta 3 katakli, 3 ta 2 katakli va 4 ta 1 katakli kema.",
+      "Kemalar bir-biriga tegmasin (diagonal ham).",
+      "Raqib maydoniga bosib o'q otasiz. O'q urilsa — yana otasiz, suvga tushsa — navbat raqibga o'tadi.",
+      "Raqibning barcha kemalarini cho'ktirsangiz — g'alaba.",
+    ] },
+  };
+  let timer = null;
+
+  const has = (game) => Object.prototype.hasOwnProperty.call(T, game);
+
+  function hide() {
+    clearInterval(timer); timer = null;
+    const old = document.getElementById("howto");
+    if (old) old.remove();
+  }
+
+  // Yo'riqnoma kamida 10 soniya turadi; shundan keyin "Yopish" tugmasi faollashadi
+  function show(game) {
+    if (!has(game)) return;
+    hide();
+    const info = T[game];
+    const box = document.createElement("div");
+    box.id = "howto";
+    box.className = "howto";
+    box.innerHTML = `<div class="howto-card" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+        <div class="eyebrow">Qanday o'ynaladi</div>
+        <h3 id="howtoTitle">${info.t}</h3>
+        <ol class="howto-list">${info.s.map((x) => `<li>${x}</li>`).join("")}</ol>
+        <button type="button" class="btn btn-gold howto-btn" id="howtoBtn" disabled>Tushundim (10)</button>
+      </div>`;
+    document.body.appendChild(box);
+    const btn = box.querySelector("#howtoBtn");
+    let left = 10;
+    timer = setInterval(() => {
+      left -= 1;
+      if (left > 0) { btn.textContent = `Tushundim (${left})`; return; }
+      clearInterval(timer); timer = null;
+      btn.disabled = false;
+      btn.textContent = "✖ Yopish";
+    }, 1000);
+    btn.addEventListener("click", () => { if (!btn.disabled) hide(); });
+  }
+
+  return { show, hide, has };
+})();
+
+/* ===================== DENGIZ JANGI (bot va onlayn, qoidalar BSE da) ===================== */
+const BS = (() => {
+  const E = BSE, N = E.N, TOTAL = E.FLEET.length;
+  const LV = ["Oson", "O'rtacha", "Qiyin"];
+  const GAME = "battle";
+  const QUEUE_MS = 60000, POLL_MS = 1500, BOT_MS = 700, VERIFY_MS = 120000;
+  const COLS = "ABCDEFGHIJ";
+
+  let G = null;
+  const timers = {};
+  let qBusy = false, pBusy = false;
+
+  const uid = () => (FB_AUTH && FB_AUTH.uid) || null;
+  const ready = () => !!(uid() && loadAccount() && FIREBASE_URL);
+  const newId = () => "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const randHex = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const coord = (i) => COLS[i % N] + (Math.floor(i / N) + 1);
+  const opUid = () => (G.side === "w" ? G.match.b : G.match.w);
+  const remainingAfter = (sizes) => { const left = E.FLEET.slice(); sizes.forEach((n) => { const k = left.indexOf(n); if (k >= 0) left.splice(k, 1); }); return left; };
+  const pendingSizes = () => remainingAfter(G.placed.map((s) => s.length));
+  const sunkCount = (ships, hits) => (ships || []).filter((s) => s.every((c) => hits.has(c))).length;
+
+  async function gReq(method, path, body) {
+    await fbEnsure();
+    const opt = { method, headers: { "Content-Type": "application/json" } };
+    if (body !== undefined) opt.body = JSON.stringify(body);
+    const r = await fetchT(fbUrl(path), opt);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  }
+  // Flot commitment: SHA-256 (xavfsiz kontekstda); aks holda bo'sh qiymat
+  async function digest(s) {
+    if (!(window.crypto && crypto.subtle)) return "";
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function clearTimers(keep) {
+    ["bot", "q", "qto", "poll"].forEach((k) => { if (k !== keep) { clearTimeout(timers[k]); clearInterval(timers[k]); timers[k] = null; } });
+  }
+  function fresh(mode, extra) {
+    return Object.assign({
+      mode, level: G ? G.level : 0, phase: "place", placed: [], ori: true,
+      fleet: null, nonce: "", enemy: null, hitsOp: new Set(), hitsMine: new Set(), shotsIn: new Set(),
+      mark: new Map(), botMarks: new Map(), mySunk: [], botSunk: [],
+      turn: "me", seq: 0, pend: null, ansAt: -1, ansCache: null, thinking: false,
+      over: false, result: null, verify: null, overAt: 0, side: "w", match: null, opp: null, q: null, note: "",
+    }, extra || {});
+  }
+
+  // ---- Navbat (onlayn avtomatik qidiruv) ----
+  function stopQueue() { clearInterval(timers.q); clearTimeout(timers.qto); timers.q = null; timers.qto = null; if (G) G.q = null; }
+  function cancelSearch(silent) {
+    if (!G || !G.q) return;
+    const u = uid();
+    stopQueue();
+    if (u) gReq("DELETE", "/gq/" + GAME + "/" + u + ".json").catch(() => {});
+    if (!silent) render();
+  }
+  function stopAll() { clearTimers(""); if (G && G.q) cancelSearch(true); }
+
+  async function startSearch() {
+    if (!ready() || !G || G.q) return;
+    const u = uid(), login = loadAccount().login;
+    G.note = ""; G.q = { at: Date.now() }; render();
+    try { await gReq("PUT", "/gq/" + GAME + "/" + u + ".json", { login, at: Date.now(), mid: null }); }
+    catch (e) { if (G) { G.q = null; G.note = "❌ Navbatga qo'shilib bo'lmadi: " + netMsg(e); render(); } return; }
+    timers.q = setInterval(queueTick, POLL_MS);
+    timers.qto = setTimeout(() => {
+      if (!G || !G.q) return;
+      cancelSearch(true);
+      G.note = "⌛ Raqib topilmadi. Qayta urinib ko'ring.";
+      render();
+    }, QUEUE_MS);
+  }
+
+  // Ikki o'yinchidan kichik uid o'yinni yaratadi va raqibga match ID yozadi
+  async function queueTick() {
+    if (qBusy || !G || !G.q) return;
+    qBusy = true;
+    try {
+      const u = uid(), all = (await gReq("GET", "/gq/" + GAME + ".json")) || {};
+      const me = all[u];
+      if (!me) {
+        if (G && G.q) await gReq("PUT", "/gq/" + GAME + "/" + u + ".json", { login: loadAccount().login, at: G.q.at, mid: null });
+        return;
+      }
+      if (me.mid) return joinMatch(me.mid);
+      const now = Date.now();
+      const other = Object.keys(all).filter((x) => x > u && all[x] && !all[x].mid && all[x].at > now - QUEUE_MS)[0];
+      if (other) {
+        const mid = newId();
+        await gReq("PUT", "/bs/" + mid + ".json", { w: u, b: other, wl: loadAccount().login, bl: all[other].login, created: now });
+        await gReq("PUT", "/gq/" + GAME + "/" + other + "/mid.json", mid);
+        await gReq("DELETE", "/gq/" + GAME + "/" + u + ".json").catch(() => {});
+        return joinMatch(mid);
+      }
+    } catch (e) {
+      if (G) { G.note = "❌ " + netMsg(e); render(); }
+    } finally { qBusy = false; }
+  }
+
+  // Mavjud o'yinga qo'shilish: yangi holat, poll boshlanadi
+  async function joinMatch(mid) {
+    stopQueue();
+    const g = G;
+    if (!g) return;
+    const data = await gReq("GET", "/bs/" + mid + ".json").catch(() => null);
+    if (G !== g) return;
+    if (!data || !data.w || !data.b || (data.w !== uid() && data.b !== uid())) {
+      G.note = "❌ O'yin topilmadi yoki sizga tegishli emas";
+      return render();
+    }
+    clearTimers("");
+    const side = data.w === uid() ? "w" : "b";
+    G = fresh("online", { match: { id: mid, w: data.w, b: data.b }, side, opp: { login: side === "w" ? data.bl : data.wl } });
+    timers.poll = setInterval(() => pollMatch(G), POLL_MS);
+    ui.screen = "battle";
+    render();
+  }
+
+  // Raqibning commit'i, o'q javoblari va taslimini o'qiydi
+  async function pollMatch(g) {
+    if (pBusy || G !== g || !G.match || ui.screen !== "battle") return;
+    if (G.over && (G.verify !== null || Date.now() - G.overAt > VERIFY_MS)) { clearTimers(""); return; }
+    pBusy = true;
+    try {
+      const d = await gReq("GET", "/bs/" + G.match.id + ".json");
+      if (!d || G !== g) return;
+      let changed = false;
+      if (G.phase === "wait" && d.c && d.c[G.match.w] && d.c[G.match.b]) {
+        G.phase = "play"; G.turn = G.side === "w" ? "me" : "op"; changed = true;
+      }
+      if (G.phase === "play" && !G.over && applyLog(d)) changed = true;
+      if (!G.over && d.res && d.res.by && d.res.by !== uid()) { finish("me", "resign"); changed = true; }
+      if (G.over && G.verify === null && (await verifyOp(d))) changed = true;
+      if (changed) render();
+    } catch (e) { /* keyingi so'rovda qayta urinadi */ }
+    finally { pBusy = false; }
+  }
+
+  // Yangi yozuvlarni tartib bilan qayta ishlash: s/i = o'q, a/i = javob
+  function applyLog(d) {
+    const S = d.s || {}, A = d.a || {};
+    let changed = false;
+    for (;;) {
+      const i = G.seq, s = S[i];
+      if (!s) break;
+      const mine = s.u === uid();
+      const a = A[i];
+      if (!a) {
+        if (!mine && G.ansAt !== i) { G.ansAt = i; answer(i, s); }
+        break;
+      }
+      const r = ["miss", "hit", "sunk"].includes(a.r) ? a.r : "miss";
+      const cells = Array.isArray(a.c) ? a.c : [];
+      const k = Number(s.k);
+      if (mine) {
+        E.applyMark(G.mark, k, { r, cells });
+        if (r === "sunk") G.mySunk.push(cells.length);
+        if (G.pend === k) G.pend = null;
+      }
+      G.turn = r === "miss" ? (mine ? "op" : "me") : (mine ? "me" : "op");
+      G.seq = i + 1; changed = true; G.note = "";
+      if (a.all) { finish(mine ? "me" : "op", "sunk"); break; }
+    }
+    return changed;
+  }
+
+  // Raqib o'qiga javob: o'z flotimiz bo'yicha hisoblaymiz va yozamiz
+  async function answer(i, s) {
+    const g = G;
+    if (!G.ansCache || G.ansCache.i !== i) {
+      const idx = Number(s.k);
+      let body;
+      if (!Number.isInteger(idx) || idx < 0 || idx >= N * N || G.shotsIn.has(idx)) body = { r: "miss" };
+      else {
+        const r = E.resolveOn(G.fleet, G.hitsMine, idx);
+        G.shotsIn.add(idx);
+        body = { r: r.r };
+        if (r.r === "sunk") body.c = r.cells;
+        if (r.all) body.all = true;
+      }
+      G.ansCache = { i, body };
+    }
+    try { await gReq("PUT", "/bs/" + g.match.id + "/a/" + i + ".json", G.ansCache.body); }
+    catch (e) { if (G === g) G.ansAt = -1; }
+  }
+
+  // O'yin tugagach ikkala flot ochiladi; raqib flotini commit bo'yicha va javoblarni qayta hisoblab tekshiramiz
+  async function verifyOp(d) {
+    const op = opUid(), rv = d.rv && d.rv[op], cm = d.c && d.c[op];
+    if (!rv || !cm) return false;
+    let ok = Array.isArray(rv.f) && E.validFleet(rv.f);
+    if (ok && cm.h) ok = (await digest(JSON.stringify(rv.f) + ":" + rv.n)) === cm.h;
+    if (ok) {
+      const tmp = new Set(), S = d.s || {}, A = d.a || {};
+      for (let i = 0; S[i] && A[i]; i++) {
+        if (S[i].u !== uid()) continue;
+        const r = E.resolveOn(rv.f, tmp, Number(S[i].k));
+        if (r.r !== A[i].r || !!r.all !== !!A[i].all) { ok = false; break; }
+      }
+    }
+    G.verify = ok ? "ok" : "bad";
+    return true;
+  }
+
+  function finish(win, why) {
+    if (!G || G.over) return;
+    clearTimeout(timers.bot); timers.bot = null;
+    G.over = true; G.result = { win, why }; G.thinking = false; G.pend = null; G.overAt = Date.now();
+    G.verify = G.mode === "online" ? null : "skip";
+    if (G.mode === "online") {
+      if (win === "me") GM.rewardWin();
+      if (G.fleet && G.match) gReq("PUT", "/bs/" + G.match.id + "/rv/" + uid() + ".json", { f: G.fleet, n: G.nonce }).catch(() => {});
+    }
+    render();
+  }
+
+  // ---- O'q otish ----
+  function canFire() { return !!G && G.phase === "play" && !G.over && G.turn === "me" && !G.pend && !G.thinking; }
+
+  function fire(idx) {
+    if (!canFire() || !Number.isInteger(idx) || G.mark.has(idx)) return;
+    if (G.mode === "bot") return botFire(idx);
+    const g = G, i = G.seq;
+    G.pend = idx; render();
+    gReq("PUT", "/bs/" + G.match.id + "/s/" + i + ".json", { u: uid(), k: idx })
+      .catch(() => { if (G === g && g.pend === idx) { g.pend = null; g.note = "⚠️ Yurish yuborilmadi. Qayta urining"; render(); } });
+  }
+
+  function botFire(idx) {
+    const r = E.resolveOn(G.enemy, G.hitsOp, idx);
+    E.applyMark(G.mark, idx, r);
+    if (r.r === "sunk") G.mySunk.push(r.cells.length);
+    if (r.all) return finish("me", "sunk");
+    G.turn = r.r === "miss" ? "op" : "me";
+    render();
+    if (G.turn === "op") botTurn();
+  }
+
+  function botTurn() {
+    clearTimeout(timers.bot);
+    G.thinking = true; render();
+    const g = G;
+    timers.bot = setTimeout(() => {
+      if (G !== g || g.over) return;
+      const hits = [...g.botMarks].filter(([, v]) => v === "hit").map(([k]) => k);
+      const idx = E.botPick(g.level, g.botMarks, remainingAfter(g.botSunk), hits);
+      g.thinking = false;
+      if (idx < 0) return render();
+      const r = E.resolveOn(g.fleet, g.hitsMine, idx);
+      g.shotsIn.add(idx);
+      E.applyMark(g.botMarks, idx, r);
+      if (r.r === "sunk") g.botSunk.push(r.cells.length);
+      if (r.all) return finish("op", "sunk");
+      g.turn = r.r === "miss" ? "me" : "op";
+      render();
+      if (g.turn === "op") botTurn();
+    }, BOT_MS);
+  }
+
+  // ---- Flot joylashtirish ----
+  function placeAt(idx) {
+    if (G.phase !== "place") return;
+    const k = G.placed.findIndex((s) => s.includes(idx));
+    if (k >= 0) { G.placed.splice(k, 1); G.note = ""; return render(); }
+    const left = pendingSizes();
+    if (!left.length) return toast("Barcha kemalar joylashtirilgan. Kemani olib tashlash uchun ustiga bosing", "info");
+    const cells = E.cellsOf(idx, left[0], G.ori);
+    if (!cells) return toast("Kema maydon chegarasidan chiqib ketadi", "info");
+    if (!E.canPlace(cells, G.placed)) return toast("Kemalar bir-biriga tegmasligi kerak", "info");
+    G.placed.push(cells); G.note = ""; render();
+  }
+
+  function readyClick() {
+    if (G.phase !== "place") return;
+    if (G.placed.length !== TOTAL || !E.validFleet(G.placed)) return toast("Barcha kemalarni to'g'ri joylashtiring", "info");
+    G.fleet = G.placed.map((s) => s.slice()); G.note = "";
+    if (G.mode === "bot") { G.enemy = E.randomFleet(); G.phase = "play"; G.turn = "me"; return render(); }
+    G.nonce = randHex(); G.phase = "wait"; render();
+    const g = G;
+    digest(JSON.stringify(G.fleet) + ":" + G.nonce)
+      .then((h) => gReq("PUT", "/bs/" + g.match.id + "/c/" + uid() + ".json", { h }))
+      .catch((e) => { if (G === g && g.phase === "wait") { g.phase = "place"; g.note = "❌ " + netMsg(e); render(); } });
+  }
+
+  // ---- Boshqaruv ----
+  function newGame() {
+    if (!G) return;
+    clearTimers("");
+    G = fresh(G.mode === "bot" ? "bot" : "online");
+    render();
+  }
+
+  function setMode(m) {
+    if (!G || G.mode === m) return;
+    if (G.match && !G.over && G.phase !== "place") return toast("Avval joriy o'yinni tugating", "info");
+    stopAll();
+    G = fresh(m);
+    render();
+  }
+
+  function open() {
+    if (G && G.match && !G.over && G.phase !== "place") { ui.screen = "battle"; return render(); }
+    stopAll();
+    G = fresh("bot");
+    ui.screen = "battle";
+    render();
+  }
+
+  function again() {
+    if (!G) return;
+    stopAll();
+    G = fresh("online");
+    render();
+    startSearch();
+  }
+
+  function resign(force) {
+    if (!G || !G.match || G.over) return;
+    if (!force && !confirm("Taslim bo'lasizmi?")) return;
+    gReq("PUT", "/bs/" + G.match.id + "/res.json", { by: uid() }).catch(() => {});
+    finish("op", "resign");
+  }
+
+  function leave() {
+    if (!G) return;
+    if (G.match && !G.over && G.phase !== "place") {
+      if (G.phase === "play" && !confirm("Chiqsangiz, o'yin taslim deb hisoblanadi. Davom etasizmi?")) return;
+      resign(true);
+    }
+    stopAll();
+    G = null;
+    ui.screen = "play";
+    render();
+  }
+
+  // Do'stga taklif: yangi o'yin yaratiladi va taklif yuboriladi
+  async function inviteFriend(toUid, toLogin) {
+    if (!ready()) return;
+    if (!G) open();
+    const mid = newId(), login = loadAccount().login;
+    stopQueue();
+    await gReq("PUT", "/bs/" + mid + ".json", { w: uid(), b: toUid, wl: login, bl: toLogin, created: Date.now() });
+    await gReq("PUT", "/invites/" + toUid + "/" + uid() + ".json", { login, game: GAME, ref: mid, at: Date.now() });
+    await joinMatch(mid);
+  }
+
+  async function acceptInvite(mid) {
+    if (!G) open();
+    if (G.match && !G.over && G.phase !== "place") return toast("Avval joriy o'yinni tugating", "info");
+    stopQueue();
+    await joinMatch(mid);
+  }
+
+  // ---- Ko'rinish ----
+  function boardHtml(kind) {
+    const ships = kind === "setup" ? G.placed : (G.fleet || []);
+    const shipOf = new Map();
+    ships.forEach((s, k) => s.forEach((c) => shipOf.set(c, k)));
+    const sunkOwn = ships.map((s) => s.every((c) => G.hitsMine.has(c)));
+    const fireOk = canFire();
+    let cells = "";
+    for (let i = 0; i < N * N; i++) {
+      const cls = ["bs-c"];
+      let txt = "", click = "";
+      if (kind === "target") {
+        const m = G.mark.get(i);
+        if (m === "hit" || m === "sunk") { cls.push(m); txt = "✖"; }
+        else if (m === "miss") { cls.push("miss"); txt = "•"; }
+        if (i === G.pend) cls.push("pend");
+        if (!m && fireOk) click = `bs:fire:${i}`;
+      } else if (kind === "own") {
+        if (shipOf.has(i)) {
+          const k = shipOf.get(i);
+          cls.push("ship");
+          if (G.hitsMine.has(i)) { cls.push("hit"); txt = "✖"; }
+          if (sunkOwn[k]) cls.push("sunk");
+        } else if (G.shotsIn.has(i)) { cls.push("miss"); txt = "•"; }
+      } else {
+        if (shipOf.has(i)) cls.push("ship");
+        click = `bs:place:${i}`;
+      }
+      if (click) cells += `<button type="button" class="${cls.join(" ")}" data-act="${click}" aria-label="${coord(i)}">${txt}</button>`;
+      else cells += `<div class="${cls.join(" ")}" aria-label="${coord(i)}">${txt}</div>`;
+    }
+    return `<div class="bs-board ${kind}">${cells}</div>`;
+  }
+
+  function statusText() {
+    if (G.over) {
+      const r = G.result;
+      if (r.win === "me") return "🏆 G'alaba! " + (r.why === "resign" ? "Raqib taslim bo'ldi" : "Raqibning barcha kemalari cho'kdi");
+      return "😔 Yutqazdingiz · " + (r.why === "resign" ? "siz taslim bo'ldingiz" : "sizning barcha kemalaringiz cho'kdi");
+    }
+    if (G.phase === "wait") return "⏳ Raqib flotini joylashtirishini kutyapti...";
+    if (G.mode === "bot") return G.thinking ? "🤖 Bot o'q otmoqda..." : "🎯 Sizning navbatingiz: raqib maydoniga bosing";
+    if (G.pend) return "⏳ Javob kutilmoqda...";
+    return G.turn === "me" ? "🎯 Sizning navbatingiz: raqib maydoniga bosing" : "⏳ Raqib o'q otishini kutyapti...";
+  }
+
+  function verifyText() {
+    if (!G.over || G.mode !== "online") return "";
+    if (G.verify === "ok") return " · 🔐 Raqib flotini tekshirish: ✅";
+    if (G.verify === "bad") return " · ⚠️ Raqib flotida nomuvofiqlik aniqlandi";
+    return " · 🔐 Raqib flotini tekshirish kutilmoqda";
+  }
+
+  function searchPanel() {
+    if (!ready()) return `<section class="panel"><p class="hint">Onlayn o'yin uchun avval hisobga kiring.</p></section>`;
+    if (G.q) return `<section class="panel"><h3>🔎 Raqib qidirilmoqda...</h3>
+      <p class="hint">Raqib topilishi bilan flot joylashtirish boshlanadi. ${QUEUE_MS / 1000} soniyada topilmasa, qidiruv to'xtaydi.</p>
+      ${btn("✖️ Bekor qilish", "bs:cancel", { cls: "btn-ghost" })}</section>`;
+    return `<section class="panel"><h3>🌐 Onlayn raqib</h3>
+      <p class="hint">Navbatga qo'shiling: xona kodi kerak emas. Raqib topilganda o'yin avtomatik boshlanadi.</p>
+      ${btn("🔎 Raqib qidirish", "bs:search", { cls: "btn-gold", block: true })}
+      ${G.note ? `<p class="hint">${esc(G.note)}</p>` : ""}</section>`;
+  }
+
+  function placeView() {
+    const left = pendingSizes();
+    const chips = left.map((n) => `<span class="bs-chip">${"▬".repeat(n)}</span>`).join(" ");
+    const lv = G.mode === "bot"
+      ? `<div class="field">${LV.map((l, i) => btn(l, "bs:lvl:" + i, { small: true, cls: G.level === i ? "btn-gold" : "btn-ghost" })).join(" ")}</div>` : "";
+    return `${lv}<section class="panel"><h3>🛳 Flotingizni joylashtiring</h3>
+      <p class="hint">Katakka bosing — kema joylanadi. Kemani olib tashlash uchun uning ustiga bosing. Kemalar bir-biriga tegmasin.</p>
+      ${boardHtml("setup")}
+      <p class="hint">${left.length ? "Joylashtirilmagan: " + chips : "✅ Barcha kemalar joylashtirildi"}</p>
+      <div class="field">${btn(G.ori ? "↔️ Gorizontal" : "↕️ Vertikal", "bs:ori", { small: true, cls: "btn-ghost" })}${btn("🎲 Tasodifiy", "bs:rand", { small: true, cls: "btn-ghost" })}${btn("🧹 Tozalash", "bs:clear", { small: true, cls: "btn-ghost" })}${btn(G.mode === "bot" ? "▶️ Boshlash" : "✅ Tayyor", "bs:ready", { small: true, cls: "btn-gold", dis: left.length > 0 })}</div>
+      ${G.note ? `<p class="hint">${esc(G.note)}</p>` : ""}</section>`;
+  }
+
+  function waitView() {
+    return `<p class="hint">Raqib: <b>${esc(G.opp ? G.opp.login : "")}</b></p>
+      <section class="panel"><h3>🛳 Sizning flotingiz</h3>${boardHtml("own")}</section>
+      <p class="hint">${statusText()}</p>`;
+  }
+
+  function gameView() {
+    const enemyLeft = TOTAL - G.mySunk.length;
+    const mineLeft = TOTAL - sunkCount(G.fleet, G.hitsMine);
+    const who = G.mode === "bot" ? `🤖 Bot · ${LV[G.level]}` : `🌐 Raqib: <b>${esc(G.opp ? G.opp.login : "")}</b>`;
+    let action;
+    if (G.mode === "online") action = G.over
+      ? btn("🔎 Yangi raqib", "bs:again", { small: true, cls: "btn-gold" })
+      : btn("🏳️ Taslim bo'lish", "bs:resign", { small: true, cls: "btn-ghost" });
+    else action = btn("🔄 Yangi o'yin", "bs:new", { small: true, cls: "btn-teal" });
+    return `<p class="hint">${who} · Raqib kemalari: <b>${enemyLeft}</b> · Sizniki: <b>${mineLeft}</b></p>
+      <section class="panel"><h3>🎯 Raqib maydoni</h3>${boardHtml("target")}</section>
+      <section class="panel"><h3>🛳 Sizning maydoningiz</h3>${boardHtml("own")}</section>
+      <p class="hint"><b>${statusText()}</b>${verifyText()}</p>
+      ${G.note ? `<p class="hint">${esc(G.note)}</p>` : ""}
+      <div class="field">${action}</div>
+      ${G.mode === "online" ? GCHAT.block() : ""}`;
+  }
+
+  function view() {
+    if (!G) return "";
+    const modes = subtabsHtml([["bot", "🤖 Bot bilan"], ["online", "🌐 Onlayn"]], G.mode, "bs:mode");
+    let body;
+    if (G.mode === "online" && !G.match) body = searchPanel() + LIVE.picker(GAME) + GCHAT.block();
+    else if (G.phase === "place") body = placeView();
+    else if (G.phase === "wait") body = waitView();
+    else body = gameView();
+    return `<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>🚢 Dengiz jangi</h2>
+        <p>${G.mode === "bot" ? "Bot bilan o'ynang: darajani tanlang." : "Onlayn raqib bilan o'ynang."}</p></section>
+      ${modes}${body}
+      <div class="mt">${btn("⬅️ O'yinlar", "bs:leave", { small: true, cls: "btn-ghost" })}</div>`;
+  }
+
+  function act(a, b) {
+    if (!G) return;
+    switch (a) {
+      case "fire": return fire(+b);
+      case "place": return placeAt(+b);
+      case "ori": G.ori = !G.ori; return render();
+      case "rand": if (G.phase === "place") { G.placed = E.randomFleet(); G.note = ""; } return render();
+      case "clear": if (G.phase === "place") { G.placed = []; G.note = ""; } return render();
+      case "ready": return readyClick();
+      case "lvl": if (G.phase === "place") G.level = +b; return render();
+      case "mode": return setMode(b);
+      case "new": return newGame();
+      case "search": return startSearch();
+      case "cancel": return cancelSearch(false);
+      case "resign": return resign(false);
+      case "again": return again();
+      case "leave": return leave();
+    }
+  }
+
+  return { open, view, act, inviteFriend, acceptInvite };
+})();
+
+
 boot();
 /* ===================== MINI IMPERIYA (saytga ulangan) ===================== */
 const IMP = (() => {
@@ -6029,6 +7859,21 @@ const IMP = (() => {
     }
   }
 
+  // Tezkor o'yin: ochiq (kutayotgan) xonaga qo'shiladi, bo'lmasa yangi xona ochiladi
+  async function quickMatch() {
+    if (G) return;
+    lobbyMsg = "🔎 Raqib qidirilmoqda..."; render();
+    try {
+      const all = await api("GET", FB() + "/mini/rooms.json");
+      const now = Date.now(), me = myId();
+      const open = Object.keys(all || {}).map((k) => Object.assign({ code: k }, all[k]))
+        .filter((r) => r && r.status === "wait" && !r.p2 && r.p1 !== me && now - (r.created || 0) < 5 * 60000)
+        .sort((a, b) => (b.created || 0) - (a.created || 0));
+      if (open.length) return joinRoom(open[0].code);
+      return createRoom();
+    } catch (e) { lobbyMsg = netErr(e); render(); }
+  }
+
   async function refreshRooms() {
     if (G) return;
     try {
@@ -6217,19 +8062,15 @@ const IMP = (() => {
       body = '<div class="imp-seg">' + d + '</div>' +
         '<button class="btn imp-big" data-act="imp:bot">🤖 Bot bilan boshlash</button>';
     } else if (room) {
-      body = '<div class="imp-center"><div class="mut">Xona kodi (raqibga yuboring):</div><div class="imp-code">' + esc(room.code) + '</div>' +
-        '<div class="mut">Raqib kutilmoqda...</div><button class="btn imp-ghost" data-act="imp:leave">🚪 Xonadan chiqish</button></div>' +
-        chatHtml();
+      body = '<div class="imp-center"><div class="mut">🔎 Raqib qidirilmoqda...</div><button class="btn imp-ghost" data-act="imp:leave">🚪 Xonadan chiqish</button></div>' +
+        LIVE.picker("imp") + chatHtml();
     } else {
-      body = '<button class="btn imp-big" data-act="imp:create">🌐 Onlayn xona yaratish</button>' +
-        '<div class="mut" style="margin:12px 0 6px">Yoki xona kodini kiriting:</div>' +
-        '<div class="imp-join"><input class="input" data-draft="impCode" maxlength="6" placeholder="KOD" value="' + esc(ui.draft.impCode || "") + '">' +
-        '<button class="btn" data-act="imp:join:' + esc(ui.draft.impCode || "") + '">➕ Kirish</button></div>' +
-        '<div class="panel" style="margin-top:12px"><h3>🔓 Ochiq xonalar</h3>' + openRoomsHtml() +
-        '<button class="btn imp-ghost" data-act="imp:refresh" style="margin-top:8px">↻ Yangilash</button></div>';
+      body = '<button class="btn imp-big" data-act="imp:quick">🔎 Tezkor o\'yin</button>' +
+        '<div class="mut" style="margin-top:8px">Raqib topilsa, o\'yin avtomatik boshlanadi. Xona kodi kerak emas.</div>';
     }
     const resume = hasSave() ? '<button class="btn imp-ghost" data-act="imp:resume" style="margin-top:8px">▶ Saqlangan o\'yinni davom ettirish</button>' : "";
     return '<div class="panel">' + tabs + body + resume + (lobbyMsg ? '<div class="err" style="margin-top:8px">' + esc(lobbyMsg) + '</div>' : "") + '</div>' +
+      (tab === "online" && !room ? GCHAT.block() : "") +
       '<details class="panel"><summary>📖 Qoidalar</summary><ul class="imp-rules">' +
       '<li>Maqsad: raqibning shahrini (25 jon) yo\'q qilish yoki 60 navbatdan keyin kuchliroq bo\'lish.</li>' +
       '<li>Birlikni tanlang, yashil katakka yuring (navbatda bir marta). Yurgandan keyin yonidagi dushmanga hujum qilishingiz mumkin.</li>' +
@@ -6250,13 +8091,14 @@ const IMP = (() => {
   // ---------- Harakatlar (handleAct dan chaqiriladi) ----------
   function act(a, b, c) {
     switch (a) {
-      case "tab": tab = b; lobbyMsg = ""; if (!G && tab === "online") refreshRooms(); break;
+      case "tab": tab = b; lobbyMsg = ""; break;
       case "diff": diff = b; break;
       case "bot": startBot(); break;
       case "create": createRoom(); break;
       case "join": joinRoom(b || ui.draft.impCode); break;
       case "refresh": refreshRooms(); break;
       case "resume": if (resumeSave()) { lobbyMsg = ""; } break;
+      case "quick": quickMatch(); break;
       case "leave": leaveToMenu(); break;
       case "menu": if (room && mode === "online" && !over && !confirm("Onlayn o'yindan chiqsangiz, raqib xonada yolg'iz qoladi. Chiqilsinmi?")) break; leaveToMenu(); break;
       case "tile": onTile(+b, +c); afterAction(); break;
@@ -6271,8 +8113,6 @@ const IMP = (() => {
   // ---------- Ishga tushirish: ekran ochilganda ----------
   function enter() {
     if (roomsT) clearInterval(roomsT);
-    roomsT = setInterval(() => { if (!G && ui.screen === "imp" && tab === "online") refreshRooms(); }, 5000);
-    if (!G && tab === "online") refreshRooms();
     if (room && G && mode === "online" && !over) { startPoll(); startChat(); }
   }
 
@@ -6280,120 +8120,6 @@ const IMP = (() => {
 })();
 
 
-/* ===================== AI SUHBATCHI ===================== */
-// Yozma suhbat: AI_ENDPOINT — proksi manzili (ai-proxy/worker.js). Kalit brauzerda yo'q.
-const AIC = (() => {
-  const UNLOCK_VEX = 5000;
-  const MAX_HIST = 40;      // saqlanadigan xabarlar
-  const SEND_TURNS = 12;    // serverga yuboriladigan oxirgi xabarlar
-  const CHIPS = [
-    "Kafeni qanday boshlayman?",
-    "Game club qanday o'ynaladi?",
-    "VEX nima va qanday olinadi?",
-    "Mini imperiyada qanday g'alaba qozonaman?",
-  ];
-  // Suhbat tarixi har hisob uchun alohida: bir qurilmadagi boshqa hisob ko'rmasin
-  const histKey = () => { const a = loadAccount(); return NS + "ai-hist-v1:" + ((a && a.login) || "guest"); };
-  let hist = null;          // [{r: "user"|"assistant", t}]
-  let busy = false;
-  let lastErr = "";
-
-  const isOn = () => !!(S.ai && S.ai.unlocked);
-
-  function load() {
-    if (hist) return;
-    try {
-      const a = JSON.parse(localStorage.getItem(histKey()) || "[]");
-      hist = Array.isArray(a) ? a.filter((m) => m && (m.r === "user" || m.r === "assistant") && typeof m.t === "string").slice(-MAX_HIST) : [];
-    } catch (e) { hist = []; }
-  }
-  function save() { try { localStorage.setItem(histKey(), JSON.stringify(hist.slice(-MAX_HIST))); } catch (e) { } }
-  function scrollEnd() {
-    setTimeout(() => { const el = document.getElementById("aiMsgs"); if (el) el.scrollTop = el.scrollHeight; }, 0);
-  }
-
-  function lockView() {
-    const have = S.vex.money, ok = !!AI_ENDPOINT;
-    return '<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>🤖 AI suhbatchi</h2>' +
-      '<p>Yozma suhbat: o\'yinlarni tushuntiradi va qanday o\'ynashni o\'rgatadi.</p></section>' +
-      '<div class="panel"><h3>🔒 Ochilmagan</h3>' +
-      '<p>AI suhbatchi VEX bilan bir martalik ochiladi: <b>' + fmtVex(UNLOCK_VEX) + ' VEX</b>.</p>' +
-      '<p class="mut">Sizda: ' + fmtVex(have) + ' VEX</p>' +
-      '<p class="hint">U matn bilan javob beradi: kafe, club, Mafia va Mini imperiya qoidalarini tushuntiradi. Rasm va video yaratmaydi.</p>' +
-      (ok ? "" : '<p class="err">AI serveri hali ulanmagan. Admin AI_ENDPOINT manzilini sozlashi kerak.</p>') +
-      '<button class="btn imp-big" data-act="ai:unlock"' + (!ok || have < UNLOCK_VEX ? " disabled" : "") + '>🔓 Ochish (' + fmtVex(UNLOCK_VEX) + ' VEX)</button>' +
-      (have < UNLOCK_VEX ? '<p class="hint">Yana ' + fmtVex(UNLOCK_VEX - have) + ' VEX kerak. VEX Mafia g\'alabalari va promokodlar orqali olinadi.</p>' : "") +
-      '</div>';
-  }
-
-  function view() {
-    if (!isOn()) return lockView();
-    load();
-    const msgs = hist.length
-      ? hist.map((m) => '<div class="ai-msg' + (m.r === "user" ? " me" : "") + '"><b>' + (m.r === "user" ? "Siz" : "AI") + ':</b> ' + esc(m.t) + '</div>').join("")
-      : '<div class="mut">Salom! Savolingizni yozing yoki pastdagi tayyor savollardan birini tanlang.</div>';
-    const chips = CHIPS.map((c, i) => '<button class="btn ai-chip" data-act="ai:hint:' + i + '">' + esc(c) + '</button>').join("");
-    return '<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>🤖 AI suhbatchi</h2>' +
-      '<p>Yozma savol-javob: o\'yinlarni tushuntiradi va o\'rgatadi.</p></section>' +
-      '<div class="panel"><div class="ai-msgs" id="aiMsgs">' + msgs + (busy ? '<div class="mut">Yozmoqda...</div>' : "") + '</div>' +
-      (lastErr ? '<div class="err">' + esc(lastErr) + '</div>' : "") +
-      '<div class="ai-chips">' + chips + '</div>' +
-      '<div class="imp-join"><input class="input" data-draft="aiChat" maxlength="500" placeholder="Savolingizni yozing..." value="' + esc(ui.draft.aiChat || "") + '">' +
-      '<button class="btn" data-act="ai:send"' + (busy ? " disabled" : "") + '>➤</button></div>' +
-      '<button class="btn imp-ghost" data-act="ai:clear" style="margin-top:8px">🗑 Suhbatni tozalash</button></div>';
-  }
-
-  function unlock() {
-    if (isOn()) return;
-    if (!AI_ENDPOINT) return toast("AI serveri hali ulanmagan", "bad");
-    if (S.vex.money < UNLOCK_VEX) return toast("❌ " + fmtVex(UNLOCK_VEX) + " VEX kerak", "bad");
-    S.vex.money -= UNLOCK_VEX;
-    S.ai = { unlocked: true, at: Date.now() };
-    saveState();
-    toast("🤖 AI suhbatchi ochildi!", "good");
-    render();
-  }
-
-  async function send(raw) {
-    if (!isOn() || busy) return;
-    const text = String(raw || "").trim().slice(0, 500);
-    if (!text) return;
-    if (!AI_ENDPOINT) { lastErr = "AI serveri sozlanmagan"; return render(); }
-    load();
-    hist.push({ r: "user", t: text });
-    ui.draft.aiChat = "";
-    busy = true; lastErr = ""; save(); render(); scrollEnd();
-    try {
-      const messages = hist.slice(-SEND_TURNS).map((m) => ({ role: m.r, content: m.t }));
-      const r = await fetchT(AI_ENDPOINT, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages, lang: LANG }), timeout: 30000,
-      });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.reply) throw new Error(d.error || ("HTTP " + r.status));
-      hist.push({ r: "assistant", t: String(d.reply).slice(0, 4000) });
-    } catch (e) {
-      const m = String((e && e.message) || "");
-      lastErr = e && e.name === "AbortError" ? "Javob kechikdi. Qayta urinib ko'ring." : (/^Juda ko/.test(m) ? m : "AI javob bermadi. Keyinroq urinib ko'ring.");
-    } finally {
-      busy = false; save(); render(); scrollEnd();
-    }
-  }
-
-  function act(a, b) {
-    switch (a) {
-      case "unlock": unlock(); break;
-      case "send": send(ui.draft.aiChat); break;
-      case "hint": { const c = CHIPS[+b]; if (c) send(c); break; }
-      case "clear": load(); hist = []; lastErr = ""; save(); render(); break;
-      default: break;
-    }
-  }
-
-  function enter() { load(); }
-
-  return { view, act, enter };
-})();
 
 </script>
 </body>
