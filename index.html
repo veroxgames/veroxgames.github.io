@@ -524,6 +524,34 @@ button.bs-c:hover{background:rgba(56,140,190,.42)}
 .howto-list li{margin-bottom:8px}
 .howto-btn{width:100%}
 .howto-btn:disabled{opacity:.55;cursor:not-allowed}
+/* Natija oynasi (o'yin tugaganda markazda) */
+.gres{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(5,3,12,.74);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:gresIn .25s ease-out both}
+@keyframes gresIn{from{opacity:0}to{opacity:1}}
+@keyframes gresPop{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes gresIco{0%{transform:scale(.4) rotate(-12deg)}60%{transform:scale(1.15) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.gres-card{width:100%;max-width:380px;max-height:88vh;overflow:auto;box-sizing:border-box;text-align:center;padding:26px 20px 20px;border-radius:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.6);animation:gresPop .45s cubic-bezier(.2,1.3,.4,1) both}
+.gres-card.win{border-color:rgba(250,204,21,.7);box-shadow:0 0 0 1px rgba(250,204,21,.25),0 24px 70px rgba(250,204,21,.2)}
+.gres-card.lose{border-color:rgba(248,113,113,.55)}
+.gres-ico{font-size:60px;line-height:1;margin-bottom:6px;animation:gresIco .7s ease-out both}
+.gres-t{margin:2px 0 6px;font-size:1.55rem}
+.gres-card.win .gres-t{background:linear-gradient(90deg,#facc15,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gres-card.lose .gres-t{color:#fca5a5}
+.gres-s{margin:0 0 12px;color:var(--muted);line-height:1.5}
+.gres-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 14px}
+.gres-stats div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:9px 6px;font-size:12px;color:var(--muted)}
+.gres-stats b{display:block;font-size:1.25rem;color:var(--cream)}
+.gres-btns{margin:6px 0 8px}
+.gres-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:250;padding:10px 18px;border-radius:999px;border:1px solid var(--gold);background:var(--panel2);color:var(--cream);font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:pointer}
+/* Mafiya: yakuniy hisobot */
+.mf-sum-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mf-sum-n{min-width:30px;text-align:center;font-weight:800;color:var(--gold)}
+.mf-sum-info{flex:1;min-width:0;text-align:left}
+.mf-sum-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-sum-info small{color:var(--muted)}
+.mf-sum-when{font-size:12px;color:var(--muted);white-space:nowrap}
+.mf-sum-row.mafia .mf-sum-info small{color:#fca5a5}
+.mf-sum-stat{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.mf-sum-stat span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -3141,7 +3169,8 @@ async function mfResolveNight(room, alive) {
       }
     }
   }
-  dead.forEach((id) => { patch[`players/${id}/alive`] = false; });
+  const deadBefore = Object.values(players).filter((p) => p && p.alive === false).length;
+  dead.forEach((id, i) => { patch[`players/${id}/alive`] = false; patch[`players/${id}/out`] = { o: deadBefore + i + 1, d: day, p: "tun" }; });
   const swaps = await mfHelperSwaps(code, players, dead);
   swaps.forEach((s) => { patch[`players/${s.holder}/buff`] = null; logs.push({ k: "swap", n: s.n, r: s.r }); });
   // tergov / komissar tekshiruvi
@@ -3172,7 +3201,7 @@ async function mfResolveVote(room, alive) {
   const out = top && !tie && best * 2 > alive.length ? top : null;  // chiqarish uchun yarimdan ko'p ovoz kerak
   const dead = out ? [out] : [];
   const patch = {};
-  if (out) patch[`players/${out}/alive`] = false;
+  if (out) { patch[`players/${out}/alive`] = false; patch[`players/${out}/out`] = { o: Object.values(players).filter((p) => p && p.alive === false).length + 1, d: day, p: "ovoz" }; }
   const swaps = await mfHelperSwaps(code, players, dead);
   swaps.forEach((s) => { patch[`players/${s.holder}/buff`] = null; });
   const winner = mfWinner(alive.filter((id) => !dead.includes(id)), MF.roles);
@@ -3205,6 +3234,34 @@ async function mfHelperSwaps(code, players, dead) {
 }
 
 /* ---- Mukofot (faqat g'olib tomon, bir o'yinda bir marta, kuniga cheklangan) ---- */
+// Mafiya yakuni: kim qachon (qaysi tun/ovoz bilan) chiqdi va kimning roli qanday edi
+function mfSummaryHtml(room, uid) {
+  const players = room.players || {}, rev = room.reveal || {}, ids = Object.keys(players);
+  const roleOf = (id) => rev[id] || "civ";
+  const outOf = (id) => players[id].out || { o: 999, d: "?", p: "" };
+  const dead = ids.filter((id) => players[id].alive === false).sort((a, b) => outOf(a).o - outOf(b).o);
+  const alive = ids.filter((id) => players[id].alive !== false);
+  const when = (id) => { const o = outOf(id); return o.p === "ovoz" ? `${o.d}-kun · ovoz bilan` : o.p === "tun" ? `${o.d}-tun · o'ldirildi` : "o'lgan"; };
+  const row = (id, n, w) => `<div class="mf-sum-row ${isMafia(roleOf(id)) ? "mafia" : ""}"><span class="mf-sum-n">${n}</span><div class="mf-sum-info"><b>${esc(players[id].name)}${id === uid ? " (siz)" : ""}</b><small>${esc(mfRole(roleOf(id)).n)}</small></div><span class="mf-sum-when">${w}</span></div>`;
+  const mafiaCnt = ids.filter((id) => isMafia(roleOf(id))).length;
+  const stat = `<div class="mf-sum-stat"><span>📅 ${room.day || 1} kun</span><span>👥 ${ids.length} o'yinchi</span><span>🔪 ${mafiaCnt} mafiya</span><span>🙂 ${ids.length - mafiaCnt} tinch</span></div>`;
+  return stat + dead.map((id, i) => row(id, i + 1, when(id))).join("") + alive.map((id) => row(id, "🏅", "tirik qoldi")).join("");
+}
+
+// Mafiya natija oynasi
+function mfResultInfo() {
+  const room = MF.room;
+  if (!room || room.phase !== "over") return null;
+  const uid = mfUid();
+  const isHost = !!uid && room.host === uid;
+  const won = MF.role ? (room.winner === "mafia") === isMafia(MF.role) : null;
+  const sub = room.winner === "mafia" ? mt("winMafia") : mt("winCiv");
+  const again = isHost
+    ? btn(mt("newGame"), "mf:again", { cls: "btn-gold", block: true })
+    : btn("⏳ Xost yangi o'yinni boshlaydi", "mf:none", { block: true, dis: true });
+  return { key: "mf" + (room.gen || 0), won, title: won === true ? "🏆 Yutdingiz!" : won === false ? "😔 Yutqazdingiz" : "🏁 O'yin tugadi", sub, again };
+}
+
 function mfRewardOnce(room) {
   if (!MF.role || !room.winner || room.gen == null) return;
   const key = NS + "mafia-rw-" + MF.code + "-" + room.gen;
@@ -3429,9 +3486,7 @@ function viewMafia() {
   } else if (room.phase === "over") {
     const win = room.winner === "mafia" ? mt("winMafia") : mt("winCiv");
     const rev = room.reveal || {};
-    action = `<section class="panel"><h3>${win}</h3><div class="lines">` +
-      ids.map((id) => `<div><span>${esc(players[id].name)}</span><b>${rev[id] ? mfRole(rev[id]).n : "?"}</b></div>`).join("") +
-      `</div></section>` +
+    action = `<section class="panel"><h3>${win}</h3>${mfSummaryHtml(room, uid)}</section>` +
       (isHost ? `<div class="field">${btn(mt("newGame"), "mf:again", { cls: "btn-gold" })}</div>` : "");
   }
 
@@ -4830,6 +4885,47 @@ function tipLine() {
 
 
 /* ===================== RENDER VA JONLI YANGILASH ===================== */
+/* ===================== NATIJA OYNASI (o'yin tugaganda markazda chiqadi) ===================== */
+const RES = { hidden: null };   // yashirilgan natija kaliti ("Natijani ko'rish" bosilgan)
+function resultCard(info) {
+  const cls = info.won === true ? "win" : info.won === false ? "lose" : "draw";
+  const ico = info.won === true ? "🏆" : info.won === false ? "😔" : "🏁";
+  return `<div class="gres-card ${cls}" role="dialog" aria-modal="true" aria-labelledby="gresT">
+    <div class="gres-ico">${ico}</div>
+    <h2 class="gres-t" id="gresT">${esc(info.title)}</h2>
+    <p class="gres-s">${esc(info.sub)}</p>
+    ${info.stats || ""}
+    <div class="gres-btns">${info.again || ""}</div>
+    <button type="button" class="btn btn-ghost btn-block" data-act="res:hide:${info.key}">👁 Natijani ko'rish</button>
+  </div>`;
+}
+// Natija oynasini ko'rsatadi, yashirilgan bo'lsa pastda "🏆 Natija" tugmasini qoldiradi
+function syncResult(info) {
+  const el = document.getElementById("gres"), pill = document.getElementById("gresPill");
+  if (!info) { if (el) el.remove(); if (pill) pill.remove(); return; }
+  if (RES.hidden === info.key) {
+    if (el) el.remove();
+    let p = pill;
+    if (!p) { p = document.createElement("button"); p.id = "gresPill"; p.type = "button"; p.className = "gres-pill"; document.body.appendChild(p); }
+    p.dataset.act = "res:show:" + info.key;
+    p.textContent = "🏆 Natija";
+    return;
+  }
+  if (pill) pill.remove();
+  const box = el || document.createElement("div");
+  if (!el) { box.id = "gres"; box.className = "gres"; document.body.appendChild(box); }
+  const html = resultCard(info);
+  if (box.dataset.sig !== html) { box.dataset.sig = html; box.innerHTML = html; }
+}
+function currentResult() {
+  try {
+    if (ui.screen === "battle") return BS.result();
+    if (ui.screen === "imp") return IMP.result();
+    if (ui.screen === "mf") return mfResultInfo();
+  } catch (e) { /* natija oynasi o'yinni to'xtatmasin */ }
+  return null;
+}
+
 function render() {
   const app = document.getElementById("app");
   const locked = !loadAccount();  // hisob yaratilmagan: faqat "Hisob" bo'limi ochiq, qolgani yopiq
@@ -4878,6 +4974,7 @@ function render() {
   const replaced = entering || finalHtml !== ui.lastHtml || !app.childNodes.length;
   if (replaced) { ui.lastHtml = finalHtml; app.innerHTML = finalHtml; }
   ambient(ui.screen === "cafe" ? "cafe" : ui.screen === "club" ? "club" : "calm");
+  syncResult(currentResult());
   if (entering && replaced) {
     ["panel,.game-card,.hero-home,.screen-head,.subtabs,.bar.small", "row,.ach-row,.kv>div,.seg button,.lines>div"].forEach((sel, g) => {
       let i = 0;
@@ -4996,6 +5093,7 @@ function handleAct(act) {
     case "lb": if (a === "refresh") fetchLB(); break;
     case "skin": skinAct(a, b); break;
     case "lbf": ui.lbF = a; break;
+    case "res": if (a === "hide") RES.hidden = b; else if (a === "show") RES.hidden = null; break;
     case "mf": mfAct(a, b); break;
     case "imp": IMP.act(parts[1], parts[2], parts[3]); break;
     case "shop": shopAct(a, b); break;
@@ -7587,6 +7685,18 @@ const BS = (() => {
     return G.turn === "me" ? "🎯 Sizning navbatingiz: raqib maydoniga bosing" : "⏳ Raqib o'q otishini kutyapti...";
   }
 
+  // Natija oynasi uchun ma'lumot (o'yin tugaganda)
+  function result() {
+    if (!G || !G.over) return null;
+    const won = G.result.win === "me";
+    const sub = G.result.why === "resign"
+      ? (won ? "Raqib taslim bo'ldi." : "Siz taslim bo'ldingiz.")
+      : (won ? "Raqibning barcha kemalari cho'kdi." : "Sizning barcha kemalaringiz cho'kdi.");
+    const stats = `<div class="gres-stats"><div><b>${G.hitsOp.size}</b>o'q otildi</div><div><b>${G.mySunk.length}</b>raqib kemasi cho'kdi</div><div><b>${G.hitsMine.size}</b>raqib o'qi</div><div><b>${G.botSunk.length}</b>sizning kemangiz cho'kdi</div></div>`;
+    const again = G.mode === "online" ? btn("🔁 Yana o'ynash", "bs:again", { cls: "btn-gold", block: true }) : btn("🔁 Yana o'ynash", "bs:new", { cls: "btn-gold", block: true });
+    return { key: "bs" + G.overAt, won, title: won ? "🏆 Yutdingiz!" : "😔 Yutqazdingiz", sub, stats, again };
+  }
+
   function verifyText() {
     if (!G.over || G.mode !== "online") return "";
     if (G.verify === "ok") return " · 🔐 Raqib flotini tekshirish: ✅";
@@ -7676,7 +7786,7 @@ const BS = (() => {
     }
   }
 
-  return { open, view, act, inviteFriend, acceptInvite };
+  return { open, view, act, inviteFriend, acceptInvite, result };
 })();
 
 
@@ -7753,7 +7863,7 @@ const IMP = (() => {
   // ---------- o'yin holati ----------
   function makeState(d) {
     G = { terr: [], own: [], res: [], city: { 1: { x: 1, y: 1, hp: CITY_HP, b: [], lb: 0 }, 2: { x: 8, y: 8, hp: CITY_HP, b: [], lb: 0 } },
-      units: [], pool: { 1: { gold: 150, food: 60 }, 2: { gold: 150, food: 60 } }, turn: 1, side: 1, diff: d, uid: 0, ver: 0, over: false, resultMsg: "", log: [] };
+      units: [], pool: { 1: { gold: 150, food: 60 }, 2: { gold: 150, food: 60 } }, turn: 1, side: 1, diff: d, gid: Date.now(), uid: 0, ver: 0, over: false, resultMsg: "", log: [] };
     genMap();
     for (const s of [1, 2]) {
       const c = G.city[s]; G.own[c.y][c.x] = s;
@@ -7944,6 +8054,14 @@ const IMP = (() => {
     checkWin();
   }
 
+  // Natija oynasi uchun ma'lumot (o'yin tugaganda)
+  function result() {
+    if (!G || !over) return null;
+    const won = outcome();
+    const stat = `<div class="gres-stats"><div><b>${stats.dealt}</b>zarar berildi</div><div><b>${stats.kills}</b>yo'q qilindi</div><div><b>${stats.lost}</b>yo'qotildi</div><div><b>${Math.min(G.turn, MAXT)}</b>navbat</div></div>`;
+    return { key: "imp" + (G.gid || 0), won, title: won === true ? "🏆 Yutdingiz!" : won === false ? "😔 Yutqazdingiz" : "🤝 Durang", sub: resultMsg, stats: stat, again: btn("🔁 Yana o'ynash", "imp:again", { cls: "btn-gold", block: true }) };
+  }
+
   function checkWin() {
     if (over) return;
     const en = mode === "bot" ? "Bot" : "Raqib";
@@ -7951,10 +8069,18 @@ const IMP = (() => {
     else if (G.city[OP].hp <= 0) { over = true; resultMsg = "🏆 G'alaba! " + en + " shahri qulandi."; say(0, resultMsg); }
   }
 
+  function score(s) { return G.city[s].hp + G.units.filter((u) => u.side === s).reduce((a, u) => a + u.hp, 0) + G.own.flat().filter((v) => v === s).length * 2; }
+  // g'alaba: true = siz, false = raqib, null = durang
+  function outcome() {
+    if (!G || !over) return null;
+    if (G.city[OP].hp <= 0) return true;
+    if (G.city[ME].hp <= 0) return false;
+    const a = score(ME), b = score(OP);
+    return a > b ? true : a < b ? false : null;
+  }
   function finishByScore() {
     over = true;
-    const sc = (s) => G.city[s].hp + G.units.filter((u) => u.side === s).reduce((a, u) => a + u.hp, 0) + G.own.flat().filter((v) => v === s).length * 2;
-    const a = sc(ME), b = sc(OP);
+    const a = score(ME), b = score(OP);
     resultMsg = a > b ? "🏆 Vaqt tugadi: siz ustunroqsiz!" : (a < b ? "Vaqt tugadi: raqib ustunroq." : "Vaqt tugadi: durang!");
     say(0, resultMsg);
   }
@@ -8441,6 +8567,7 @@ const IMP = (() => {
       case "build": if (G && G.side === ME) { buildFor(ME, b); afterAction(); } break;
       case "train": if (G && G.side === ME) { trainFor(ME, b); afterAction(); } break;
       case "end": endTurn(); break;
+      case "again": if (mode === "online") { leaveToMenu(); quickMatch(); } else startBot(); break;
       case "chat": sendChat(); break;
       default: break;
     }
@@ -8452,7 +8579,7 @@ const IMP = (() => {
     if (room && G && mode === "online" && !over) { startPoll(); startChat(); }
   }
 
-  return { view, act, enter, resumeSave, saveGame, hasSave, getRoomStatus: () => (room ? room.code : "") };
+  return { result, view, act, enter, resumeSave, saveGame, hasSave, getRoomStatus: () => (room ? room.code : "") };
 })();
 
 
