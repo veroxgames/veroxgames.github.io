@@ -406,6 +406,61 @@
   .mf-chat .m{animation:vxFadeUp .35s ease both}
   .no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;transition:none!important}
   @media (prefers-reduced-motion:reduce){body::before,.event-soon,.event-banner,.ht-ico,h1,h2{animation:none!important}}
+
+/* ---- Mini imperiya ---- */
+.imp-wrap{display:flex;flex-direction:column;gap:12px}
+.imp-stats{font-size:14px;line-height:1.5}
+.imp-info{font-size:13px;min-height:38px;margin-bottom:8px}
+.imp-board{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:6px;background:#0a0b18;border-radius:14px}
+.imp-t{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(12px,3.6vw,19px);cursor:pointer;background:#2b3a5a;user-select:none;border:2px solid transparent;transition:background .15s}
+.imp-t.forest{background:#1f5a3c}
+.imp-t.mount{background:#5b5f73}
+.imp-t.water{background:#1d5fa8;cursor:default}
+.imp-t.mv{background:rgba(61,220,151,.42)}
+.imp-t.atk{background:rgba(255,92,124,.55)}
+.imp-t.sel{outline:3px solid #fff;outline-offset:-3px;z-index:1}
+.imp-t.own{border-color:#3ddc97}
+.imp-t.en{border-color:#ff5c7c}
+.imp-rs{position:absolute;top:0;left:2px;font-size:10px}
+.imp-hp{position:absolute;bottom:0;right:2px;font-size:9px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
+.imp-hp.lo{color:#ffb3c1}
+.imp-eu,.imp-ce{filter:hue-rotate(150deg) saturate(1.3)}
+.imp-t.fx-hit{animation:imphit .5s ease}
+.imp-t.fx-cap{animation:impcap .6s ease}
+@keyframes imphit{0%{transform:scale(1)}30%{transform:scale(1.12);background:rgba(255,92,124,.75)}100%{transform:scale(1)}}
+@keyframes impcap{0%{box-shadow:inset 0 0 0 0 #ffd34d}50%{box-shadow:inset 0 0 0 6px #ffd34d}100%{box-shadow:none}}
+.imp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.imp-btn{text-align:left}
+.imp-btn small{display:block;font-weight:500;opacity:.88;font-size:12px}
+.imp-big{width:100%;padding:14px;font-size:16px}
+.imp-ghost{width:100%}
+.imp-seg{display:flex;gap:6px;margin-bottom:10px}
+.imp-seg button{flex:1}
+.imp-seg button.on{background:linear-gradient(90deg,#7b5cff,#ff5fa2);color:#fff}
+.imp-code{font-size:26px;font-weight:800;letter-spacing:4px;color:#ffd34d;text-align:center;margin:6px 0}
+.imp-center{text-align:center}
+.imp-join{display:flex;gap:8px;align-items:stretch}
+.imp-join .input{flex:1;min-width:0}
+.imp-chat{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:5px;font-size:13px;margin-bottom:8px}
+.imp-msg{background:rgba(255,255,255,.06);border-radius:8px;padding:5px 8px;word-break:break-word}
+.imp-msg.me b{color:#3ddc97}
+.imp-msg b{color:#ffd34d}
+.imp-room{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.imp-room .btn{width:auto;padding:7px 12px;font-size:13px}
+.imp-log{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+.imp-banner{text-align:center;font-weight:800;font-size:17px;background:linear-gradient(90deg,#ffd34d,#ff5fa2);color:#1a1020;border-radius:14px;padding:12px}
+.imp-banner small{display:block;font-weight:600;font-size:13px;margin-top:4px}
+@media (max-width:360px){.imp-board{gap:2px}}
+
+/* ---- AI suhbatchi ---- */
+.ai-msgs{max-height:52vh;min-height:160px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;margin-bottom:10px}
+.ai-msg{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.ai-msg.me{background:rgba(124,92,255,.22);align-self:flex-end;max-width:92%}
+.ai-msg b{color:#ffd34d}
+.ai-msg.me b{color:#c4b5fd}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ai-chip{font-size:12px;padding:7px 10px;background:rgba(255,255,255,.06)}
+@media (max-width:360px){.ai-msgs{max-height:46vh}}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -418,6 +473,7 @@
       <button class="tab" data-screen="home" data-act="go:home"><i class="ic">🏠</i> <span data-i18n="home">Bosh</span></button>
       <button class="tab" data-screen="play" data-act="go:play"><i class="ic">🎮</i> <span>O'ynash</span></button>
       <button class="tab" data-screen="lb" data-act="go:lb"><i class="ic">🏆</i> <span data-i18n="lb">Reyting</span></button>
+      <button class="tab" data-screen="ai" data-act="go:ai"><i class="ic">🤖</i> <span>AI</span></button>
       <button class="tab" data-screen="acc" data-act="go:acc"><i class="ic">👤</i> <span>Profil</span></button>
       <button class="tab" id="ownerTab" data-screen="owner" data-act="go:owner" style="display:none"><i class="ic">👑</i> <span data-i18n="owner">Ega</span></button>
     </nav>
@@ -629,7 +685,7 @@ function newClub() {
 }
 
 function freshState() {
-  return { v: 1, rev: 0, cafe: newCafe(), club: newClub(), loans: [], nextLoan: 1, vex: { money: 0, promos: [], inv: {}, resv: null, resvGame: null } };
+  return { v: 1, rev: 0, cafe: newCafe(), club: newClub(), loans: [], nextLoan: 1, vex: { money: 0, promos: [], inv: {}, resv: null, resvGame: null }, ai: { unlocked: false, at: 0 } };
 }
 
 function loadState() {
@@ -640,6 +696,7 @@ function loadState() {
       if (s && s.v === 1) {
         if (!s.vex) s.vex = { money: 0, promos: [], inv: {}, resv: null, resvGame: null };
         s.vex.inv = s.vex.inv || {}; s.vex.promos = s.vex.promos || [];
+        if (!s.ai) s.ai = { unlocked: false, at: 0 };
         return s;
       }
     }
@@ -2355,21 +2412,25 @@ function silentSpin(game) {
 
 
 /* ===================== AVTOMATIK REJIM ===================== */
-// ---- Avto-rejim (5 ta do'st taklif qilinganda ochiladi) ----
-function autoUnlocked() {
-  const r = ui.ref;
-  return !!(r && (r.cafe.count + r.club.count) >= AUTO_REF);
+// ---- Avto-rejim: har o'yin o'z taklifi bilan ochiladi (kafe — kafe taklifi, club — club taklifi) ----
+const GAME_NAME = { cafe: "Kafe", club: "Club" };
+function autoCount(game) {
+  const r = ui.ref && ui.ref[game];
+  return r && Number.isFinite(r.count) ? r.count : 0;
 }
+function autoUnlocked(game) { return autoCount(game) >= AUTO_REF; }
+// Avto-rejim ishlashi uchun: yoqilgan bo'lishi VA shu o'yin ochilgan bo'lishi kerak
+function isAuto(game) { return !!(S[game] && S[game].auto) && autoUnlocked(game); }
 
 function autoBox(game) {
-  const n = ui.ref ? ui.ref.cafe.count + ui.ref.club.count : 0;
-  if (!autoUnlocked()) return `<p class="hint mt">🔒 ${T("auto")}: ${AUTO_REF} ta do'st taklif qiling (hozir: ${n}/${AUTO_REF})</p>`;
+  const n = autoCount(game);
+  if (!autoUnlocked(game)) return `<p class="hint mt">🔒 ${T("auto")}: ${GAME_NAME[game]} uchun ${AUTO_REF} ta do'st taklif qiling (hozir: ${n}/${AUTO_REF})</p>`;
   const on = !!S[game].auto;
   return `<div class="mt">${btn("🤖 " + T("auto") + ": " + (on ? T("on") : T("off")), "auto:" + game, { small: true, cls: on ? "btn-gold" : "btn-ghost" })}</div>`;
 }
 
 function toggleAuto(game) {
-  if (!autoUnlocked()) return toast(`🔒 Avto-rejim uchun ${AUTO_REF} ta taklif kerak`, "bad");
+  if (!autoUnlocked(game)) return toast(`🔒 ${GAME_NAME[game]} avto-rejimi uchun ${AUTO_REF} ta taklif kerak`, "bad");
   S[game].auto = !S[game].auto;
   toast(`🤖 Avto-rejim ${S[game].auto ? "yoqildi" : "o'chirildi"}`, S[game].auto ? "good" : "info");
   const ov = document.getElementById("wheelOv");  // charx oynasi ochiq bo'lsa, tugmani yangilaymiz
@@ -2378,21 +2439,22 @@ function toggleAuto(game) {
 
 function autoClaim() {
   const before = S.cafe.money + S.club.money;
-  if (S.cafe.auto) ensureQuests().q.forEach((q, i) => claimQuest(i));
-  if (S.club.auto && S.club.open) ensureClubQuests().q.forEach((q, i) => claimClubQuest(i));
+  if (isAuto("cafe")) ensureQuests().q.forEach((q, i) => claimQuest(i));
+  if (isAuto("club") && S.club.open) ensureClubQuests().q.forEach((q, i) => claimClubQuest(i));
   const got = S.cafe.money + S.club.money - before;
   if (got > 0) toast(`🤖 Avto vazifa mukofoti: +${fmt(got)}`, "good");
 }
 
 // tick() ichidan chaqiriladi
 function autoTick() {
-  if (!loadAccount() || !autoUnlocked()) return;
-  if (S.cafe.auto && !S.cafe.day && !dayStarting) beginDay("cafe");
-  if (S.club.auto && S.club.open && !S.club.day && !dayStarting) beginDay("club");
-  if (S.cafe.auto && canSpin(S.cafe.spinAt)) silentSpin("cafe");
-  if (S.club.auto && S.club.open && canSpin(S.club.spinAt)) silentSpin("club");
-  if (S.cafe.auto && Date.now() - S.cafe.bonusAt >= DAY_MS) claimCafeBonus();
-  if (S.club.auto && S.club.open && Date.now() - S.club.bonusAt >= DAY_MS) claimClubBonus();
+  if (!loadAccount()) return;
+  const cafeOn = isAuto("cafe"), clubOn = isAuto("club") && S.club.open;
+  if (cafeOn && !S.cafe.day && !dayStarting) beginDay("cafe");
+  if (clubOn && !S.club.day && !dayStarting) beginDay("club");
+  if (cafeOn && canSpin(S.cafe.spinAt)) silentSpin("cafe");
+  if (clubOn && canSpin(S.club.spinAt)) silentSpin("club");
+  if (cafeOn && Date.now() - S.cafe.bonusAt >= DAY_MS) claimCafeBonus();
+  if (clubOn && Date.now() - S.club.bonusAt >= DAY_MS) claimClubBonus();
   autoClaim();
 }
 
@@ -2549,7 +2611,8 @@ function viewPlay() {
   return `<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>🎮 O'ynash</h2><p>Qaysi o'yinga kirmoqchisiz?</p></section>` +
     card("g-cafe", "☕", "Kafe imperiyasi", "Kafe oching, mijozlarni jalb qiling, franchayzing qiling.", "go:cafe", `💰 ${fmt(S.cafe.money)}`) +
     card("g-club", "🎮", "Game club", "PC, VIP xona va PlayStation bilan klub boshqaring.", "go:club", S.club.open ? `💰 ${fmt(S.club.money)}` : "🔒 Hali ochilmagan") +
-    card("g-mf", "🕵️", "VEROX MAFIA", "Jonli o'yin: haqiqiy o'yinchilar yoki botlar bilan.", "go:mf", "🪙 Onlayn g'alaba uchun VEX");
+    card("g-mf", "🕵️", "VEROX MAFIA", "Jonli o'yin: haqiqiy o'yinchilar yoki botlar bilan.", "go:mf", "🪙 Onlayn g'alaba uchun VEX") +
+    card("g-imp", "🏰", "Mini imperiya", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn xonada.", "go:imp", "🆓 Bepul o'yin");
 }
 
 function viewShop() {
@@ -4596,12 +4659,12 @@ function tick() {
   if (cafeDue) {
     const r = finishCafeDay();
     changed = true;
-    if (r && !S.cafe.auto) showCafeResult(r);
+    if (r && !isAuto("cafe")) showCafeResult(r);
   }
   if (clubDue) {
     const r = finishClubDay();
     changed = true;
-    if (r && !S.club.auto) showClubResult(r);
+    if (r && !isAuto("club")) showClubResult(r);
   }
   const msgs = collectLoans(now);
   if (msgs.length) {
@@ -4707,6 +4770,8 @@ function render() {
   else if (ui.screen === "roles") html = viewRoles();
   else if (ui.screen === "lb") html = viewLB();
   else if (ui.screen === "mf") html = viewMafia();
+  else if (ui.screen === "imp") html = IMP.view();
+  else if (ui.screen === "ai") html = AIC.view();
   else html = viewHelp();
   if (isBanned()) html = viewBanned();
   if (ui.spinning) html = `<div class="spinning">🎡 G'ildirak aylanmoqda...<br>🔄 🔄 🔄</div>` + html;
@@ -4816,7 +4881,7 @@ function handleAct(act) {
     return;
   }
   switch (verb) {
-    case "go": if (a === "owner" && !isOwner()) break; ui.screen = a; ui.err = null; if (a === "acc") refreshReferrals(); if (a === "lb") fetchLB(); if (a === "mf") mfEnter(); break;
+    case "go": if (a === "owner" && !isOwner()) break; ui.screen = a; ui.err = null; if (a === "acc") refreshReferrals(); if (a === "lb") fetchLB(); if (a === "mf") mfEnter(); if (a === "imp") IMP.enter(); if (a === "ai") AIC.enter(); break;
     case "owner": ownerAct(a, b); break;
     case "reg": if (a === "reset") resetAccount(); else doRegister(); break;
     case "signin": doSignIn(); break;
@@ -4831,6 +4896,8 @@ function handleAct(act) {
     case "skin": skinAct(a, b); break;
     case "lbf": ui.lbF = a; break;
     case "mf": mfAct(a, b); break;
+    case "imp": IMP.act(parts[1], parts[2], parts[3]); break;
+    case "ai": AIC.act(parts[1], parts[2]); break;
     case "shop": shopAct(a, b); break;
     case "modal": if (a === "all") ui.modalQ = []; closeModal(); break;
     case "day": if (a === "start") beginDay("cafe"); break;
@@ -5281,7 +5348,7 @@ setTimeout(() => {
   try { const s = JSON.parse(localStorage.getItem(MF_KEY) || "null"); if (s && s.code) { MF.code = s.code; mfStartPoll(); mfRefresh(true); } } catch (e) { /* ignore */ }
 }, 2500);
 
-const NAV_OF = { cafe: "play", club: "play", mf: "play", help: "acc", owner: "acc" };
+const NAV_OF = { cafe: "play", club: "play", mf: "play", imp: "play", help: "acc", owner: "acc" };
 /* ===================== VEX TOKEN, O'YNASH HUBI, DO'KON, ROLLAR ===================== */
 // VEX — saytdagi o'yin tokeni. Manbalari: promokod va onlayn Mafia o'yinidagi natija. Narxlar shunga qarab belgilangan.
 const VEX_ITEMS = [
@@ -5349,6 +5416,7 @@ let FB_AUTH = null;  // { idToken, refreshToken, uid, exp } — Firebase Authent
 try { FB_AUTH = JSON.parse(localStorage.getItem(FBAUTH_KEY) || "null"); } catch (e) { FB_AUTH = null; }
 const FIREBASE_API_KEY = "AIzaSyC_RsK-D9VX1dnFHQHfLp6-dXm-aki3qwc";  // Firebase Web API key (ochiq kalit; xavfsizlik qoidalari bilan himoyalanadi)
 const FIREBASE_URL = "https://verox-games-default-rtdb.europe-west1.firebasedatabase.app";  // botdagi FIREBASE_URL bilan BIR XIL
+const AI_ENDPOINT = "https://gentle-mode-9c92.aslanbekabdullayev99.workers.dev/";  // AI suhbatchi proksi manzili (ai-proxy/worker.js), masalan "https://verox-ai.<hisob>.workers.dev"
 const SYNC_POLL_MS = 15000;   // jonli oqim uzilganda zaxira so'rov oralig'i
 const LEAD_MS = 3000;         // kun boshlanishi: hozirdan shuncha ms keyin (sayt va botda bir xil)
 const GRACE_MS = 60000;       // kunni boshlagan tomon yakunlamasa, ikkinchi tomon shuncha kutib yakunlaydi
@@ -5358,7 +5426,7 @@ const sy = { sig: "", pullAt: 0, pushT: null, busy: false, down: 0, ready: false
 
 /* ===================== ISHGA TUSHIRISH ===================== */
 /* ===================== YANGI FUNKSIYALAR ===================== */
-const AUTO_REF = 5;                         // avto-rejim uchun kerakli taklif soni (ikkala o'yin jami)
+const AUTO_REF = 5;                         // avto-rejim uchun kerakli taklif soni (har o'yin uchun alohida)
 const LANG_KEY = "kafe-lang-v1";            // global sozlama: til
 const MOTION_KEY = "kafe-motion-v1";        // global sozlama: "0" = animatsiya o'chiq
 const TOUR_KEY = NS + "tour-v1";
@@ -5433,6 +5501,12 @@ const TIPS = [
 const UI_TR = {"ru": {"1 ta kunni yakunlang": "Завершите 1 день", "10 ta kun ishlang": "Проработайте 10 дней", "50 ta kun ishlang": "Проработайте 50 дней", "1 ta club kunini yakunlang": "Завершите 1 день клуба", "10 ta club kunini yakunlang": "Завершите 10 дней клуба", "10 ta o'yin joyiga ega bo'ling": "Имейте 10 игровых мест", "1000 ta mijozga xizmat qiling": "Обслужите 1000 клиентов", "2026 aksiyasi": "Акция 2026", "2026 club aksiyasi": "Акция клуба 2026", "5 ta do'st taklif qilsangiz, avto-rejim ochiladi.": "Пригласите 5 друзей — откроется авторежим.", "5 ta xodim yollang": "Наймите 5 сотрудников", "Auto mode": "Авторежим", "Avval bu taomni menyuga qo'shing": "Сначала добавьте это блюдо в меню", "Avval game clubni oching": "Сначала откройте игровой клуб", "Avval hisob yarating": "Сначала создайте аккаунт", "Avval hisob yarating: 👤 Hisob bo'limi": "Сначала создайте аккаунт: раздел 👤 Аккаунт", "Bir telefonda ikki hisob bo'lsa, ulardan birini taklif qilish taqiqlanadi.": "Если на одном телефоне два аккаунта, приглашать один другим запрещено.", "Birinchi kun": "Первый день", "Birinchi o'yin": "Первая игра", "Bitta xodim bo'shatildi. Oylik xarajat kamaydi (keyingi kundan)": "Один сотрудник уволен. Расходы на зарплату снизились (со следующего дня)", "Blok (gacha)": "Блок до", "Bo'shatish": "Уволить", "Bog'": "Сад", "Bonusni har kuni yig'ing: seriya oshgan sari mukofot ham oshadi.": "Собирайте бонус каждый день: чем длиннее серия, тем больше награда.", "Bosh": "Главная", "Boshlang'ich sovg'a": "Стартовый подарок", "Boy tadbirkor": "Богатый предприниматель", "Bu aksiya allaqachon tayyor ✅": "Эта акция уже активна ✅", "Bu kod allaqachon mavjud": "Этот код уже существует", "Bu kredit faol emas": "Этот кредит не активен", "Bu kuchaytirgich allaqachon tayyor ✅": "Этот усилитель уже готов ✅", "Bu mavzu allaqachon bor": "Эта тема уже есть", "Bu taom allaqachon menyuda ✅": "Это блюдо уже в меню ✅", "Bufet ustasi": "Мастер буфета", "Bulutda saqlangan": "Сохранено в облаке", "Charxni har 8 soatda aylantiring. Jekpot ham bor!": "Крутите колесо каждые 8 часов. Есть и джекпот!", "Club": "Клуб", "Club franchayzingi": "Франшиза клуба", "Club franchayzingi clubni boshidan boshlaydi: PC, PlayStation, VIP, bufet, reklama va administrator qaytadan. Yutuqlar, vazifalar va statistika saqlanadi. Kafega ta'sir qilmaydi.": "Франшиза клуба начинает клуб с нуля: ПК, PlayStation, VIP, буфет, реклама и администратор — заново. Достижения, задания и статистика сохраняются. На кафе не влияет.", "Club kunini yakunlang: {n}": "Завершите день клуба: {n}", "Club ochilish sovg'asi": "Подарок за открытие клуба", "Davom etish uchun shartlar va maxfiylik siyosatiga rozilik bildiring": "Чтобы продолжить, примите условия и политику конфиденциальности", "Do'kondan {n} ta narsa sotib oling": "Купите {n} предметов в магазине", "Do'stga ulashish": "Поделиться с другом", "Do'stlarimga ham tavsiya qilaman!": "Рекомендую друзьям!", "Doimiy ish": "Постоянная работа", "Doimiy o'yinchi": "Постоянный игрок", "Ega": "Владелец", "Ega promokodi": "Промокод владельца", "Firebase ulanmagan": "Firebase не подключен", "Franchayzing kafeni yangi bosqichga olib chiqadi: taomlar, xodimlar, reklama, interyer va jihozlar boshidan boshlanadi. Daraja, yutuqlar va statistika saqlanadi.": "Франшиза выводит кафе на новый этап: блюда, сотрудники, реклама, интерьер и оборудование начинаются заново. Уровень, достижения и статистика сохраняются.", "Franchayzingdan keyin ham daraja va yutuqlaringiz saqlanadi.": "После франшизы уровень и достижения сохраняются.", "Hali ma'lumot yo'q": "Данных пока нет", "Happy hour": "Счастливый час", "Havolani qo'lda nusxalang:": "Скопируйте ссылку вручную:", "Hisob": "Аккаунт", "Hisobingizda pul yetarli emas": "На счёте недостаточно средств", "Hozir club kuni davom etmayapti": "Сейчас день клуба не идёт", "Hozir kun davom etmayapti": "Сейчас день не идёт", "Internet bilan aloqa yo'q": "Нет связи с интернетом", "Interyer faqat ko'rinishni o'zgartiradi, daromadga ta'siri yo'q.": "Интерьер меняет только внешний вид, на доход не влияет.", "Ishonchingiz past: hozircha bank kredit bermaydi": "Низкое доверие: банк пока не выдаёт кредит", "Jonli musiqa": "Живая музыка", "Joy yetishmadi, boshqa safar kelaman.": "Не хватило места, приду в другой раз.", "Juda zaif": "Очень слабо", "Kafe": "Кафе", "Ko'proq xodim kerak ekan.": "Нужно больше сотрудников.", "Kod 3–20 ta lotin harf, raqam, _ yoki - bo'lsin": "Код: 3–20 латинских букв, цифр, _ или -", "Konsol ishqibozi": "Любитель консолей", "Lag'mon": "Лагман", "Login 3–20 belgi: faqat a–z, 0–9 va _ belgisi": "Логин 3–20 символов: только a–z, 0–9 и _", "Login noto'g'ri": "Неверный логин", "Login va parolni to'liq kiriting": "Введите логин и пароль полностью", "Mahalliy (hisob yo'q)": "Локально (нет аккаунта)", "Maksimal darajaga yetgansiz ✅": "Вы достигли максимального уровня ✅", "Mashhur club": "Известный клуб", "Mashhur kafe": "Известное кафе", "Maxsus promokod": "Специальный промокод", "Mijozlarga xizmat qiling: {n}": "Обслужите клиентов: {n}", "Million o'yin": "Миллион игр", "Mohir oshpaz": "Опытный повар", "Muddat noto'g'ri": "Неверный срок", "Mukofot 0 dan katta bo'lsin": "Награда должна быть больше 0", "Narxi ham, sifati ham yoqdi.": "И цена, и качество понравились.", "Narxni raqamda yozing": "Введите цену цифрами", "Navbat juda uzun edi, ancha kutdim.": "Очередь была очень длинной, долго ждал.", "O'chiq": "Выкл", "O'rtacha": "Средний", "O'yin soatlarini soting: {n}": "Продайте игровые часы: {n}", "Oddiy PC": "Обычный ПК", "Omonat uchun club hisobida pul yetarli emas": "На счёте клуба недостаточно средств для вклада", "Omonat uchun pul yetarli emas": "Недостаточно средств для вклада", "Osh (palov)": "Плов", "Oxirgi kirish": "Последний вход", "PC'lar qizib qolmaydi: buzilish xavfi kamayadi": "ПК не перегреваются: риск поломок снижается", "Parol kamida 6 belgi bo'lsin (boshida va oxirida bo'sh joy bo'lmasin)": "Пароль не менее 6 символов (без пробелов в начале и конце)", "Parollar bir xil emas": "Пароли не совпадают", "PlayStation qo'shing": "Добавьте PlayStation", "Pro PC": "Про ПК", "Pro PC, VIP xona va PlayStation ochilgan": "Открыты Pro ПК, VIP-зал и PlayStation", "Promokod 3–20 ta lotin harf, raqam, _ yoki - dan iborat bo'lishi kerak": "Промокод: 3–20 латинских букв, цифр, _ или -", "Pul qaytmaydi": "Деньги не возвращаются", "Qo'llanmani ko'rish": "Показать обучение", "Qoidalar": "Правила", "Reyting": "Рейтинг", "Reyting (top 20)": "Рейтинг (топ-20)", "Reyting balansi": "Баланс в рейтинге", "Reyting hozir mavjud emas (internet yoki ruxsat)": "Рейтинг сейчас недоступен (интернет или доступ)", "Reytingda o'rin olish uchun balansingizni o'stiring.": "Чтобы попасть в рейтинг, увеличивайте баланс.", "Sayt sozlanmagan: FIREBASE_URL yo'q": "Сайт не настроен: нет FIREBASE_URL", "Shartlar bajarilmagan": "Условия не выполнены", "Shinam joy, mazali taom. Rahmat!": "Уютное место, вкусная еда. Спасибо!", "Sho'rva": "Шурпа", "Sof foyda qiling: {n}": "Получите чистую прибыль: {n}", "Taom yaxshi, lekin xizmat sekin.": "Блюда хорошие, но обслуживание медленное.", "Taomlar juda mazali, albatta yana kelaman!": "Блюда очень вкусные, обязательно приду снова!", "Til: O'zbekcha": "Язык: O'zbekcha", "To'liq menyu": "Полное меню", "To'liq zal": "Полный зал", "Ulug'bek": "Улугбек", "VEROX GAMES: kafe oching va o'ynang!": "VEROX GAMES: откройте кафе и играйте!", "VEROX GAMES — o'ynash": "VEROX GAMES — играть", "VIP mehmon": "VIP-гость", "VIP taklif": "VIP-приглашение", "VIP xona": "VIP-зал", "VIP xonani oching": "Откройте VIP-зал", "Xizmat a'lo darajada!": "Обслуживание на высоте!", "Xodimni bo'shatish": "Уволить сотрудника", "Yetkazib berish": "Доставка", "Yulduzli club": "Звёздный клуб", "Yulduzli kafe": "Звёздное кафе", "Zaxira nusxa": "Резервная копия", "Zaxira nusxani Hisob bo'limidan olib saqlab qo'ying.": "Сохраните резервную копию из раздела «Аккаунт».", "Zaxira nusxani shu yerga qo'yib «Tiklash» ni bosing. Joriy o'yin almashtiriladi.": "Вставьте резервную копию сюда и нажмите «Восстановить». Текущая игра будет заменена.", "barcha taomlarni oching": "откройте все блюда", "bir kunda 1 000 000 so'm sof foyda": "чистая прибыль 1 000 000 сум за день", "birinchi franchayzingni boshlang": "начните первую франшизу", "bufetni 3-darajaga yetkazing": "доведите буфет до 3 уровня", "choychaqa ko'payadi, reputatsiya +0.05": "чаевых больше, репутация +0.05", "har bir daraja kuniga ~3 mijoz ko'proq olib keladi": "каждый уровень приносит ~3 клиента в день", "har biri +8 mijozga xizmat qiladi (oyligi kuniga 15 000)": "каждый обслуживает +8 клиентов (зарплата 15 000 в день)", "har daraja kuniga +4 ta yetkazib berish buyurtmasi": "каждый уровень +4 заказа доставки в день", "har daraja kuniga ~1 mijoz ko'proq": "каждый уровень ~1 клиент в день", "hisobda 1 000 000 so'm": "на счёте 1 000 000 сум", "hisobda 50 000 000 so'm": "на счёте 50 000 000 сум", "kunda albatta VIP mehmon keladi": "каждый день приходит VIP-гость", "kunlik oyligi 40 000; buzilish va shikoyatlarni kamaytiradi": "дневная зарплата 40 000; снижает поломки и жалобы", "mijozlar +20%": "клиенты +20%", "mijozlar +25%": "клиенты +25%", "mijozlar +30%": "клиенты +30%", "mijozlar +35% (sig'im yetishi kerak!)": "клиенты +35% (нужна вместимость!)", "mijozlar +50% (bir kunlik turnir)": "клиенты +50% (однодневный турнир)", "mijozlar ichimlik va snack sotib olishadi": "клиенты покупают напитки и снеки", "mijozlar, choychaqa va reputatsiya oshadi (ijara qimmatlashadi)": "клиенты, чаевые и репутация растут (аренда дорожает)", "narx +25%, mijozlar -15%": "цена +25%, клиенты -15%", "narxlar +20%, mijozlar -15%. Navbat uzun bo'lsa foydali": "цены +20%, клиенты -15%. Полезно при длинной очереди", "narxlar -15%, mijozlar +20%. Xodimlar ko'p bo'lsa foydali": "цены -15%, клиенты +20%. Полезно при большом штате", "noma'lum": "неизвестно", "o'rtacha narx va mijozlar": "средняя цена и клиенты", "reputatsiya 4.5 ga yetsin": "репутация должна достичь 4.5", "soatbay narx -20%, mijozlar +25%": "почасовая цена -20%, клиенты +25%", "soatiga 12 000 so'm, kuchli kompyuter": "12 000 сум в час, мощный компьютер", "soatiga 15 000 so'm, konsol o'yinlari": "15 000 сум в час, консольные игры", "soatiga 20 000 so'm, alohida xona": "20 000 сум в час, отдельная комната", "soatiga 6 000 so'm, eng ko'p talab": "6 000 сум в час, самый спрос", "standart tarif": "стандартный тариф", "taom xarajati -25%": "расходы на блюда -25%", "taom xarajati -5%, buzilish xavfi kamayadi": "расходы на блюда -5%, риск поломок снижается", "tarif -25%, mijozlar +30%": "тариф -25%, клиенты +30%", "top 20 dan tashqarida": "вне топ-20", "Kun": "День", "Oddiy kun": "Обычный день", "Kafe balansi": "Баланс кафе", "Kafe: «Kunni boshlash» ni bosing. Mijozlar real vaqtda keladi.": "Кафе: нажмите «Начать день». Клиенты приходят в реальном времени.", "O'yin tiklandi": "Игра восстановлена", "Rostdan ham club franchayzingini boshlaysizmi?": "Вы точно хотите начать франшизу клуба?", "Rostdan ham franchayzingni boshlaysizmi?": "Вы точно хотите начать франшизу?", "Elektr o'chdi! 1 soat mijoz qabul qilinmaydi": "Электричество отключено! 1 час клиенты не принимаются", "Kafe nomi saqlandi": "Название кафе сохранено", "Bu hisob uchun o'yin ma'lumoti topilmadi. «Ro'yxatdan o'tish» ni tanlang.": "Игровые данные для этого аккаунта не найдены. Выберите «Регистрация».", "Bu login band. Boshqa login tanlang yoki «Kirish» ni bosing.": "Этот логин занят. Выберите другой или нажмите «Вход».", "Bu zaxira nusxa emas": "Это не резервная копия", "Bunday promokod topilmadi": "Такой промокод не найден", "Internet bilan aloqa yo'q. Qayta urinib ko'ring": "Нет связи с интернетом. Попробуйте снова", "Juda ko'p urinish. Keyinroq qayta urining": "Слишком много попыток. Попробуйте позже", "Kartochka yaratilmadi": "Карточка не создана", "Login yoki parol noto'g'ri. Hisob yo'q bo'lsa, «Ro'yxatdan o'tish» ni tanlang.": "Неверный логин или пароль. Если аккаунта нет, выберите «Регистрация».", "Ma'lumot olinmadi": "Данные не получены", "Matn noto'g'ri (JSON emas)": "Неверный текст (не JSON)", "Oxirgi o'zgarish bulutga yetmadi. Internetni tekshirib, qayta urinib ko'ring": "Последнее изменение не попало в облако. Проверьте интернет и попробуйте снова", "Promokod ishlatish limiti tugagan.": "Лимит использования промокода исчерпан.", "Promokod muddati tugagan.": "Срок действия промокода истёк.", "Ro'yxat olinmadi (ruxsat yoki internet)": "Список не получен (доступ или интернет)", "Siz bu promokodni allaqachon ishlatgansiz": "Вы уже использовали этот промокод", "Xatolik: qayta urinib ko'ring": "Ошибка: попробуйте снова", "Yozib bo'lmadi (ruxsat yoki internet)": "Не удалось записать (доступ или интернет)", "Omonatni yechish (": "Снять вклад (", "Reputatsiya": "Репутация", "Mustaqillik kuni": "День независимости", "Mashhur bloger kafengizga keldi! Mijozlar oqimi oshdi": "Известный блогер пришёл в ваше кафе! Поток клиентов вырос", "Mashhur bloger keldi! Mijozlar oqimi oshdi": "Известный блогер пришёл! Поток клиентов вырос", "Yomg'irli kun: mijozlar kamroq": "Дождливый день: клиентов меньше", "Navro'z": "Навруз", "Tushlik vaqti! Mijozlar oqimi kuchaydi": "Время обеда! Поток клиентов вырос", "Club bonusi": "Бонус клуба", "Kunlik bonus": "Ежедневный бонус", "Yangi yil": "Новый год", "Dam olish kuni: mijozlar ko'proq": "Выходной: клиентов больше", "Hali vaqt bo'lmadi": "Время ещё не пришло", "Omad charxi: har 8 soatda aylantirasiz. Jekpot ham bor!": "Колесо удачи: крутите каждые 8 часов. Есть джекпот!", "Taklif qilingan VIP mehmon keldi!": "Приглашённый VIP-гость пришёл!", "VIP mehmon keldi!": "VIP-гость пришёл!", "Club balansi": "Баланс клуба", "Game club ochildi!": "Игровой клуб открыт!", "Vazifa": "Задание", "Voqealar": "События", "Jonli musiqa mijozlarga juda yoqdi!": "Живая музыка понравилась клиентам!", "Club: yangi yutuq:": "Клуб: новое достижение:", "Yangi yutuq:": "Новое достижение:", "Yutuqlar": "Достижения", "Reyting: eng boy kafe va clublar ro'yxati.": "Рейтинг: список самых богатых кафе и клубов.", "Ijara": "Аренда", "Franchayzing": "Франшиза", "Omonat foizi": "Процент по вкладу", "Administratorlar": "Администраторы", "Mijozlar": "Клиенты", "Xizmat ko'rsatildi": "Обслужено", "Xodimlar oyligi": "Зарплата персонала", "Bonus va pul": "Бонус и деньги", "Pul": "Деньги", "To'lov qabul qilindi": "Оплата получена", "Tushum": "Выручка", "Kafe kunlari": "Дни кафе", "Sof foyda": "Чистая прибыль", "Menyu": "Меню", "Menyu: taom sotib oling va narxini o'zingiz belgilang.": "Меню: покупайте блюда и назначайте цену сами.", "Club ochildi, birinchi mijozlar kutilmoqda...": "Клуб открыт, ждём первых клиентов...", "Kafe ochildi, birinchi mijozlar kutilmoqda...": "Кафе открыто, ждём первых клиентов...", "Hisob yaratish": "Создать аккаунт", "Kartochka tayyor": "Карточка готова", "Elektr": "Электричество", "Havola nusxalandi": "Ссылка скопирована", "Yaxshilash": "Улучшить", "Ketib qoldi": "Ушёл", "Navbat uzun, mijoz ketib qoldi": "Очередь длинная, клиент ушёл", "Hisob bloklangan": "Аккаунт заблокирован", "Do'stlarni taklif qiling: 5 ta taklifdan keyin avto-rejim ochiladi.": "Пригласите друзей: после 5 приглашений откроется авторежим.", "Snack xarajati": "Расходы на снеки", "Mahsulot xarajati": "Расходы на продукты", "Eng ko'p": "Больше всего", "1 yilga bloklash": "Заблокировать на 1 год", "1. O'yin virtual: haqiqiy pul, to'lov yoki haqiqiy mukofot berilmaydi.": "1. Игра виртуальная: реальные деньги, платежи и реальные призы не выдаются.", "2. Login va parolni o'zingiz saqlang. Parol ochiq holda saqlanmaydi, faqat xeshi tekshiriladi. Parolni yo'qotsangiz, uni tiklab bo'lmaydi.": "2. Храните логин и пароль сами. Пароль не хранится в открытом виде, проверяется только хеш. Если потеряете пароль, восстановить его нельзя.", "4. Promokodlarni noqonuniy yo'l bilan olish, sotish yoki o'yinni buzish hisobning bloklanishiga olib keladi.": "4. Незаконное получение или продажа промокодов и взлом игры приводят к блокировке аккаунта.", "5. Qoidalar va narxlar o'yin davomida o'zgarishi mumkin.": "5. Правила и цены могут меняться во время игры.", "Aksiyalar": "Акции", "Avval «Yuklash» ni bosing": "Сначала нажмите «Загрузить»", "Bank krediti": "Банковский кредит", "Bank pul beradi. Muddat tugasa, qarz avtomatik undiriladi. To'liq to'lanmasa, ishonch va reputatsiya tushadi.": "Банк выдаёт деньги. По истечении срока долг списывается автоматически. Если погашен не полностью, доверие и репутация падают.", "Birinchi kun yakunlangach grafik chiqadi.": "График появится после первого завершённого дня.", "Bonus": "Бонус", "Bonus va g'ildirak": "Бонус и колесо", "Bu hisob qoidalarni buzgani uchun vaqtincha bloklangan. O'yin to'xtatilgan.": "Аккаунт временно заблокирован за нарушение правил. Игра остановлена.", "Club bepul ochiladi, o'z hisobi bor. Kompyuterlar soatbay ijaraga olinadi.": "Клуб открывается бесплатно, у него свой счёт. Компьютеры арендуются почасово.", "Club hisobi": "Счёт клуба", "Club hisobi, kompyuterlar, bufet, reklama, administrator va konditsioner boshidan boshlanadi. Kafega ta'siri yo'q.": "Счёт клуба, компьютеры, буфет, реклама, администратор и кондиционер начинаются заново. На кафе не влияет.", "Club o'z hisobi, daraja, reytingi va franchayzingi bilan kafedan alohida ishlaydi.": "Клуб работает отдельно от кафе: со своим счётом, уровнем, рейтингом и франшизой.", "Club ochilgandan keyin club mukofotlari shu balansga tushadi.": "После открытия клуба награды клуба поступают на этот баланс.", "Club omonati": "Вклад клуба", "Club statistikasi": "Статистика клуба", "Club yaxshilash": "Улучшение клуба", "Do'stlarni taklif qilish": "Пригласить друзей", "Faqat ko'rinish o'zgaradi, o'yinga ta'siri yo'q.": "Меняется только внешний вид, на игру не влияет.", "Game club": "Игровой клуб", "Game clubni ochish": "Открыть игровой клуб", "Har club kuni omonat 1% ga o'sadi. Club franchayzingida nolga tushadi.": "Каждый день клуба вклад растёт на 1%. При франшизе клуба обнуляется.", "Har kafe kuni omonat 1% ga o'sadi. Franchayzingda nolga tushadi.": "Каждый день кафе вклад растёт на 1%. При франшизе обнуляется.", "Har kuni kirsangiz bonus oshadi.": "Чем чаще заходите каждый день, тем больше бонус.", "Har o'yinda promokodlar alohida. Har kod bir marta ishlaydi.": "В каждой игре промокоды отдельные. Каждый код работает один раз.", "Har promokod bir marta ishlaydi. Kafe va club uchun promokodlar alohida.": "Каждый промокод работает один раз. Промокоды для кафе и клуба отдельные.", "Hisob bulutda saqlanadi. Boshqa telefon yoki brauzerda shu login va parol bilan kirsangiz o'yiningiz qaytadi.": "Аккаунт хранится в облаке. Войдя с этим логином и паролем на другом телефоне или в браузере, вы вернёте свою игру.", "Hisob bulutda saqlanadi: istalgan qurilmadan shu login va parol bilan kirasiz.": "Аккаунт в облаке: входите с любого устройства с этим логином и паролем.", "Hisob va o'yin holati bulutda saqlanadi. Reyting va o'yinchilar o'rtasida qarz almashish hali to'liq ishlamaydi.": "Аккаунт и состояние игры хранятся в облаке. Рейтинг и обмен долгами между игроками пока работают не полностью.", "Hisobingiz": "Ваш аккаунт", "Hisobingiz bor bo'lsa, login va parolni kiriting. O'yiningiz bulutdan olinadi.": "Если аккаунт есть, введите логин и пароль. Игра загрузится из облака.", "Hozirgi club franchayzingi:": "Текущая франшиза клуба:", "Hozirgi franchayzing:": "Текущая франшиза:", "Ijara, elektr va administrator xarajatlari har kun hisoblanadi. Buzilish va elektr o'chishi ham bo'lishi mumkin.": "Аренда, электричество и расходы на администратора считаются каждый день. Возможны поломки и отключения электричества.", "Ikki alohida o'yin: kafe — taom va mijozlar, club — kompyuter zali. Har birining o'z hisobi, darajasi va franchayzingi bor.": "Две отдельные игры: кафе — блюда и клиенты, клуб — компьютерный зал. У каждой свой счёт, уровень и франшиза.", "Interyer mavzusi": "Тема интерьера", "Jarayonda": "В процессе", "Kafe nomi (ixtiyoriy)": "Название кафе (необязательно)", "Kafe nomi va kartochka": "Название кафе и карточка", "Kafe o'yini": "Игра «Кафе»", "Kafe oching, taomlar sotib oling, mijozlarni kutib oling": "Откройте кафе, покупайте блюда, принимайте клиентов", "Kafeni yaxshilang": "Улучшите кафе", "Kafeni yaxshilash": "Улучшение кафе", "Ketma-ket kunlar": "Дни подряд", "Kirish": "Вход", "Ko'rinish": "Вид", "Kod (masalan: SALE2026)": "Код (например: SALE2026)", "Kompyuter xonangizni oching va soatlik o'yin bilan pul ishlang.": "Откройте компьютерный зал и зарабатывайте на почасовой игре.", "Kuchaytirgichlar": "Усилители", "Kunlik vazifalar": "Ежедневные задания", "Kunni boshlang": "Начните день", "Login": "Логин", "Login (a–z, 0–9, _)": "Логин (a–z, 0–9, _)", "Login qidirish": "Поиск по логину", "Login va parolni o'zingiz tanlang. Shu login va parol bilan istalgan qurilmadan kirasiz. Parolni yo'qotsangiz, uni tiklab bo'lmaydi.": "Логин и пароль выбираете сами. С ними можно войти с любого устройства. Если потеряете пароль, восстановить его нельзя.", "Login:": "Логин:", "MAX": "MAX", "Masalan: START": "Например: START", "Menyuda": "В меню", "Menyuga taom qo'shing": "Добавьте блюдо в меню", "Mukofot (masalan: 500000)": "Награда (например: 500000)", "Narx siyosati": "Ценовая политика", "Necha kun amal qiladi (0 = cheksiz)": "Сколько дней действует (0 = без ограничений)", "Necha marta ishlaydi (0 = cheksiz)": "Сколько раз работает (0 = без ограничений)", "Noto'g'ri bloklangan deb hisoblasangiz, egasi bilan bog'laning.": "Если считаете, что блокировка ошибочна, свяжитесь с владельцем.", "Olingan": "Получено", "Omonat": "Вклад", "PC, PlayStation va VIP xona ijarasi, soatbay to'lov": "Аренда ПК, PlayStation и VIP-зала, оплата почасово", "Parol": "Пароль", "Parol (kamida 6 belgi)": "Пароль (не менее 6 символов)", "Parolni takrorlang": "Повторите пароль", "Promokod": "Промокод", "Pul, taomlar, xodimlar, reklama, interyer va jihozlar boshidan boshlanadi. Daraja, yutuqlar va statistika saqlanadi.": "Деньги, блюда, сотрудники, реклама, интерьер и оборудование начинаются заново. Уровень, достижения и статистика сохраняются.", "Qaytarish summasi:": "Сумма возврата:", "Qo'llanma va ulashish": "Обучение и поделиться", "Quyidagi matnni nusxalab, xavfsiz joyda saqlang.": "Скопируйте текст ниже и сохраните в надёжном месте.", "Ro'yxatdan o'tish": "Регистрация", "Saqlash": "Сохранить", "Sotib olingan aksiya keyingi club kunida ishlaydi va sarflanadi.": "Купленная акция сработает в следующий день клуба и будет израсходована.", "Sotib olingan kuchaytirgich keyingi boshlangan kunda ishlaydi va sarflanadi.": "Купленный усилитель сработает в следующий начатый день и будет израсходован.", "Statistika": "Статистика", "Tanlangan": "Выбрано", "Tarif": "Тариф", "Tayyor": "Готово", "To'langan": "Оплачено", "Topilmadi": "Не найдено", "Tushunarli": "Понятно", "Yangi club kuni": "Новый день клуба", "Yangi daraja keyingi kundan kuchga kiradi.": "Новый уровень действует со следующего дня.", "Yangi kun": "Новый день", "Yangi xarid keyingi club kunidan kuchga kiradi.": "Новая покупка действует со следующего дня клуба.", "Yopish": "Закрыть", "Yozib yuborildi": "Отправлено", "bir kunlik imkoniyat beradi: aksiya, mohir oshpaz, jonli musiqa, VIP taklif.": "даёт возможность на один день: акция, опытный повар, живая музыка, VIP-приглашение.", "har kafe kunida 1% o'sadi.": "растёт на 1% каждый день кафе.", "Band:": "· 🖥️ Занято:", "Qoldi": "⏳ Осталось", "Kafe uchun yaratish": "☕ Создать для кафе", "Kafe va 🎮 club uchun havolalar alohida: mukofot o'sha o'yin balansiga tushadi.": "☕ Ссылки для кафе и 🎮 клуба отдельные: награда попадает на баланс той же игры.", "Bir telefonda ikkita hisob bo'lsa, ulardan birini ikkinchisiga taklif qilish taqiqlanadi: ikkala hisob 1 yilga bloklanadi.": "⚠️ Если на одном телефоне два аккаунта, приглашать один другим запрещено: оба аккаунта блокируются на 1 год.", "Eslatma": "⚠️ Примечание", "Blokdan chiqarish": "✅ Разблокировать", "Ha, boshlash": "✅ Да, начать", "Qanday o'ynaladi": "❓ Как играть", "Yo'q": "⬅️ Нет", "Aylantirish": "🎡 Крутить", "G'ildirak aylanmoqda...": "🎡 Колесо крутится...", "Promokod yaratish": "🎫 Создать промокод", "Promokodlar": "🎫 Промокоды", "Club uchun yaratish": "🎮 Создать для клуба", "Jekpot ehtimoli:": "🎰 Шанс джекпота:", "Ega paneli": "👑 Панель владельца", "Hisob bo'limidagi havolani do'stingizga yuboring. Havola orqali yangi o'yinchi ro'yxatdan o'tsa, mukofot olasiz.": "👤 Отправьте другу ссылку из раздела «Аккаунт». Если новый игрок зарегистрируется по ней, вы получите награду.", "Pul va kredit": "💰 Деньги и кредит", "Bajarilgan vazifa bor: mukofotni oling.": "📜 Есть выполненное задание: получите награду.", "Foydalanish shartlari va maxfiylik": "📜 Условия использования и конфиденциальность", "Men shartlar va maxfiylik siyosatiga roziman": "Я согласен с условиями и политикой конфиденциальности", "Bulut bilan sinxron: balans, kunlar, ketayotgan kun va butun o'yin holati ikkala joyda bir xil.": "🔄 Синхронизация с облаком: баланс, дни, текущий день и всё состояние игры одинаковы в обоих местах.", "Bulut sinxronlashi hali sozlanmagan.": "🔄 Синхронизация с облаком ещё не настроена.", "Sinxronlashni yoqish uchun pastdagi «Boshqa hisob yaratish» tugmasi orqali shu login va parol bilan qayta kiring.": "🔄 Чтобы включить синхронизацию, войдите снова с этим логином и паролем через кнопку «Создать другой аккаунт» внизу.", "Yuklash / qidirish": "🔄 Загрузить / искать", "Tekshirish": "🔎 Проверить", "Soat:": "🕐 Время:", "PC, PlayStation va VIP xona sotib olib, tarif va aksiya bilan daromadni oshiring.": "🖥️ Покупайте ПК, PlayStation и VIP-зал, повышайте доход тарифами и акциями.", "Blok boshqaruvi": "🚫 Управление блокировкой", "O'yin progressi hozircha shu brauzerda saqlanadi (brauzer ma'lumotlarini tozalasangiz, noldan boshlanadi). Hisob (login) esa bulutda saqlanadi: 👤 Hisob bo'limiga qarang.": "Игровой прогресс пока сохраняется в этом браузере (если очистите данные браузера, начнёте с нуля). Аккаунт (логин) хранится в облаке: см. раздел 👤 Аккаунт.", "Sizning kafe": "Ваше кафе", "Sig'im": "Вместимость", "{n} mijoz": "{n} клиентов", "Kun 90–120 soniya davom etadi. Mijozlar real vaqtda keladi, natija kun tugagach hisoblanadi.": "День длится 90–120 секунд. Клиенты приходят в реальном времени, результат считается по окончании дня.", "Keyingi kun uchun kuchaytirgichlar: yo'q": "Усилители на следующий день: нет", "Boshlang'ich hisob": "Начальный счёт", "Boshlang'ich PC": "Начальные ПК", "{n} ta": "{n} шт.", "Alohida o'yin": "Отдельная игра", "Kun 90–120 soniya davom etadi, mijozlar real vaqtda keladi.": "День длится 90–120 секунд, клиенты приходят в реальном времени.", "Har taom sotiladi va xarajati bor. Taom qancha ko'p bo'lsa, mijozlar ham ko'p.": "Каждое блюдо продаётся и имеет расходы. Чем больше блюд, тем больше клиентов.", "xodimlar (sig'im), reklama, interyer, yetkazib berish va jihozlar.": "сотрудники (вместимость), реклама, интерьер, доставка и оборудование.", "arzon tanlasangiz mijozlar ko'p, qimmat tanlasangiz har bir mijozdan ko'proq olasiz.": "если выберете дешёвую цену — клиентов больше, дорогую — с каждого клиента берёте больше.", "Kunlik bonus va 🎡 g'ildirak (har 8 soatda) pul beradi.": "Ежедневный бонус и 🎡 колесо (каждые 8 часов) дают деньги.", "kamida 2 500 000 so'm. Muddat: 1 kun (5%), 3 kun (10%), 7 kun (20%). Muddat tugasa, pul avtomatik undiriladi. To'liq to'lanmasa 🛡️ ishonch va ⭐ reputatsiya tushadi. Bir vaqtda 3 tadan ko'p kredit bo'lmaydi.": "минимум 2 500 000 сум. Срок: 1 день (5%), 3 дня (10%), 7 дней (20%). По истечении срока деньги списываются автоматически. Если погашено не полностью, падают 🛡️ доверие и ⭐ репутация. Одновременно не больше 3 кредитов.", "Barcha taomlar ochilib, 375 000 000 so'm to'plangach, kafeni franchayzing qilish mumkin. Kafe boshidan boshlanadi, lekin har franchayzing uchun doimiy +30% mijoz va +20% daromad beradi.": "Когда откроете все блюда и накопите 375 000 000 сум, можно сделать франшизу кафе. Кафе начнётся с нуля, но каждая франшиза даёт постоянные +30% клиентов и +20% дохода.", "Pro PC, VIP xona va PlayStation ochilib, 250 000 000 so'm to'plangach, club franchayzing qilinadi.": "Когда откроете Pro ПК, VIP-зал и PlayStation и накопите 250 000 000 сум, клуб можно сделать франшизой.", "1–9 ta taklif uchun har biri 5 000 000 so'm, 10-taklifdan boshlab har biri 10 000 000 so'm.": "за 1–9 приглашений по 5 000 000 сум каждое, начиная с 10-го — по 10 000 000 сум каждое.", "Havola orqali ro'yxatdan o'tgan har bir yangi o'yinchi uchun mukofot: 1–9 ta taklif 5 000 000 so'm, 10-taklifdan boshlab 10 000 000 so'm har biri. Mukofot o'sha o'yin balansiga tushadi.": "Награда за каждого нового игрока, зарегистрировавшегося по ссылке: 1–9 приглашений по 5 000 000 сум, начиная с 10-го — по 10 000 000 сум каждое. Награда поступает на баланс той же игры.", "{n} kundan keyin": "через {n} дн.", "va": "и"}, "en": {"1 ta kunni yakunlang": "Finish 1 day", "10 ta kun ishlang": "Work 10 days", "50 ta kun ishlang": "Work 50 days", "1 ta club kunini yakunlang": "Finish 1 club day", "10 ta club kunini yakunlang": "Finish 10 club days", "10 ta o'yin joyiga ega bo'ling": "Own 10 game seats", "1000 ta mijozga xizmat qiling": "Serve 1000 customers", "2026 aksiyasi": "2026 promo", "2026 club aksiyasi": "2026 club promo", "5 ta do'st taklif qilsangiz, avto-rejim ochiladi.": "Invite 5 friends to unlock auto mode.", "5 ta xodim yollang": "Hire 5 staff", "Auto mode": "Auto mode", "Avval bu taomni menyuga qo'shing": "Add this dish to the menu first", "Avval game clubni oching": "Open the game club first", "Avval hisob yarating": "Create an account first", "Avval hisob yarating: 👤 Hisob bo'limi": "Create an account first: 👤 Account section", "Bir telefonda ikki hisob bo'lsa, ulardan birini taklif qilish taqiqlanadi.": "If two accounts are on one phone, inviting one with the other is forbidden.", "Birinchi kun": "First day", "Birinchi o'yin": "First game", "Bitta xodim bo'shatildi. Oylik xarajat kamaydi (keyingi kundan)": "One employee dismissed. Salary costs reduced (from next day)", "Blok (gacha)": "Blocked until", "Bo'shatish": "Dismiss", "Bog'": "Garden", "Bonusni har kuni yig'ing: seriya oshgan sari mukofot ham oshadi.": "Collect the bonus daily: the longer the streak, the bigger the reward.", "Bosh": "Home", "Boshlang'ich sovg'a": "Starter gift", "Boy tadbirkor": "Rich entrepreneur", "Bu aksiya allaqachon tayyor ✅": "This promo is already active ✅", "Bu kod allaqachon mavjud": "This code already exists", "Bu kredit faol emas": "This loan is not active", "Bu kuchaytirgich allaqachon tayyor ✅": "This booster is already ready ✅", "Bu mavzu allaqachon bor": "This theme is already owned", "Bu taom allaqachon menyuda ✅": "This dish is already on the menu ✅", "Bufet ustasi": "Buffet master", "Bulutda saqlangan": "Saved to cloud", "Charxni har 8 soatda aylantiring. Jekpot ham bor!": "Spin the wheel every 8 hours. There's a jackpot too!", "Club": "Club", "Club franchayzingi": "Club franchise", "Club franchayzingi clubni boshidan boshlaydi: PC, PlayStation, VIP, bufet, reklama va administrator qaytadan. Yutuqlar, vazifalar va statistika saqlanadi. Kafega ta'sir qilmaydi.": "Club franchise restarts the club from scratch: PCs, PlayStation, VIP, buffet, ads and admin. Achievements, quests and stats are kept. Does not affect the cafe.", "Club kunini yakunlang: {n}": "Finish club day: {n}", "Club ochilish sovg'asi": "Club opening gift", "Davom etish uchun shartlar va maxfiylik siyosatiga rozilik bildiring": "To continue, accept the terms and privacy policy", "Do'kondan {n} ta narsa sotib oling": "Buy {n} items from the shop", "Do'stga ulashish": "Share with a friend", "Do'stlarimga ham tavsiya qilaman!": "I recommend it to my friends!", "Doimiy ish": "Steady job", "Doimiy o'yinchi": "Regular player", "Ega": "Owner", "Ega promokodi": "Owner promo code", "Firebase ulanmagan": "Firebase not connected", "Franchayzing kafeni yangi bosqichga olib chiqadi: taomlar, xodimlar, reklama, interyer va jihozlar boshidan boshlanadi. Daraja, yutuqlar va statistika saqlanadi.": "Franchise takes the cafe to a new stage: dishes, staff, ads, interior and equipment start over. Level, achievements and stats are kept.", "Franchayzingdan keyin ham daraja va yutuqlaringiz saqlanadi.": "Your level and achievements are kept after a franchise.", "Hali ma'lumot yo'q": "No data yet", "Happy hour": "Happy hour", "Havolani qo'lda nusxalang:": "Copy the link manually:", "Hisob": "Account", "Hisobingizda pul yetarli emas": "Not enough money in your account", "Hozir club kuni davom etmayapti": "Club day is not running now", "Hozir kun davom etmayapti": "Day is not running now", "Internet bilan aloqa yo'q": "No internet connection", "Interyer faqat ko'rinishni o'zgartiradi, daromadga ta'siri yo'q.": "Interior only changes the look, no effect on income.", "Ishonchingiz past: hozircha bank kredit bermaydi": "Low trust: the bank won't lend for now", "Jonli musiqa": "Live music", "Joy yetishmadi, boshqa safar kelaman.": "No room, I'll come another time.", "Juda zaif": "Very weak", "Kafe": "Cafe", "Ko'proq xodim kerak ekan.": "More staff is needed.", "Kod 3–20 ta lotin harf, raqam, _ yoki - bo'lsin": "Code: 3–20 Latin letters, digits, _ or -", "Konsol ishqibozi": "Console fan", "Lag'mon": "Lagman", "Login 3–20 belgi: faqat a–z, 0–9 va _ belgisi": "Login 3–20 chars: only a–z, 0–9 and _", "Login noto'g'ri": "Invalid login", "Login va parolni to'liq kiriting": "Enter login and password fully", "Mahalliy (hisob yo'q)": "Local (no account)", "Maksimal darajaga yetgansiz ✅": "You've reached the max level ✅", "Mashhur club": "Famous club", "Mashhur kafe": "Famous cafe", "Maxsus promokod": "Special promo code", "Mijozlarga xizmat qiling: {n}": "Serve customers: {n}", "Million o'yin": "Million games", "Mohir oshpaz": "Skilled chef", "Muddat noto'g'ri": "Invalid period", "Mukofot 0 dan katta bo'lsin": "Reward must be greater than 0", "Narxi ham, sifati ham yoqdi.": "Both price and quality were great.", "Narxni raqamda yozing": "Enter the price in digits", "Navbat juda uzun edi, ancha kutdim.": "The queue was very long, I waited a long time.", "O'chiq": "Off", "O'rtacha": "Average", "O'yin soatlarini soting: {n}": "Sell game hours: {n}", "Oddiy PC": "Basic PC", "Omonat uchun club hisobida pul yetarli emas": "Not enough money in the club account for the deposit", "Omonat uchun pul yetarli emas": "Not enough money for the deposit", "Osh (palov)": "Plov", "Oxirgi kirish": "Last login", "PC'lar qizib qolmaydi: buzilish xavfi kamayadi": "PCs don't overheat: breakdown risk drops", "Parol kamida 6 belgi bo'lsin (boshida va oxirida bo'sh joy bo'lmasin)": "Password at least 6 characters (no spaces at start or end)", "Parollar bir xil emas": "Passwords don't match", "PlayStation qo'shing": "Add PlayStation", "Pro PC": "Pro PC", "Pro PC, VIP xona va PlayStation ochilgan": "Pro PCs, VIP room and PlayStation unlocked", "Promokod 3–20 ta lotin harf, raqam, _ yoki - dan iborat bo'lishi kerak": "Promo code: 3–20 Latin letters, digits, _ or -", "Pul qaytmaydi": "Money is not refunded", "Qo'llanmani ko'rish": "Show tutorial", "Qoidalar": "Rules", "Reyting": "Ranking", "Reyting (top 20)": "Ranking (top 20)", "Reyting balansi": "Ranking balance", "Reyting hozir mavjud emas (internet yoki ruxsat)": "Ranking unavailable right now (internet or access)", "Reytingda o'rin olish uchun balansingizni o'stiring.": "Grow your balance to climb the ranking.", "Sayt sozlanmagan: FIREBASE_URL yo'q": "Site not configured: FIREBASE_URL missing", "Shartlar bajarilmagan": "Conditions not met", "Shinam joy, mazali taom. Rahmat!": "Cozy place, tasty food. Thank you!", "Sho'rva": "Shurpa", "Sof foyda qiling: {n}": "Make net profit: {n}", "Taom yaxshi, lekin xizmat sekin.": "Good food, but slow service.", "Taomlar juda mazali, albatta yana kelaman!": "Food is delicious, I'll definitely come back!", "Til: O'zbekcha": "Language: O'zbekcha", "To'liq menyu": "Full menu", "To'liq zal": "Full hall", "Ulug'bek": "Ulugbek", "VEROX GAMES: kafe oching va o'ynang!": "VEROX GAMES: open a cafe and play!", "VEROX GAMES — o'ynash": "VEROX GAMES — play", "VIP mehmon": "VIP guest", "VIP taklif": "VIP invite", "VIP xona": "VIP room", "VIP xonani oching": "Open the VIP room", "Xizmat a'lo darajada!": "Service is excellent!", "Xodimni bo'shatish": "Dismiss staff", "Yetkazib berish": "Delivery", "Yulduzli club": "Star club", "Yulduzli kafe": "Star cafe", "Zaxira nusxa": "Backup", "Zaxira nusxani Hisob bo'limidan olib saqlab qo'ying.": "Save a backup from the Account section.", "Zaxira nusxani shu yerga qo'yib «Tiklash» ni bosing. Joriy o'yin almashtiriladi.": "Paste the backup here and press «Restore». The current game will be replaced.", "barcha taomlarni oching": "open all dishes", "bir kunda 1 000 000 so'm sof foyda": "1 000 000 sum net profit in one day", "birinchi franchayzingni boshlang": "start your first franchise", "bufetni 3-darajaga yetkazing": "upgrade the buffet to level 3", "choychaqa ko'payadi, reputatsiya +0.05": "more tips, reputation +0.05", "har bir daraja kuniga ~3 mijoz ko'proq olib keladi": "each level brings ~3 more customers per day", "har biri +8 mijozga xizmat qiladi (oyligi kuniga 15 000)": "each serves +8 customers (salary 15 000 per day)", "har daraja kuniga +4 ta yetkazib berish buyurtmasi": "each level +4 delivery orders per day", "har daraja kuniga ~1 mijoz ko'proq": "each level ~1 more customer per day", "hisobda 1 000 000 so'm": "1 000 000 sum in account", "hisobda 50 000 000 so'm": "50 000 000 sum in account", "kunda albatta VIP mehmon keladi": "a VIP guest comes every day", "kunlik oyligi 40 000; buzilish va shikoyatlarni kamaytiradi": "daily salary 40 000; reduces breakdowns and complaints", "mijozlar +20%": "customers +20%", "mijozlar +25%": "customers +25%", "mijozlar +30%": "customers +30%", "mijozlar +35% (sig'im yetishi kerak!)": "customers +35% (capacity needed!)", "mijozlar +50% (bir kunlik turnir)": "customers +50% (one-day tournament)", "mijozlar ichimlik va snack sotib olishadi": "customers buy drinks and snacks", "mijozlar, choychaqa va reputatsiya oshadi (ijara qimmatlashadi)": "customers, tips and reputation rise (rent gets pricier)", "narx +25%, mijozlar -15%": "price +25%, customers -15%", "narxlar +20%, mijozlar -15%. Navbat uzun bo'lsa foydali": "prices +20%, customers -15%. Useful when the queue is long", "narxlar -15%, mijozlar +20%. Xodimlar ko'p bo'lsa foydali": "prices -15%, customers +20%. Useful with many staff", "noma'lum": "unknown", "o'rtacha narx va mijozlar": "average price and customers", "reputatsiya 4.5 ga yetsin": "reputation must reach 4.5", "soatbay narx -20%, mijozlar +25%": "hourly price -20%, customers +25%", "soatiga 12 000 so'm, kuchli kompyuter": "12 000 sum/hour, powerful PC", "soatiga 15 000 so'm, konsol o'yinlari": "15 000 sum/hour, console games", "soatiga 20 000 so'm, alohida xona": "20 000 sum/hour, private room", "soatiga 6 000 so'm, eng ko'p talab": "6 000 sum/hour, most in demand", "standart tarif": "standard rate", "taom xarajati -25%": "food costs -25%", "taom xarajati -5%, buzilish xavfi kamayadi": "food costs -5%, breakdown risk drops", "tarif -25%, mijozlar +30%": "rate -25%, customers +30%", "top 20 dan tashqarida": "outside top 20", "Kun": "Day", "Oddiy kun": "Regular day", "Kafe balansi": "Cafe balance", "Kafe: «Kunni boshlash» ni bosing. Mijozlar real vaqtda keladi.": "Cafe: press «Start day». Customers arrive in real time.", "O'yin tiklandi": "Game restored", "Rostdan ham club franchayzingini boshlaysizmi?": "Are you sure you want to start the club franchise?", "Rostdan ham franchayzingni boshlaysizmi?": "Are you sure you want to start the franchise?", "Elektr o'chdi! 1 soat mijoz qabul qilinmaydi": "Power outage! No customers for 1 hour", "Kafe nomi saqlandi": "Cafe name saved", "Bu hisob uchun o'yin ma'lumoti topilmadi. «Ro'yxatdan o'tish» ni tanlang.": "No game data for this account. Choose «Sign up».", "Bu login band. Boshqa login tanlang yoki «Kirish» ni bosing.": "This login is taken. Choose another or press «Log in».", "Bu zaxira nusxa emas": "This is not a backup", "Bunday promokod topilmadi": "Promo code not found", "Internet bilan aloqa yo'q. Qayta urinib ko'ring": "No internet connection. Try again", "Juda ko'p urinish. Keyinroq qayta urining": "Too many attempts. Try again later", "Kartochka yaratilmadi": "Card was not created", "Login yoki parol noto'g'ri. Hisob yo'q bo'lsa, «Ro'yxatdan o'tish» ni tanlang.": "Wrong login or password. If you have no account, choose «Sign up».", "Ma'lumot olinmadi": "Data not received", "Matn noto'g'ri (JSON emas)": "Invalid text (not JSON)", "Oxirgi o'zgarish bulutga yetmadi. Internetni tekshirib, qayta urinib ko'ring": "The last change didn't reach the cloud. Check internet and retry", "Promokod ishlatish limiti tugagan.": "Promo code usage limit reached.", "Promokod muddati tugagan.": "Promo code has expired.", "Ro'yxat olinmadi (ruxsat yoki internet)": "List not received (access or internet)", "Siz bu promokodni allaqachon ishlatgansiz": "You have already used this promo code", "Xatolik: qayta urinib ko'ring": "Error: try again", "Yozib bo'lmadi (ruxsat yoki internet)": "Could not save (access or internet)", "Omonatni yechish (": "Withdraw deposit (", "Reputatsiya": "Reputation", "Mustaqillik kuni": "Independence Day", "Mashhur bloger kafengizga keldi! Mijozlar oqimi oshdi": "A famous blogger visited your cafe! Customer flow increased", "Mashhur bloger keldi! Mijozlar oqimi oshdi": "A famous blogger came! Customer flow increased", "Yomg'irli kun: mijozlar kamroq": "Rainy day: fewer customers", "Navro'z": "Navruz", "Tushlik vaqti! Mijozlar oqimi kuchaydi": "Lunch time! Customer flow increased", "Club bonusi": "Club bonus", "Kunlik bonus": "Daily bonus", "Yangi yil": "New Year", "Dam olish kuni: mijozlar ko'proq": "Day off: more customers", "Hali vaqt bo'lmadi": "Not time yet", "Omad charxi: har 8 soatda aylantirasiz. Jekpot ham bor!": "Wheel of Luck: spin every 8 hours. There's a jackpot!", "Taklif qilingan VIP mehmon keldi!": "Invited VIP guest arrived!", "VIP mehmon keldi!": "A VIP guest arrived!", "Club balansi": "Club balance", "Game club ochildi!": "Game club opened!", "Vazifa": "Quest", "Voqealar": "Events", "Jonli musiqa mijozlarga juda yoqdi!": "Live music was a hit with customers!", "Club: yangi yutuq:": "Club: new achievement:", "Yangi yutuq:": "New achievement:", "Yutuqlar": "Achievements", "Reyting: eng boy kafe va clublar ro'yxati.": "Ranking: list of the richest cafes and clubs.", "Ijara": "Rent", "Franchayzing": "Franchise", "Omonat foizi": "Deposit rate", "Administratorlar": "Administrators", "Mijozlar": "Customers", "Xizmat ko'rsatildi": "Served", "Xodimlar oyligi": "Staff salaries", "Bonus va pul": "Bonus and money", "Pul": "Money", "To'lov qabul qilindi": "Payment received", "Tushum": "Revenue", "Kafe kunlari": "Cafe days", "Sof foyda": "Net profit", "Menyu": "Menu", "Menyu: taom sotib oling va narxini o'zingiz belgilang.": "Menu: buy dishes and set your own prices.", "Club ochildi, birinchi mijozlar kutilmoqda...": "Club opened, waiting for first customers...", "Kafe ochildi, birinchi mijozlar kutilmoqda...": "Cafe opened, waiting for first customers...", "Hisob yaratish": "Create account", "Kartochka tayyor": "Card ready", "Elektr": "Electricity", "Havola nusxalandi": "Link copied", "Yaxshilash": "Upgrade", "Ketib qoldi": "Left", "Navbat uzun, mijoz ketib qoldi": "Queue too long, customer left", "Hisob bloklangan": "Account blocked", "Do'stlarni taklif qiling: 5 ta taklifdan keyin avto-rejim ochiladi.": "Invite friends: auto mode unlocks after 5 invites.", "Snack xarajati": "Snack costs", "Mahsulot xarajati": "Ingredient costs", "Eng ko'p": "Most", "1 yilga bloklash": "Block for 1 year", "1. O'yin virtual: haqiqiy pul, to'lov yoki haqiqiy mukofot berilmaydi.": "1. The game is virtual: no real money, payments or real prizes are given.", "2. Login va parolni o'zingiz saqlang. Parol ochiq holda saqlanmaydi, faqat xeshi tekshiriladi. Parolni yo'qotsangiz, uni tiklab bo'lmaydi.": "2. Keep your login and password safe. The password is not stored in plain text, only its hash is checked. If you lose it, it cannot be recovered.", "4. Promokodlarni noqonuniy yo'l bilan olish, sotish yoki o'yinni buzish hisobning bloklanishiga olib keladi.": "4. Obtaining or selling promo codes illegally, or cheating the game, leads to account blocking.", "5. Qoidalar va narxlar o'yin davomida o'zgarishi mumkin.": "5. Rules and prices may change during the game.", "Aksiyalar": "Promotions", "Avval «Yuklash» ni bosing": "Press «Load» first", "Bank krediti": "Bank loan", "Bank pul beradi. Muddat tugasa, qarz avtomatik undiriladi. To'liq to'lanmasa, ishonch va reputatsiya tushadi.": "The bank lends money. When the term ends, the debt is collected automatically. If not fully repaid, trust and reputation drop.", "Birinchi kun yakunlangach grafik chiqadi.": "The chart appears after the first finished day.", "Bonus": "Bonus", "Bonus va g'ildirak": "Bonus and wheel", "Bu hisob qoidalarni buzgani uchun vaqtincha bloklangan. O'yin to'xtatilgan.": "This account is temporarily blocked for breaking the rules. The game is paused.", "Club bepul ochiladi, o'z hisobi bor. Kompyuterlar soatbay ijaraga olinadi.": "The club opens for free and has its own account. Computers are rented by the hour.", "Club hisobi": "Club account", "Club hisobi, kompyuterlar, bufet, reklama, administrator va konditsioner boshidan boshlanadi. Kafega ta'siri yo'q.": "Club account, computers, buffet, ads, admin and air conditioning start over. No effect on the cafe.", "Club o'z hisobi, daraja, reytingi va franchayzingi bilan kafedan alohida ishlaydi.": "The club works separately from the cafe, with its own account, level, ranking and franchise.", "Club ochilgandan keyin club mukofotlari shu balansga tushadi.": "After the club opens, club rewards go to this balance.", "Club omonati": "Club deposit", "Club statistikasi": "Club statistics", "Club yaxshilash": "Club upgrades", "Do'stlarni taklif qilish": "Invite friends", "Faqat ko'rinish o'zgaradi, o'yinga ta'siri yo'q.": "Only the look changes, no effect on the game.", "Game club": "Game club", "Game clubni ochish": "Open game club", "Har club kuni omonat 1% ga o'sadi. Club franchayzingida nolga tushadi.": "Each club day the deposit grows by 1%. Resets to zero on club franchise.", "Har kafe kuni omonat 1% ga o'sadi. Franchayzingda nolga tushadi.": "Each cafe day the deposit grows by 1%. Resets to zero on franchise.", "Har kuni kirsangiz bonus oshadi.": "The bonus grows the more days you log in.", "Har o'yinda promokodlar alohida. Har kod bir marta ishlaydi.": "Promo codes are separate per game. Each code works once.", "Har promokod bir marta ishlaydi. Kafe va club uchun promokodlar alohida.": "Each promo code works once. Cafe and club promo codes are separate.", "Hisob bulutda saqlanadi. Boshqa telefon yoki brauzerda shu login va parol bilan kirsangiz o'yiningiz qaytadi.": "The account is stored in the cloud. Log in with this login and password on another phone or browser to get your game back.", "Hisob bulutda saqlanadi: istalgan qurilmadan shu login va parol bilan kirasiz.": "The account is stored in the cloud: log in from any device with this login and password.", "Hisob va o'yin holati bulutda saqlanadi. Reyting va o'yinchilar o'rtasida qarz almashish hali to'liq ishlamaydi.": "Account and game state are stored in the cloud. Ranking and debt exchange between players don't fully work yet.", "Hisobingiz": "Your account", "Hisobingiz bor bo'lsa, login va parolni kiriting. O'yiningiz bulutdan olinadi.": "If you have an account, enter login and password. Your game will load from the cloud.", "Hozirgi club franchayzingi:": "Current club franchise:", "Hozirgi franchayzing:": "Current franchise:", "Ijara, elektr va administrator xarajatlari har kun hisoblanadi. Buzilish va elektr o'chishi ham bo'lishi mumkin.": "Rent, electricity and admin costs are counted daily. Breakdowns and power outages may also happen.", "Ikki alohida o'yin: kafe — taom va mijozlar, club — kompyuter zali. Har birining o'z hisobi, darajasi va franchayzingi bor.": "Two separate games: cafe — food and customers, club — computer hall. Each has its own account, level and franchise.", "Interyer mavzusi": "Interior theme", "Jarayonda": "In progress", "Kafe nomi (ixtiyoriy)": "Cafe name (optional)", "Kafe nomi va kartochka": "Cafe name and card", "Kafe o'yini": "Cafe game", "Kafe oching, taomlar sotib oling, mijozlarni kutib oling": "Open a cafe, buy dishes, welcome customers", "Kafeni yaxshilang": "Upgrade your cafe", "Kafeni yaxshilash": "Cafe upgrades", "Ketma-ket kunlar": "Consecutive days", "Kirish": "Log in", "Ko'rinish": "Appearance", "Kod (masalan: SALE2026)": "Code (e.g. SALE2026)", "Kompyuter xonangizni oching va soatlik o'yin bilan pul ishlang.": "Open your computer hall and earn from hourly play.", "Kuchaytirgichlar": "Boosters", "Kunlik vazifalar": "Daily quests", "Kunni boshlang": "Start the day", "Login": "Login", "Login (a–z, 0–9, _)": "Login (a–z, 0–9, _)", "Login qidirish": "Search login", "Login va parolni o'zingiz tanlang. Shu login va parol bilan istalgan qurilmadan kirasiz. Parolni yo'qotsangiz, uni tiklab bo'lmaydi.": "You choose the login and password. Use them to log in from any device. If you lose the password, it cannot be recovered.", "Login:": "Login:", "MAX": "MAX", "Masalan: START": "E.g. START", "Menyuda": "In menu", "Menyuga taom qo'shing": "Add a dish to the menu", "Mukofot (masalan: 500000)": "Reward (e.g. 500000)", "Narx siyosati": "Pricing policy", "Necha kun amal qiladi (0 = cheksiz)": "How many days it's valid (0 = unlimited)", "Necha marta ishlaydi (0 = cheksiz)": "How many times it works (0 = unlimited)", "Noto'g'ri bloklangan deb hisoblasangiz, egasi bilan bog'laning.": "If you think the block is wrong, contact the owner.", "Olingan": "Received", "Omonat": "Deposit", "PC, PlayStation va VIP xona ijarasi, soatbay to'lov": "Rental of PCs, PlayStation and VIP room, hourly pay", "Parol": "Password", "Parol (kamida 6 belgi)": "Password (at least 6 characters)", "Parolni takrorlang": "Repeat password", "Promokod": "Promo code", "Pul, taomlar, xodimlar, reklama, interyer va jihozlar boshidan boshlanadi. Daraja, yutuqlar va statistika saqlanadi.": "Money, dishes, staff, ads, interior and equipment start over. Level, achievements and stats are kept.", "Qaytarish summasi:": "Refund amount:", "Qo'llanma va ulashish": "Guide and sharing", "Quyidagi matnni nusxalab, xavfsiz joyda saqlang.": "Copy the text below and keep it somewhere safe.", "Ro'yxatdan o'tish": "Sign up", "Saqlash": "Save", "Sotib olingan aksiya keyingi club kunida ishlaydi va sarflanadi.": "The purchased promo applies on the next club day and is used up.", "Sotib olingan kuchaytirgich keyingi boshlangan kunda ishlaydi va sarflanadi.": "The purchased booster applies on the next started day and is used up.", "Statistika": "Statistics", "Tanlangan": "Selected", "Tarif": "Rate", "Tayyor": "Done", "To'langan": "Paid", "Topilmadi": "Not found", "Tushunarli": "Got it", "Yangi club kuni": "New club day", "Yangi daraja keyingi kundan kuchga kiradi.": "The new level takes effect from the next day.", "Yangi kun": "New day", "Yangi xarid keyingi club kunidan kuchga kiradi.": "The new purchase takes effect from the next club day.", "Yopish": "Close", "Yozib yuborildi": "Saved and sent", "bir kunlik imkoniyat beradi: aksiya, mohir oshpaz, jonli musiqa, VIP taklif.": "gives a one-day opportunity: promo, skilled chef, live music, VIP invite.", "har kafe kunida 1% o'sadi.": "grows by 1% each cafe day.", "Band:": "· 🖥️ Busy:", "Qoldi": "⏳ Left", "Kafe uchun yaratish": "☕ Create for cafe", "Kafe va 🎮 club uchun havolalar alohida: mukofot o'sha o'yin balansiga tushadi.": "☕ Cafe and 🎮 club links are separate: rewards go to that game's balance.", "Bir telefonda ikkita hisob bo'lsa, ulardan birini ikkinchisiga taklif qilish taqiqlanadi: ikkala hisob 1 yilga bloklanadi.": "⚠️ If two accounts are on one phone, inviting one with the other is forbidden: both accounts are blocked for 1 year.", "Eslatma": "⚠️ Note", "Blokdan chiqarish": "✅ Unblock", "Ha, boshlash": "✅ Yes, start", "Qanday o'ynaladi": "❓ How to play", "Yo'q": "⬅️ No", "Aylantirish": "🎡 Spin", "G'ildirak aylanmoqda...": "🎡 The wheel is spinning...", "Promokod yaratish": "🎫 Create promo code", "Promokodlar": "🎫 Promo codes", "Club uchun yaratish": "🎮 Create for club", "Jekpot ehtimoli:": "🎰 Jackpot chance:", "Ega paneli": "👑 Owner panel", "Hisob bo'limidagi havolani do'stingizga yuboring. Havola orqali yangi o'yinchi ro'yxatdan o'tsa, mukofot olasiz.": "👤 Send your friend the link from the Account section. If a new player signs up through it, you get a reward.", "Pul va kredit": "💰 Money and credit", "Bajarilgan vazifa bor: mukofotni oling.": "📜 You have a completed quest: claim the reward.", "Foydalanish shartlari va maxfiylik": "📜 Terms of use and privacy", "Men shartlar va maxfiylik siyosatiga roziman": "I agree to the terms and privacy policy", "Bulut bilan sinxron: balans, kunlar, ketayotgan kun va butun o'yin holati ikkala joyda bir xil.": "🔄 Cloud sync: balance, days, the current day and the full game state are the same in both places.", "Bulut sinxronlashi hali sozlanmagan.": "🔄 Cloud sync is not set up yet.", "Sinxronlashni yoqish uchun pastdagi «Boshqa hisob yaratish» tugmasi orqali shu login va parol bilan qayta kiring.": "🔄 To enable sync, log in again with this login and password using the «Create another account» button below.", "Yuklash / qidirish": "🔄 Load / search", "Tekshirish": "🔎 Check", "Soat:": "🕐 Time:", "PC, PlayStation va VIP xona sotib olib, tarif va aksiya bilan daromadni oshiring.": "🖥️ Buy PCs, PlayStation and a VIP room, raise income with rates and promos.", "Blok boshqaruvi": "🚫 Block management", "O'yin progressi hozircha shu brauzerda saqlanadi (brauzer ma'lumotlarini tozalasangiz, noldan boshlanadi). Hisob (login) esa bulutda saqlanadi: 👤 Hisob bo'limiga qarang.": "Game progress is currently saved in this browser (if you clear browser data, you start over). The account (login) is stored in the cloud: see 👤 Account section.", "Sizning kafe": "Your cafe", "Sig'im": "Capacity", "{n} mijoz": "{n} customers", "Kun 90–120 soniya davom etadi. Mijozlar real vaqtda keladi, natija kun tugagach hisoblanadi.": "A day lasts 90–120 seconds. Customers arrive in real time; the result is calculated when the day ends.", "Keyingi kun uchun kuchaytirgichlar: yo'q": "Boosters for the next day: none", "Boshlang'ich hisob": "Starting balance", "Boshlang'ich PC": "Starting PCs", "{n} ta": "{n} pcs", "Alohida o'yin": "Separate game", "Kun 90–120 soniya davom etadi, mijozlar real vaqtda keladi.": "A day lasts 90–120 seconds, customers arrive in real time.", "Har taom sotiladi va xarajati bor. Taom qancha ko'p bo'lsa, mijozlar ham ko'p.": "Each dish sells and has a cost. The more dishes, the more customers.", "xodimlar (sig'im), reklama, interyer, yetkazib berish va jihozlar.": "staff (capacity), ads, interior, delivery and equipment.", "arzon tanlasangiz mijozlar ko'p, qimmat tanlasangiz har bir mijozdan ko'proq olasiz.": "a low price brings more customers, a high price earns more from each customer.", "Kunlik bonus va 🎡 g'ildirak (har 8 soatda) pul beradi.": "The daily bonus and 🎡 wheel (every 8 hours) give money.", "kamida 2 500 000 so'm. Muddat: 1 kun (5%), 3 kun (10%), 7 kun (20%). Muddat tugasa, pul avtomatik undiriladi. To'liq to'lanmasa 🛡️ ishonch va ⭐ reputatsiya tushadi. Bir vaqtda 3 tadan ko'p kredit bo'lmaydi.": "minimum 2 500 000 sum. Term: 1 day (5%), 3 days (10%), 7 days (20%). When the term ends, money is collected automatically. If not fully repaid, 🛡️ trust and ⭐ reputation drop. No more than 3 loans at a time.", "Barcha taomlar ochilib, 375 000 000 so'm to'plangach, kafeni franchayzing qilish mumkin. Kafe boshidan boshlanadi, lekin har franchayzing uchun doimiy +30% mijoz va +20% daromad beradi.": "After opening all dishes and saving 375 000 000 sum, you can franchise the cafe. The cafe starts over, but each franchise gives a permanent +30% customers and +20% income.", "Pro PC, VIP xona va PlayStation ochilib, 250 000 000 so'm to'plangach, club franchayzing qilinadi.": "After opening Pro PCs, the VIP room and PlayStation and saving 250 000 000 sum, the club can be franchised.", "1–9 ta taklif uchun har biri 5 000 000 so'm, 10-taklifdan boshlab har biri 10 000 000 so'm.": "for 1–9 invites 5 000 000 sum each, from the 10th invite 10 000 000 sum each.", "Havola orqali ro'yxatdan o'tgan har bir yangi o'yinchi uchun mukofot: 1–9 ta taklif 5 000 000 so'm, 10-taklifdan boshlab 10 000 000 so'm har biri. Mukofot o'sha o'yin balansiga tushadi.": "Reward for each new player who signs up via the link: 1–9 invites 5 000 000 sum each, from the 10th invite 10 000 000 sum each. The reward goes to the balance of the same game.", "{n} kundan keyin": "in {n} days", "va": "and"}};
 Object.assign(UI_TR.ru, {"Umumiy chat": "Общий чат", "Yuborish": "Отправить", "Hozircha xabar yo'q. Xona kodini tashlang: masalan ABC234": "Сообщений пока нет. Напишите код комнаты, например ABC234", "Ochiq xona kodini yozing, boshqalar «Qo'shilish» tugmasi orqali shu xonaga kiradi.": "Пишите код открытой комнаты — другие войдут в неё кнопкой «Войти».", "Qo'shilish": "Войти", "Xabar yoki xona kodi...": "Сообщение или код комнаты...", "O'yin": "Игра", "Rollar": "Роли", "Do'kon": "Магазин", "Hisob": "Аккаунт", "VEX va promo": "VEX и промо", "Sozlamalar": "Настройки", "{n} kun": "{n} дн.", "{n} ta yordamchi": "{n} помощн.", "franchayzing": "франшиза", "Balanslaringiz, statistikangiz va promokodlar shu yerda. O'ynash uchun \"O'ynash\" bo'limiga o'ting.": "Балансы, статистика и промокоды здесь. Чтобы играть, откройте раздел «Игры».", "Kafe balansi": "Баланс кафе", "Club balansi": "Баланс клуба", "VEX balansi": "Баланс VEX", "Hali ochilmagan": "Ещё не открыт", "Promokod": "Промокод", "Saqlash": "Сохранение", "O'tkazib yuborish": "Пропустить", "Keyingisi ➡️": "Далее ➡️", "Kafe, club yoki VEX promokodini shu yerga kiriting. Tizim mos o'yinni o'zi topadi.": "Введите промокод для кафе, клуба или VEX здесь. Система сама найдёт нужную игру.", "Orqaga": "Назад", "Rollar va yordamchilar": "Роли и помощники", "Rollarni ko'rish": "Смотреть роли", "Yordamchilar": "Помощники", "Mafia rollari, ularning vazifalari va do'kondagi yordamchilar ro'yxati.": "Роли мафии, их задачи и список помощников из магазина.", "Qo'llash": "Применить", "Bo'limlar": "Разделы", "Sizning balansingiz": "Ваш баланс", "VEX onlayn Mafia g'alabasi va promokodlar orqali olinadi.": "VEX получают за победы в онлайн-Мафии и по промокодам.", "✔️ Qo'llash": "✔️ Применить", "📚 Bo'limlar": "📚 Разделы"});
 Object.assign(UI_TR.en, {"Umumiy chat": "Global chat", "Yuborish": "Send", "Hozircha xabar yo'q. Xona kodini tashlang: masalan ABC234": "No messages yet. Post a room code, e.g. ABC234", "Ochiq xona kodini yozing, boshqalar «Qo'shilish» tugmasi orqali shu xonaga kiradi.": "Post an open room code; others join with the Join button.", "Qo'shilish": "Join", "Xabar yoki xona kodi...": "Message or room code...", "O'yin": "Game", "Rollar": "Roles", "Do'kon": "Shop", "Hisob": "Account", "VEX va promo": "VEX & promo", "Sozlamalar": "Settings", "{n} kun": "{n} days", "{n} ta yordamchi": "{n} helpers", "franchayzing": "franchise", "Balanslaringiz, statistikangiz va promokodlar shu yerda. O'ynash uchun \"O'ynash\" bo'limiga o'ting.": "Your balances, stats and promo codes are here. Open the Games section to play.", "Kafe balansi": "Cafe balance", "Club balansi": "Club balance", "VEX balansi": "VEX balance", "Hali ochilmagan": "Not opened yet", "Promokod": "Promo code", "Saqlash": "Saving", "O'tkazib yuborish": "Skip", "Keyingisi ➡️": "Next ➡️", "Kafe, club yoki VEX promokodini shu yerga kiriting. Tizim mos o'yinni o'zi topadi.": "Enter a cafe, club or VEX promo code here. The system finds the right game.", "Orqaga": "Back", "Rollar va yordamchilar": "Roles and helpers", "Rollarni ko'rish": "View roles", "Yordamchilar": "Helpers", "Mafia rollari, ularning vazifalari va do'kondagi yordamchilar ro'yxati.": "Mafia roles, their tasks and the list of shop helpers.", "Qo'llash": "Apply", "Bo'limlar": "Sections", "Sizning balansingiz": "Your balance", "VEX onlayn Mafia g'alabasi va promokodlar orqali olinadi.": "VEX is earned by winning online Mafia and through promo codes.", "✔️ Qo'llash": "✔️ Apply", "📚 Bo'limlar": "📚 Sections"});
+Object.assign(UI_TR.ru, {"Mini imperiya": "Мини-империя", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn xonada.": "Пошаговая стратегия: с ботом или онлайн в комнате с друзьями", "Bepul o'yin": "Бесплатная игра", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn.": "Пошаговая стратегия: с ботом или онлайн с друзьями.", "Bot bilan": "С ботом", "Onlayn": "Онлайн", "Bot bilan boshlash": "Начать с ботом", "Onlayn xona yaratish": "Создать онлайн-комнату", "Yoki xona kodini kiriting:": "Или введите код комнаты:", "Kirish": "Войти", "Ochiq xonalar": "Открытые комнаты", "Hozircha ochiq xona yo'q. Yangi xona yarating.": "Открытых комнат пока нет. Создайте новую.", "Yangilash": "Обновить", "Saqlangan o'yinni davom ettirish": "Продолжить сохранённую игру", "Xona kodi (raqibga yuboring):": "Код комнаты (отправьте сопернику):", "Raqib kutilmoqda...": "Ждём соперника...", "Xonadan chiqish": "Выйти из комнаты", "Qoidalar": "Правила", "Navbatni tugatish": "Завершить ход", "Menyu": "Меню", "Qurilish": "Строительство", "Armiya": "Армия", "Sizning navbatingiz": "Ваш ход", "Raqib navbati — kuting": "Ход соперника — ждите", "Bot o'ynayapti...": "Бот ходит...", "Xona chati": "Чат комнаты", "Xabar yozing...": "Напишите сообщение...", "Hali xabar yo'q": "Сообщений пока нет", "Jurnal": "Журнал", "Statistika": "Статистика", "Birlikni tanlang yoki katakka bosing: ma'lumot shu yerda chiqadi.": "Выберите юнита или клетку — информация появится здесь.", "Maqsad: raqibning shahrini (25 jon) yo'q qilish yoki 60 navbatdan keyin kuchliroq bo'lish.": "Цель: уничтожить город соперника (25 жизней) или стать сильнее к 60 ходу.", "Birlikni tanlang, yashil katakka yuring (navbatda bir marta). Yurgandan keyin yonidagi dushmanga hujum qilishingiz mumkin.": "Выберите юнита и идите на зелёную клетку (один раз за ход). После хода можно атаковать врага рядом.", "Suv o'tib bo'lmaydi. O'rmon va tog' himoya beradi, lekin yurish sarfi ko'p.": "Вода непроходима. Лес и горы дают защиту, но на них тратится больше хода.", "🪙 va 🌾 resurs katakchalarini egallasangiz, har navbatda daromad beradi. Shahar har navbatda 2 🪙 soliq beradi.": "Захват клеток 🪙 и 🌾 даёт доход каждый ход. Город приносит 2 🪙 налога в ход.", "3 tadan ortiq birlik har navbatda 1 🌾 oziq sarflaydi. Oziq yetmasa, birliklar zaiflashadi.": "Больше 3 юнитов каждый ход едят 1 🌾. Если еды не хватает, юниты слабеют.", "🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "🏹 Лучник стреляет на 2 клетки и не получает ответного удара.", "Har 6 navbatda tasodifiy voqea bo'ladi (yomg'ir, qurg'oqchilik, yarmarka, vabo).": "Каждые 6 ходов случается событие (дождь, засуха, ярмарка, чума).", "Onlayn: ikkala o'yinchi bir xil xona kodini kiritadi. Harakatlar darhol raqibga ko'rinadi.": "Онлайн: оба игрока вводят один код комнаты. Ходы сразу видны сопернику.", "Yangi o'yin (bot, ": "Новая игра (бот, ", "Yangi o'yin": "Новая игра", "Qiyin": "Сложный", "O'rta": "Средний", "Oson": "Лёгкий", "Vaqt tugadi: durang!": "Время вышло: ничья!", "Bu yerga yurib bo'lmaydi": "Туда нельзя пойти", "Sizning shahar": "Ваш город", "Armiya to'lgan (10 ta)": "Армия полная (10)", "Resurs yetarli emas": "Недостаточно ресурсов", "Bu navbatda shahar allaqachon qurilgan": "В этом ходу город уже строил", "Bu bino allaqachon bor": "Это здание уже есть", "Shahar atrofida bo'sh joy yo'q": "Вокруг города нет свободного места", "Kod 6 ta harf yoki raqamdan iborat bo'lsin": "Код должен состоять из 6 букв или цифр", "Bunday xona topilmadi": "Такая комната не найдена", "Bu xona allaqachon to'lgan": "Эта комната уже заполнена", "Xona boshqa o'yinchi bilan band bo'ldi": "Комната уже занята другим игроком", "Xonaga ulanilmoqda...": "Подключение к комнате...", "Xona yaratilmoqda...": "Создаём комнату...", "Xona o'chirilgan": "Комната удалена", "Onlayn o'yindan chiqsangiz, raqib xonada yolg'iz qoladi. Chiqilsinmi?": "Если выйдете из онлайн-игры, соперник останется в комнате один. Выйти?", "Ro'yxatni yuklab bo'lmadi (Firebase qoidasida mini/rooms ruxsatini tekshiring)": "Не удалось загрузить список (проверьте в правилах Firebase доступ mini/rooms)", "Sizning xonangiz": "Ваша комната", "Qayta kirish": "Вернуться"});
+Object.assign(UI_TR.ru, {"Navbat": "Ход", "armiya": "армия", "Statistika": "Статистика", "zarar": "урон", "yo'qotish": "потери", "yo'q qilish": "уничтожено", "resurs": "ресурсы", "🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "🏹 Лучник стреляет на 2 клетки и не получает ответного удара.", "Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "Лучник стреляет на 2 клетки и не получает ответного удара.", "30 🪙 · +3 oziq/navbat": "30 🪙 · +3 🌾 в ход", "40 🪙 · +2 oltin/navbat": "40 🪙 · +2 🪙 в ход", "25 🪙 · 10 🌾 · 🏛 Kazarma kerak": "25 🪙 · 10 🌾 · 🏛 нужна Казарма", "30 🪙 · 8 🌾 · 🏛 Kazarma kerak": "30 🪙 · 8 🌾 · 🏛 нужна Казарма", "50 🪙 · 15 🌾 · 🏛 Otxona kerak": "50 🪙 · 15 🌾 · 🏛 нужна Конюшня", "Yangi o'yin (bot, Oson). Siz ko'k shahar bilan chap yuqorida.": "Новая игра (бот, Лёгкий). Ваш город — слева вверху.", "Yangi o'yin (bot, O'rta). Siz ko'k shahar bilan chap yuqorida.": "Новая игра (бот, Средний). Ваш город — слева вверху.", "Yangi o'yin (bot, Qiyin). Siz ko'k shahar bilan chap yuqorida.": "Новая игра (бот, Сложный). Ваш город — слева вверху."});
+Object.assign(UI_TR.ru, {"AI suhbatchi": "AI-собеседник", "Yozma suhbat: o'yinlarni tushuntiradi va qanday o'ynashni o'rgatadi.": "Письменный чат: объясняет игры и учит, как в них играть.", "Yozma savol-javob: o'yinlarni tushuntiradi va o'rgatadi.": "Письменные вопросы и ответы: объясняет игры и учит играть.", "Ochilmagan": "Не открыто", "Ochilgan": "Открыто", "Ochish": "Открыть", "Suhbatni tozalash": "Очистить чат", "Savolingizni yozing...": "Напишите вопрос...", "Yozmoqda...": "Печатает...", "Salom! Savolingizni yozing yoki pastdagi tayyor savollardan birini tanlang.": "Привет! Напишите вопрос или выберите один из готовых вопросов ниже.", "Kafeni qanday boshlayman?": "Как начать кафе?", "Game club qanday o'ynaladi?": "Как играть в игровой клуб?", "VEX nima va qanday olinadi?": "Что такое VEX и как его получить?", "Mini imperiyada qanday g'alaba qozonaman?": "Как выиграть в Мини-империи?", "Javob kechikdi. Qayta urinib ko'ring.": "Ответ задерживается. Попробуйте ещё раз.", "AI javob bermadi. Keyinroq urinib ko'ring.": "AI не ответил. Попробуйте позже.", "AI serveri hali ulanmagan. Admin AI_ENDPOINT manzilini sozlashi kerak.": "AI-сервер ещё не подключён. Администратору нужно задать AI_ENDPOINT.", "AI serveri sozlanmagan": "AI-сервер не настроен", "AI serveri hali ulanmagan": "AI-сервер ещё не подключён", "AI suhbatchi ochildi!": "AI-собеседник открыт!", "Men faqat matn bilan yordam beraman": "Я помогаю только текстом"});
+Object.assign(UI_TR.en, {"Mini imperiya": "Mini Empire", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn xonada.": "Turn-based strategy: vs a bot or online in a room with friends.", "Bepul o'yin": "Free game", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn.": "Turn-based strategy: vs a bot or online with friends.", "Bot bilan": "vs Bot", "Onlayn": "Online", "Bot bilan boshlash": "Start vs bot", "Onlayn xona yaratish": "Create online room", "Yoki xona kodini kiriting:": "Or enter a room code:", "Kirish": "Join", "Ochiq xonalar": "Open rooms", "Hozircha ochiq xona yo'q. Yangi xona yarating.": "No open rooms yet. Create a new one.", "Yangilash": "Refresh", "Saqlangan o'yinni davom ettirish": "Continue saved game", "Xona kodi (raqibga yuboring):": "Room code (send it to your opponent):", "Raqib kutilmoqda...": "Waiting for opponent...", "Xonadan chiqish": "Leave room", "Qoidalar": "Rules", "Navbatni tugatish": "End turn", "Menyu": "Menu", "Qurilish": "Build", "Armiya": "Army", "Sizning navbatingiz": "Your turn", "Raqib navbati — kuting": "Opponent's turn — wait", "Bot o'ynayapti...": "Bot is playing...", "Xona chati": "Room chat", "Xabar yozing...": "Write a message...", "Hali xabar yo'q": "No messages yet", "Jurnal": "Log", "Statistika": "Stats", "Birlikni tanlang yoki katakka bosing: ma'lumot shu yerda chiqadi.": "Select a unit or a tile — details appear here.", "Maqsad: raqibning shahrini (25 jon) yo'q qilish yoki 60 navbatdan keyin kuchliroq bo'lish.": "Goal: destroy the opponent's city (25 HP) or be stronger after 60 turns.", "Birlikni tanlang, yashil katakka yuring (navbatda bir marta). Yurgandan keyin yonidagi dushmanga hujum qilishingiz mumkin.": "Select a unit and move to a green tile (once per turn). After moving you can attack an adjacent enemy.", "Suv o'tib bo'lmaydi. O'rmon va tog' himoya beradi, lekin yurish sarfi ko'p.": "Water is impassable. Forests and mountains give defence but cost more movement.", "🪙 va 🌾 resurs katakchalarini egallasangiz, har navbatda daromad beradi. Shahar har navbatda 2 🪙 soliq beradi.": "Capturing 🪙 and 🌾 tiles gives income each turn. The city pays 2 🪙 tax per turn.", "3 tadan ortiq birlik har navbatda 1 🌾 oziq sarflaydi. Oziq yetmasa, birliklar zaiflashadi.": "More than 3 units eat 1 🌾 per turn. If food runs out, units weaken.", "🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "🏹 Archer shoots 2 tiles away and takes no return fire.", "Har 6 navbatda tasodifiy voqea bo'ladi (yomg'ir, qurg'oqchilik, yarmarka, vabo).": "Every 6 turns a random event happens (rain, drought, fair, plague).", "Onlayn: ikkala o'yinchi bir xil xona kodini kiritadi. Harakatlar darhol raqibga ko'rinadi.": "Online: both players enter the same room code. Moves are visible to the opponent at once.", "Yangi o'yin (bot, ": "New game (bot, ", "Yangi o'yin": "New game", "Qiyin": "Hard", "O'rta": "Normal", "Oson": "Easy", "Vaqt tugadi: durang!": "Time is up: draw!", "Bu yerga yurib bo'lmaydi": "Can't move there", "Sizning shahar": "Your city", "Armiya to'lgan (10 ta)": "Army is full (10)", "Resurs yetarli emas": "Not enough resources", "Bu navbatda shahar allaqachon qurilgan": "The city already built this turn", "Bu bino allaqachon bor": "This building already exists", "Shahar atrofida bo'sh joy yo'q": "No free space around the city", "Kod 6 ta harf yoki raqamdan iborat bo'lsin": "The code must be 6 letters or digits", "Bunday xona topilmadi": "Room not found", "Bu xona allaqachon to'lgan": "This room is already full", "Xona boshqa o'yinchi bilan band bo'ldi": "The room was taken by another player", "Xonaga ulanilmoqda...": "Connecting to room...", "Xona yaratilmoqda...": "Creating room...", "Xona o'chirilgan": "Room was deleted", "Onlayn o'yindan chiqsangiz, raqib xonada yolg'iz qoladi. Chiqilsinmi?": "If you leave the online game, your opponent stays in the room alone. Leave?", "Ro'yxatni yuklab bo'lmadi (Firebase qoidasida mini/rooms ruxsatini tekshiring)": "Couldn't load the list (check mini/rooms access in Firebase rules)", "Sizning xonangiz": "Your room", "Qayta kirish": "Rejoin"});
+Object.assign(UI_TR.en, {"Navbat": "Turn", "armiya": "army", "Statistika": "Stats", "zarar": "damage", "yo'qotish": "losses", "yo'q qilish": "kills", "resurs": "resources", "🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "🏹 Archer shoots 2 tiles away and takes no return fire.", "Kamonchi 2 katakgacha otadi, unga javob zarbasi yo'q.": "Archer shoots 2 tiles away and takes no return fire.", "30 🪙 · +3 oziq/navbat": "30 🪙 · +3 🌾 per turn", "40 🪙 · +2 oltin/navbat": "40 🪙 · +2 🪙 per turn", "25 🪙 · 10 🌾 · 🏛 Kazarma kerak": "25 🪙 · 10 🌾 · 🏛 needs Barracks", "30 🪙 · 8 🌾 · 🏛 Kazarma kerak": "30 🪙 · 8 🌾 · 🏛 needs Barracks", "50 🪙 · 15 🌾 · 🏛 Otxona kerak": "50 🪙 · 15 🌾 · 🏛 needs Stable", "Yangi o'yin (bot, Oson). Siz ko'k shahar bilan chap yuqorida.": "New game (bot, Easy). Your city is top-left.", "Yangi o'yin (bot, O'rta). Siz ko'k shahar bilan chap yuqorida.": "New game (bot, Normal). Your city is top-left.", "Yangi o'yin (bot, Qiyin). Siz ko'k shahar bilan chap yuqorida.": "New game (bot, Hard). Your city is top-left."});
+Object.assign(UI_TR.en, {"AI suhbatchi": "AI chat", "Yozma suhbat: o'yinlarni tushuntiradi va qanday o'ynashni o'rgatadi.": "Written chat: explains the games and teaches you how to play.", "Yozma savol-javob: o'yinlarni tushuntiradi va o'rgatadi.": "Written Q&A: explains the games and teaches you how to play.", "Ochilmagan": "Locked", "Ochilgan": "Unlocked", "Ochish": "Unlock", "Suhbatni tozalash": "Clear chat", "Savolingizni yozing...": "Type your question...", "Yozmoqda...": "Typing...", "Salom! Savolingizni yozing yoki pastdagi tayyor savollardan birini tanlang.": "Hi! Type your question or pick one of the ready questions below.", "Kafeni qanday boshlayman?": "How do I start the cafe?", "Game club qanday o'ynaladi?": "How is the game club played?", "VEX nima va qanday olinadi?": "What is VEX and how do I get it?", "Mini imperiyada qanday g'alaba qozonaman?": "How do I win in Mini Empire?", "Javob kechikdi. Qayta urinib ko'ring.": "The answer is taking too long. Try again.", "AI javob bermadi. Keyinroq urinib ko'ring.": "The AI did not answer. Try later.", "AI serveri hali ulanmagan. Admin AI_ENDPOINT manzilini sozlashi kerak.": "The AI server is not connected yet. The admin must set AI_ENDPOINT.", "AI serveri sozlanmagan": "AI server is not configured", "AI serveri hali ulanmagan": "AI server is not connected yet", "AI suhbatchi ochildi!": "AI chat unlocked!", "Men faqat matn bilan yordam beraman": "I can only help with text"});
 const UI_TR_PAT = Object.entries(UI_TR.ru).filter(([k]) => k.includes("{n}"));
 const UI_TR_SUB = Object.keys(UI_TR.ru).filter((k) => k.length >= 12 && !k.includes("{n}")).sort((a, b) => b.length - a.length);
 const UI_CORE = /^(\s*[^A-Za-zʻ’'‘ÀÖÇĞŞÜ0-9{]*)([\s\S]*?)(\s*)$/;
@@ -5441,6 +5515,886 @@ const UI_CORE = /^(\s*[^A-Za-zʻ’'‘ÀÖÇĞŞÜ0-9{]*)([\s\S]*?)(\s*)$/;
 // sh→ş, ch→ç, o'→ö, g'→ğ. Kod va tugmalar o'zgarmaydi: faqat ko'rinadigan matn (text node) almashtiriladi.
 const UZ_APOS = "['’ʻ‘`]";
 boot();
+/* ===================== MINI IMPERIYA (saytga ulangan) ===================== */
+const IMP = (() => {
+  const SAVE_KEY = "verox-imp-v1";
+  const N = 10, MAXT = 60, MAXU = 10, CITY_HP = 25, TAX = 2;
+  const DIFF = {
+    easy: { name: "Oson", bonus: 0, noise: 3, skip: 0.35, cap: 5 },
+    normal: { name: "O'rta", bonus: 0, noise: 1, skip: 0, cap: MAXU },
+    hard: { name: "Qiyin", bonus: 2, noise: 0.2, skip: 0, cap: MAXU }
+  };
+  const UDEF = {
+    razv: { name: "🐎 Razvedkachi", icon: "🐎", hp: 5, atk: 1, mp: 3, rng: 1, gold: 15, food: 5, need: null, desc: "tez, kuchsiz" },
+    askar: { name: "⚔️ Askar", icon: "⚔️", hp: 10, atk: 3, mp: 2, rng: 1, gold: 25, food: 10, need: "kazarma", desc: "asosiy jangchi" },
+    kamonchi: { name: "🏹 Kamonchi", icon: "🏹", hp: 6, atk: 3, mp: 2, rng: 2, gold: 30, food: 8, need: "kazarma", desc: "2 katakgacha otadi" },
+    otliq: { name: "🏇 Otliq", icon: "🏇", hp: 9, atk: 4, mp: 4, rng: 1, gold: 50, food: 15, need: "otxona", desc: "tez va kuchli" }
+  };
+  const BDEF = {
+    ferma: { name: "🌾 Ferma", gold: 30, food: 0, need: null, desc: "+3 oziq/navbat" },
+    bozor: { name: "🪙 Bozor", gold: 40, food: 0, need: null, desc: "+2 oltin/navbat" },
+    kazarma: { name: "🏛 Kazarma", gold: 50, food: 0, need: null, desc: "askar, kamonchi" },
+    otxona: { name: "🏇 Otxona", gold: 60, food: 0, need: "kazarma", desc: "otliq tayyorlash" },
+    minora: { name: "🗼 Minora", gold: 45, food: 0, need: null, desc: "shahar zarari −2" }
+  };
+  const TCOST = { plain: 1, forest: 2, mount: 3, water: 99 };
+  const TDEF = { plain: 0, forest: 1, mount: 2, water: 0 };
+  const TNAME = { plain: "tekislik", forest: "o'rmon (himoya +1, yurish 2)", mount: "tog' (himoya +2, yurish 3)", water: "suv (o'tib bo'lmaydi)" };
+  const TI = { plain: "", forest: "🌲", mount: "⛰️", water: "🌊" };
+  const RI = { gold: "🪙", food: "🌾" };
+  const EVENTS = [
+    { t: "🌧 Yomg'ir: hamma oziq +2 oladi", f: (s) => { G.pool[s].food += 2; } },
+    { t: "☀️ Qurg'oqchilik: oziq −3", f: (s) => { G.pool[s].food = Math.max(0, G.pool[s].food - 3); } },
+    { t: "🎪 Yarmarka: oltin +15", f: (s) => { G.pool[s].gold += 15; } },
+    { t: "🦠 Vabo: har bir birlikdan 1 jon", f: (s) => { for (const u of G.units) if (u.side === s) u.hp--; } }
+  ];
+  const FB = () => FIREBASE_URL;
+
+  let G = null, sel = null, info = null, over = false, resultMsg = "", fx = [], fxT = null;
+  let mode = "bot", ME = 1, OP = 2, room = null, diff = "normal", tab = "bot";
+  let stats = { dealt: 0, kills: 0, lost: 0, captured: 0 };
+  let lobbyMsg = "", pollT = null, chatT = null, roomsT = null;
+  let chatMsgs = [], roomsList = [], pubChain = Promise.resolve(), pendingPub = false;
+
+  // ---------- yordamchilar ----------
+  const $i = (x) => x;
+  const inb = (x, y) => x >= 0 && y >= 0 && x < N && y < N;
+  const nb = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy]).filter(([a, b]) => inb(a, b));
+  const dist = (x1, y1, x2, y2) => Math.abs(x1 - x2) + Math.abs(y1 - y2);
+  const cityAt = (x, y) => { for (const s of [1, 2]) if (G.city[s].x === x && G.city[s].y === y) return s; return 0; };
+  const unitAt = (x, y) => G.units.find((u) => u.x === x && u.y === y && u.hp > 0) || null;
+  const cleanUnits = () => { G.units = G.units.filter((u) => u.hp > 0); };
+  const rnd = (n) => Math.floor(Math.random() * n);
+  const armyOf = (s) => G.units.filter((u) => u.side === s).length;
+  const mk = (type, side, x, y) => { const d = UDEF[type]; G.uid++; return { id: G.uid, type, side, x, y, hp: d.hp, mp: d.mp, rng: d.rng, moved: false, atk: false }; };
+  const dmgOn = (u, tx, ty) => Math.max(1, UDEF[u.type].atk - TDEF[G.terr[ty][tx]]);
+  const dmgCity = (u, s) => Math.max(1, UDEF[u.type].atk - (G.city[s].b.includes("minora") ? 2 : 0));
+  const nearCity = (x, y) => [1, 2].some((s) => dist(G.city[s].x, G.city[s].y, x, y) <= 2);
+  const label = (s) => (s === ME ? "Siz" : (mode === "bot" ? "Bot" : "Raqib"));
+  const say = (s, t) => { if (!G) return; G.log.unshift({ s, t }); if (G.log.length > 60) G.log.pop(); };
+  const myName = () => { const a = loadAccount(); return (a && a.login) || "O'yinchi"; };
+  // O'yinchi ID: login bir xil yoki yo'q bo'lishi mumkin, shuning uchun qurilmaga xos doimiy ID ishlatiladi
+  const UID_KEY = "verox-imp-uid";
+  let uidMem = null;
+  const myId = () => {
+    try {
+      let id = localStorage.getItem(UID_KEY);
+      if (!id) { id = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 9); localStorage.setItem(UID_KEY, id); }
+      return id;
+    } catch (e) { return uidMem || (uidMem = "m" + Math.random().toString(36).slice(2, 10)); }
+  };
+
+  // ---------- o'yin holati ----------
+  function makeState(d) {
+    G = { terr: [], own: [], res: [], city: { 1: { x: 1, y: 1, hp: CITY_HP, b: [], lb: 0 }, 2: { x: 8, y: 8, hp: CITY_HP, b: [], lb: 0 } },
+      units: [], pool: { 1: { gold: 150, food: 60 }, 2: { gold: 150, food: 60 } }, turn: 1, side: 1, diff: d, uid: 0, ver: 0, over: false, resultMsg: "", log: [] };
+    genMap();
+    for (const s of [1, 2]) {
+      const c = G.city[s]; G.own[c.y][c.x] = s;
+      const sp = freeNear(c.x, c.y); G.units.push(mk("askar", s, sp[0], sp[1]));
+    }
+    return G;
+  }
+
+  function startBot() {
+    stopPoll(); room = null; mode = "bot"; ME = 1; OP = 2;
+    over = false; sel = null; info = null; fx = []; stats = { dealt: 0, kills: 0, lost: 0, captured: 0 };
+    makeState(diff);
+    say(0, "Yangi o'yin (bot, " + DIFF[diff].name + "). Siz ko'k shahar bilan chap yuqorida.");
+    saveGame();
+  }
+
+  function genMap() {
+    for (let tries = 0; tries < 300; tries++) {
+      G.terr = []; G.own = []; G.res = [];
+      for (let y = 0; y < N; y++) { G.terr.push(Array(N).fill("plain")); G.own.push(Array(N).fill(0)); G.res.push(Array(N).fill(null)); }
+      for (let i = 0; i < 6; i++) G.terr[rnd(N)][rnd(N)] = "water";
+      for (let i = 0; i < 9; i++) G.terr[rnd(N)][rnd(N)] = "mount";
+      for (let i = 0; i < 11; i++) G.terr[rnd(N)][rnd(N)] = "forest";
+      for (const s of [1, 2]) { const c = G.city[s]; G.terr[c.y][c.x] = "plain"; for (const [x, y] of nb(c.x, c.y)) G.terr[y][x] = "plain"; }
+      if (reachableCities()) break;
+    }
+    let k = 0;
+    for (let i = 0; i < 400 && k < 10; i++) {
+      const x = rnd(N), y = rnd(N);
+      if (G.terr[y][x] === "water" || G.res[y][x] || cityAt(x, y) || nearCity(x, y)) continue;
+      G.res[y][x] = (k % 2) ? "food" : "gold"; k++;
+    }
+  }
+
+  function reachableCities() {
+    const a = G.city[1], b = G.city[2];
+    const seen = new Set([a.x + "," + a.y]); const q = [[a.x, a.y]];
+    while (q.length) {
+      const [x, y] = q.shift();
+      if (x === b.x && y === b.y) return true;
+      for (const [nx, ny] of nb(x, y)) {
+        const key = nx + "," + ny;
+        if (G.terr[ny][nx] === "water" || seen.has(key)) continue;
+        seen.add(key); q.push([nx, ny]);
+      }
+    }
+    return false;
+  }
+
+  function freeNear(x, y) {
+    for (const [nx, ny] of nb(x, y)) if (G.terr[ny][nx] !== "water" && !unitAt(nx, ny) && !cityAt(nx, ny)) return [nx, ny];
+    return null;
+  }
+
+  function income(s) {
+    let g = 0, f = 0; const c = G.city[s];
+    if (c.b.includes("bozor")) g += 2;
+    if (c.b.includes("ferma")) f += 3;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if (G.own[y][x] === s && G.res[y][x]) { if (G.res[y][x] === "gold") g++; else f++; }
+    }
+    return { g, f };
+  }
+
+  function startIncome(s) {
+    const i = income(s), p = G.pool[s], n = armyOf(s), rat = Math.max(0, n - 3);
+    p.gold += i.g + TAX + (mode === "bot" && s === 2 ? DIFF[G.diff].bonus : 0);
+    p.food += i.f - rat;
+    if (p.food < 0) {
+      p.food = 0;
+      for (const u of G.units) if (u.side === s) u.hp--;
+      cleanUnits();
+      say(s, "⚠️ Oziq yetmadi: birliklar zaiflashdi");
+    }
+    say(s, "Daromad: +" + (i.g + TAX) + " 🪙, +" + i.f + " 🌾, ratsion −" + rat + " 🌾");
+  }
+
+  function rollEvent() {
+    if (G.turn % 6 !== 0) return;
+    const ev = EVENTS[rnd(EVENTS.length)];
+    for (const s of [1, 2]) ev.f(s);
+    cleanUnits();
+    say(0, "Voqea: " + ev.t);
+  }
+
+  function buildFor(s, type, quiet) {
+    const c = G.city[s], d = BDEF[type], p = G.pool[s];
+    const fail = (m) => { if (!quiet) say(s, m); return false; };
+    if (c.b.includes(type)) return fail("Bu bino allaqachon bor");
+    if (d.need && !c.b.includes(d.need)) return fail("Avval " + BDEF[d.need].name + " qurish kerak");
+    if (c.lb === G.turn) return fail("Bu navbatda shahar allaqachon qurilgan");
+    if (p.gold < d.gold || p.food < d.food) return fail("Resurs yetarli emas");
+    p.gold -= d.gold; p.food -= d.food; c.b.push(type); c.lb = G.turn;
+    say(s, d.name + " qurildi");
+    return true;
+  }
+
+  function trainFor(s, type, quiet) {
+    const d = UDEF[type], c = G.city[s], p = G.pool[s];
+    const fail = (m) => { if (!quiet) say(s, m); return false; };
+    if (d.need && !c.b.includes(d.need)) return fail("Avval " + BDEF[d.need].name + " qurish kerak");
+    if (armyOf(s) >= MAXU) return fail("Armiya to'lgan (" + MAXU + " ta)");
+    if (p.gold < d.gold || p.food < d.food) return fail("Resurs yetarli emas");
+    const sp = freeNear(c.x, c.y);
+    if (!sp) return fail("Shahar atrofida bo'sh joy yo'q");
+    p.gold -= d.gold; p.food -= d.food;
+    G.units.push(mk(type, s, sp[0], sp[1]));
+    say(s, d.name + " tayyorlandi");
+    return true;
+  }
+
+  function reach(u) {
+    const D = Array.from({ length: N }, () => Array(N).fill(Infinity));
+    D[u.y][u.x] = 0;
+    const open = [[u.x, u.y]];
+    while (open.length) {
+      let bi = 0;
+      for (let i = 1; i < open.length; i++) if (D[open[i][1]][open[i][0]] < D[open[bi][1]][open[bi][0]]) bi = i;
+      const [x, y] = open.splice(bi, 1)[0];
+      for (const [nx, ny] of nb(x, y)) {
+        const t = G.terr[ny][nx];
+        if (t === "water") continue;
+        const oc = cityAt(nx, ny);
+        if (oc && oc !== u.side) continue;
+        const other = unitAt(nx, ny);
+        if (other && other.side !== u.side) continue;
+        const c = D[y][x] + TCOST[t];
+        if (c < D[ny][nx] && c <= u.mp) { D[ny][nx] = c; open.push([nx, ny]); }
+      }
+    }
+    const out = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if ((x !== u.x || y !== u.y) && D[y][x] <= u.mp && !unitAt(x, y)) out.push([x, y]);
+    }
+    return out;
+  }
+
+  function targetsOf(u) {
+    const out = [];
+    for (const e of G.units) {
+      if (e.side === u.side || e.hp <= 0) continue;
+      const d = dist(u.x, u.y, e.x, e.y);
+      if (d >= 1 && d <= u.rng) out.push({ kind: "unit", u: e, x: e.x, y: e.y, d });
+    }
+    for (const s of [1, 2]) {
+      if (s === u.side) continue;
+      const c = G.city[s], d = dist(u.x, u.y, c.x, c.y);
+      if (d >= 1 && d <= u.rng) out.push({ kind: "city", s, x: c.x, y: c.y, d });
+    }
+    return out;
+  }
+
+  function addFx(x, y, kind) {
+    fx.push({ x, y, kind });
+    clearTimeout(fxT);
+    fxT = setTimeout(() => { fx = []; if (ui.screen === "imp") render(); }, 550);
+  }
+
+  function doMove(u, x, y) {
+    u.x = x; u.y = y; u.moved = true;
+    if (G.res[y][x] && G.own[y][x] !== u.side) {
+      G.own[y][x] = u.side; stats.captured++;
+      say(u.side, "🎯 " + (G.res[y][x] === "gold" ? "oltin" : "oziq") + " resurs tilini egalladi");
+      addFx(x, y, "cap");
+    }
+  }
+
+  function doAttack(u, t) {
+    if (t.kind === "unit") {
+      const e = t.u, dmg = dmgOn(u, e.x, e.y);
+      e.hp -= dmg; stats.dealt += dmg; addFx(e.x, e.y, "hit");
+      let txt = UDEF[u.type].name + " → " + UDEF[e.type].name + ": −" + dmg + " ❤️";
+      if (e.hp <= 0) { stats.kills++; txt += " (yo'q qilindi)"; }
+      else if (t.d === 1 && e.rng === 1) {
+        const back = dmgOn(e, u.x, u.y);
+        u.hp -= back; stats.lost += back; addFx(u.x, u.y, "hit");
+        txt += " · javob zarbasi: −" + back;
+      }
+      say(u.side, txt);
+    } else {
+      const dmg = dmgCity(u, t.s);
+      G.city[t.s].hp -= dmg; stats.dealt += dmg; addFx(t.x, t.y, "hit");
+      say(u.side, UDEF[u.type].name + " " + (t.s === ME ? "sizning" : "raqib") + " shahriga −" + dmg + " zarar yetkazdi");
+    }
+    u.atk = true; u.moved = true;
+    cleanUnits();
+    if (sel && sel.hp <= 0) sel = null;
+    checkWin();
+  }
+
+  function checkWin() {
+    if (over) return;
+    const en = mode === "bot" ? "Bot" : "Raqib";
+    if (G.city[ME].hp <= 0) { over = true; resultMsg = "💀 Shahringiz qulaydi. " + en + " g'alaba qozondi."; say(0, resultMsg); }
+    else if (G.city[OP].hp <= 0) { over = true; resultMsg = "🏆 G'alaba! " + en + " shahri qulandi."; say(0, resultMsg); }
+  }
+
+  function finishByScore() {
+    over = true;
+    const sc = (s) => G.city[s].hp + G.units.filter((u) => u.side === s).reduce((a, u) => a + u.hp, 0) + G.own.flat().filter((v) => v === s).length * 2;
+    const a = sc(ME), b = sc(OP);
+    resultMsg = a > b ? "🏆 Vaqt tugadi: siz ustunroqsiz!" : (a < b ? "Vaqt tugadi: raqib ustunroq." : "Vaqt tugadi: durang!");
+    say(0, resultMsg);
+  }
+
+  // ---------- Bot ----------
+  function scoreTile(u, x, y, lvl) {
+    let s = 0;
+    for (const e of G.units) {
+      if (e.side === u.side || e.hp <= 0) continue;
+      const d = dist(x, y, e.x, e.y);
+      if (d >= 1 && d <= u.rng) {
+        const dmg = dmgOn(u, e.x, e.y);
+        s += (e.hp <= dmg ? 10 : 0) + dmg * 2;
+        if (d === 1 && e.rng === 1) s -= dmgOn(e, x, y) * 0.6;
+      }
+      if (d <= e.mp + e.rng) s -= UDEF[e.type].atk * 0.6 * (u.hp <= UDEF[e.type].atk * 2 ? 1.6 : 1);
+    }
+    const pc = G.city[1];
+    const dc = dist(x, y, pc.x, pc.y);
+    if (dc >= 1 && dc <= u.rng) s += dmgCity(u, 1) * 1.5;
+    if (G.res[y][x] && G.own[y][x] !== 2) s += (G.own[y][x] === 1 ? 6 : 4);
+    s += TDEF[G.terr[y][x]] * 1.5;
+    if (u.rng > 1 && nb(x, y).some(([a, b]) => { const e = unitAt(a, b); return e && e.side !== u.side; })) s -= 2;
+    if (u.hp <= 3) s -= 0.5 * dist(x, y, G.city[2].x, G.city[2].y);
+    else s -= 0.25 * dist(x, y, pc.x, pc.y);
+    s += (Math.random() * 2 - 1) * lvl.noise;
+    return s;
+  }
+
+  function tScore(u, t) {
+    if (t.kind === "unit") {
+      const dmg = dmgOn(u, t.x, t.y);
+      let v = (t.u.hp <= dmg ? 12 : 0) + dmg * 2;
+      if (t.d === 1 && t.u.rng === 1 && t.u.hp > dmg) v -= dmgOn(t.u, u.x, u.y);
+      return v;
+    }
+    return dmgCity(u, t.s) * 1.5;
+  }
+
+  function botPickUnit() {
+    const b = G.city[2], p = G.pool[2];
+    const cnt = (t) => G.units.filter((u) => u.side === 2 && u.type === t).length;
+    if (armyOf(2) >= DIFF[G.diff].cap) return null;
+    const can = (t) => p.gold >= UDEF[t].gold && p.food >= UDEF[t].food + 1;
+    if (b.b.includes("otxona") && cnt("otliq") < 2 && can("otliq") && Math.random() < 0.6) return "otliq";
+    if (b.b.includes("kazarma")) {
+      if (cnt("kamonchi") < Math.ceil(cnt("askar") / 2) && can("kamonchi")) return "kamonchi";
+      if (can("askar")) return "askar";
+    }
+    if (cnt("razv") < 1 && can("razv")) return "razv";
+    return null;
+  }
+
+  function botTurn() {
+    const b = G.city[2], lvl = DIFF[G.diff];
+    const has = (t) => b.b.includes(t);
+    const wants = [];
+    if (!has("kazarma")) wants.push("kazarma");
+    if (!has("ferma")) wants.push("ferma");
+    if (!has("bozor")) wants.push("bozor");
+    if (has("kazarma") && !has("otxona")) wants.push("otxona");
+    if (!has("minora") && armyOf(1) >= 3) wants.push("minora");
+    for (const t of wants) { if (buildFor(2, t, true)) break; }
+    for (let k = 0; k < 2; k++) {
+      const pick = botPickUnit();
+      if (!pick || !trainFor(2, pick, true)) break;
+    }
+    const order = G.units.filter((u) => u.side === 2).sort((a, b) => b.rng - a.rng);
+    for (const u of order) {
+      if (over) break;
+      if (u.hp <= 0) continue;
+      if (lvl.skip && Math.random() < lvl.skip) continue;
+      botAct(u, lvl);
+    }
+  }
+
+  function botAct(u, lvl) {
+    if (!u.moved) {
+      const cand = reach(u).concat([[u.x, u.y]]);
+      let best = null, bs = -Infinity;
+      for (const [x, y] of cand) {
+        const s = scoreTile(u, x, y, lvl);
+        if (s > bs) { bs = s; best = [x, y]; }
+      }
+      if (best && (best[0] !== u.x || best[1] !== u.y)) doMove(u, best[0], best[1]);
+    }
+    const ts = targetsOf(u);
+    if (ts.length && !u.atk) {
+      ts.sort((a, b) => tScore(u, b) - tScore(u, a));
+      doAttack(u, ts[0]);
+    }
+  }
+
+  // ---------- Navbat ----------
+  function resetUnits(s) { for (const u of G.units) if (u.side === s) { u.moved = false; u.atk = false; } }
+
+  function roundEnd() {
+    G.turn++;
+    if (G.turn > MAXT) { finishByScore(); G.side = 1; return; }
+    rollEvent();
+    startIncome(1); startIncome(2);
+    G.side = 1; resetUnits(1);
+  }
+
+  function advance() {
+    if (mode === "bot") {
+      G.side = 2; resetUnits(2); botTurn();
+      if (over) return;
+      roundEnd(); return;
+    }
+    G.side = (G.side === 1 ? 2 : 1);
+    resetUnits(G.side);
+    if (G.side === 1) roundEnd();
+  }
+
+  function endTurn() {
+    if (over || !G || G.side !== ME) return;
+    sel = null; info = null;
+    advance();
+    afterAction();
+  }
+
+  function afterAction() { saveGame(); if (mode === "online") publish(); }
+
+  function onTile(x, y) {
+    if (over || !G || G.side !== ME) return;
+    const u = unitAt(x, y);
+    if (u && u.side === ME) { sel = (sel === u) ? null : u; info = null; return; }
+    if (!sel) { info = { x, y }; return; }
+    const t = targetsOf(sel).find((q) => q.x === x && q.y === y);
+    if (t) {
+      if (sel.atk) say(ME, "Bu birlik bu navbatda allaqachon hujum qilgan");
+      else { doAttack(sel, t); afterAction(); }
+      return;
+    }
+    if (sel.moved) { say(ME, "Bu birlik bu navbatda allaqachon harakatlangan"); return; }
+    if (reach(sel).some(([a, b]) => a === x && b === y)) { doMove(sel, x, y); afterAction(); }
+    else { info = { x, y }; say(ME, "Bu yerga yurib bo'lmaydi"); }
+  }
+
+  // ---------- Onlayn (Firebase RTDB) ----------
+  const roomUrl = (code) => FB() + "/mini/rooms/" + code + ".json";
+  const chatUrl = (code) => FB() + "/mini/rooms/" + code + "/chat.json";
+
+  async function api(method, url, body) {
+    const r = await fetchT(url, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, timeout: 7000 });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+
+  function netErr(e) {
+    const m = String((e && e.message) || "");
+    if (e && e.name === "AbortError") return "❌ Server javob bermadi. Qayta urinib ko'ring";
+    if (/HTTP (401|403)/.test(m)) return "❌ Ruxsat yo'q: Firebase qoidasida mini/rooms ruxsatini tekshiring";
+    if (e && e.name === "TypeError") return "❌ Serverga ulanib bo'lmadi (internet yoki VPN)";
+    return "❌ Xatolik: " + (m || "noma'lum");
+  }
+
+  function randCode() {
+    const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    let s = ""; for (let i = 0; i < 6; i++) s += A[rnd(A.length)];
+    return s;
+  }
+
+  function startPoll() { stopPoll(); pollT = setInterval(pollRoom, 1500); }
+  function stopPoll() { if (pollT) clearInterval(pollT); pollT = null; }
+  function startChat() { stopChat(); chatMsgs = []; pollChat(); chatT = setInterval(pollChat, 2000); }
+  function stopChat() { if (chatT) clearInterval(chatT); chatT = null; chatMsgs = []; }
+
+  async function pollRoom() {
+    if (!room) { stopPoll(); return; }
+    if (ui.screen !== "imp") return;   // boshqa bo'limda tarmoq so'rovi qilmaymiz
+    try {
+      const r = await api("GET", roomUrl(room.code));
+      if (!r) {
+        // xona o'chirilgan: onlayn o'yin holatini ham tozalaymiz (aks holda ekran room.code da yiqiladi)
+        lobbyMsg = "Xona o'chirilgan"; room = null; G = null; mode = "bot"; ME = 1; OP = 2; over = false;
+        stopPoll(); stopChat(); try { localStorage.removeItem(SAVE_KEY); } catch (e) { }
+        render(); return;
+      }
+      if (!r.state) return;
+      const st = JSON.parse(r.state);
+      if ((st.ver || 0) > (G ? (G.ver || 0) : -1)) {
+        G = st; over = !!G.over; resultMsg = G.resultMsg || ""; sel = null; info = null;
+        render();
+      }
+      if (over) stopPoll();
+    } catch (e) { /* keyingi urinishda qayta tekshiradi */ }
+  }
+
+  async function pollChat() {
+    if (!room || ui.screen !== "imp") return;
+    try {
+      const r = await api("GET", chatUrl(room.code));
+      const list = r ? Object.values(r).filter((x) => x && x.m).sort((a, b) => a.t - b.t).slice(-40) : [];
+      const changed = list.length !== chatMsgs.length || (list.length && list[list.length - 1].t !== (chatMsgs[chatMsgs.length - 1] || {}).t);
+      chatMsgs = list;
+      if (changed) render();
+    } catch (e) { }
+  }
+
+  async function sendChat() {
+    const text = String(ui.draft.impChat || "").trim().slice(0, 200);
+    if (!text || !room) return;
+    ui.draft.impChat = "";
+    const key = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    try {
+      await api("PUT", FB() + "/mini/rooms/" + room.code + "/chat/" + key + ".json", { n: myName().slice(0, 12), m: text, t: Date.now(), s: room.side });
+      pollChat();
+    } catch (e) { lobbyMsg = netErr(e); }
+  }
+
+  function publish() {
+    if (!room || !G) return;
+    G.over = over; G.resultMsg = resultMsg; G.ver = (G.ver || 0) + 1;
+    pendingPub = true;
+    pubChain = pubChain.then(sendLatest);
+  }
+
+  async function sendLatest(tries = 0) {
+    if (!room || !G || !pendingPub) return;
+    const snap = G, code = room.code;
+    pendingPub = false;
+    const body = { state: JSON.stringify(snap), ver: snap.ver, status: snap.over ? "over" : "play" };
+    try { await api("PATCH", roomUrl(code), body); }
+    catch (e) {
+      const m = String((e && e.message) || "");
+      const retry = tries < 4 && !/HTTP (400|401|403)/.test(m);   // ruxsat/qoida xatosini qayta urinmaymiz
+      if (retry) {
+        pendingPub = true;
+        toast("⚠️ Ulanish yo'q, qayta yuborilmoqda...", "bad");
+        await new Promise((r) => setTimeout(r, 2000));
+        return sendLatest(tries + 1);
+      }
+      pendingPub = true;   // keyingi harakatda yana urinadi
+      toast(netErr(e), "bad");
+      return;
+    }
+  }
+
+  async function refreshRooms() {
+    if (G) return;
+    try {
+      const all = await api("GET", FB() + "/mini/rooms.json");
+      const now = Date.now(), me = myId();
+      roomsList = Object.keys(all || {}).map((k) => Object.assign({ code: k }, all[k]))
+        .filter((r) => r && r.status === "wait" && (now - (r.created || 0)) < 30 * 60000)
+        .filter((r) => !r.p2 || r.p1 === me || r.p2 === me)
+        .sort((a, b) => (b.created || 0) - (a.created || 0)).slice(0, 15);
+      render();
+    } catch (e) { roomsList = null; render(); }
+  }
+
+  async function createRoom() {
+    stopPoll(); lobbyMsg = "Xona yaratilmoqda...";
+    const code = randCode();
+    try {
+      await api("PUT", roomUrl(code), { p1: myId(), p1name: myName().slice(0, 12), p2: "", state: "", ver: 0, status: "wait", created: Date.now() });
+      room = { code, side: 1 }; mode = "online"; ME = 1; OP = 2; G = null; over = false; sel = null; info = null;
+      lobbyMsg = ""; startPoll(); startChat();
+    } catch (e) { lobbyMsg = netErr(e); }
+    render();
+  }
+
+  async function joinRoom(raw) {
+    const code = String(raw || "").trim().toUpperCase();
+    if (!/^[A-Z0-9]{6}$/.test(code)) { lobbyMsg = "Kod 6 ta harf yoki raqamdan iborat bo'lsin"; render(); return; }
+    stopPoll(); lobbyMsg = "Xonaga ulanilmoqda..."; render();
+    try {
+      const r = await api("GET", roomUrl(code));
+      if (!r) { lobbyMsg = "Bunday xona topilmadi"; render(); return; }
+      const me = myId();
+      let side;
+      if (r.p1 === me) side = 1;
+      else if (r.p2 === me) side = 2;
+      else if (r.p2) { lobbyMsg = "Bu xona allaqachon to'lgan"; render(); return; }
+      else {
+        makeState("normal");
+        G.ver = 1;
+        await api("PATCH", roomUrl(code), { p2: me, p2name: myName().slice(0, 12), status: "play", state: JSON.stringify(G), ver: 1 });
+        const v = await api("GET", roomUrl(code));
+        if (!v || v.p2 !== me) { lobbyMsg = "Xona boshqa o'yinchi bilan band bo'ldi"; render(); return; }
+        side = 2;
+      }
+      room = { code, side }; mode = "online"; ME = side; OP = 3 - side;
+      over = false; sel = null; info = null; lobbyMsg = "";
+      if (!G) await pollRoom();
+      startPoll(); startChat(); saveGame();
+    } catch (e) { lobbyMsg = netErr(e); }
+    render();
+  }
+
+  function leaveToMenu() {
+    if (room && room.side === 1 && !G) api("DELETE", roomUrl(room.code)).catch(() => { });
+    stopPoll(); stopChat(); room = null; G = null; mode = "bot"; ME = 1; OP = 2; over = false; lobbyMsg = "";
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) { }
+  }
+
+  // ---------- Saqlash ----------
+  function saveGame() {
+    if (!G) return;
+    try { G.over = over; G.resultMsg = resultMsg; localStorage.setItem(SAVE_KEY, JSON.stringify({ G, mode, room, diff })); } catch (e) { }
+  }
+  function hasSave() {
+    try { const d = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); return !!(d && d.G && d.G.terr); } catch (e) { return false; }
+  }
+  function resumeSave() {
+    try {
+      const d = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (!d || !d.G || !d.G.terr) return false;
+      G = d.G; mode = d.mode || "bot"; room = d.room || null; diff = d.diff || diff;
+      ME = (room && room.side) || 1; OP = 3 - ME; over = !!G.over; resultMsg = G.resultMsg || "";
+      sel = null; info = null; fx = [];
+      if (mode === "online" && room && !over) { startPoll(); startChat(); }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------- Ko'rinish (satr HTML) ----------
+  function tileHtml(x, y) {
+    const t = G.terr[y][x], o = G.own[y][x], rs = G.res[y][x];
+    const myTurn = G.side === ME && !over;
+    const mv = (myTurn && sel && !sel.moved) ? reach(sel) : [];
+    const at = (myTurn && sel && !sel.atk) ? targetsOf(sel) : [];
+    let cls = "imp-t " + t;
+    if (rs) cls += (o === ME ? " own" : (o === OP ? " en" : ""));
+    if (mv.some(([a, b]) => a === x && b === y)) cls += " mv";
+    if (at.some((q) => q.x === x && q.y === y)) cls += " atk";
+    if (sel && sel.x === x && sel.y === y) cls += " sel";
+    const f = fx.find((q) => q.x === x && q.y === y);
+    if (f) cls += " fx-" + f.kind;
+    let html = "";
+    if (rs) html += '<span class="imp-rs">' + RI[rs] + '</span>';
+    let center = TI[t] || "";
+    const cs = cityAt(x, y);
+    if (cs) { center = '<span class="' + (cs === ME ? "" : "imp-ce") + '">🏰</span>'; html += '<span class="imp-hp">' + G.city[cs].hp + '</span>'; }
+    const u = unitAt(x, y);
+    if (u) {
+      center = '<span class="' + (u.side === ME ? "" : "imp-eu") + '">' + UDEF[u.type].icon + '</span>';
+      html += '<span class="imp-hp' + (u.hp <= Math.ceil(UDEF[u.type].hp / 3) ? " lo" : "") + '">' + u.hp + '</span>';
+    }
+    return '<div class="' + cls + '" data-act="imp:tile:' + x + ':' + y + '">' + center + html + '</div>';
+  }
+
+  function infoHtml() {
+    if (sel) {
+      const d = UDEF[sel.type];
+      return "<b>" + d.name + "</b> · ❤️ " + sel.hp + "/" + d.hp + " · ⚔️ " + d.atk + " · 👣 " + d.mp + " · 🎯 " + d.rng +
+        "<br><span class='mut'>" + (sel.moved ? "yurgan" : "yurish mumkin") + " · " + (sel.atk ? "hujum qilgan" : "hujum mumkin") + " · " + TNAME[G.terr[sel.y][sel.x]] + "</span>";
+    }
+    if (info) {
+      const { x, y } = info, t = G.terr[y][x], o = G.own[y][x], r = G.res[y][x], u = unitAt(x, y);
+      let h = "<b>" + TNAME[t] + "</b>";
+      if (r) h += " · " + RI[r] + " resurs (" + (o === ME ? "sizniki" : (o === OP ? "raqibniki" : "egasi yo'q")) + ")";
+      if (u) h += "<br>" + UDEF[u.type].name + " (" + (u.side === ME ? "siz" : label(u.side).toLowerCase()) + ") ❤️ " + u.hp;
+      return h;
+    }
+    return "Birlikni tanlang yoki katakka bosing: ma'lumot shu yerda chiqadi.";
+  }
+
+  function gameHtml() {
+    const p = G.pool[ME], i = income(ME), me = G.city[ME], en = G.city[OP], n = armyOf(ME), rat = Math.max(0, n - 3);
+    const myTurn = G.side === ME && !over;
+    const status = over ? "O'yin tugadi" : (myTurn ? "Sizning navbatingiz" : (mode === "bot" ? "Bot o'ynayapti..." : "Raqib navbati — kuting"));
+    let board = "";
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) board += tileHtml(x, y);
+    const build = Object.keys(BDEF).map((k) => {
+      const d = BDEF[k], has = me.b.includes(k), needMissing = d.need && !me.b.includes(d.need);
+      const dis = has || over || !myTurn || p.gold < d.gold || me.lb === G.turn || needMissing;
+      return '<button class="btn imp-btn" data-act="imp:build:' + k + '"' + (dis ? " disabled" : "") + '>' + d.name +
+        '<small>' + (has ? "qurilgan" : (needMissing ? "avval " + BDEF[d.need].name : d.gold + " 🪙 · " + d.desc)) + '</small></button>';
+    }).join("");
+    const train = Object.keys(UDEF).map((k) => {
+      const d = UDEF[k];
+      const dis = over || !myTurn || p.gold < d.gold || p.food < d.food || (d.need && !me.b.includes(d.need)) || n >= MAXU;
+      return '<button class="btn imp-btn" data-act="imp:train:' + k + '"' + (dis ? " disabled" : "") + '>' + d.name +
+        '<small>' + d.gold + " 🪙 · " + d.food + " 🌾 · " + (d.need ? "🏛 " + BDEF[d.need].name.split(" ")[1] + " kerak" : d.desc) + '</small></button>';
+    }).join("");
+    const log = G.log.slice(0, 14).map((e) => '<div class="imp-log">' + (e.s ? "<b>" + label(e.s) + ":</b> " : "") + esc(e.t) + '</div>').join("");
+    const banner = over ? '<div class="imp-banner">' + esc(resultMsg) + '<small>Zarar: ' + stats.dealt + ' · Yo\'q qilingan: ' + stats.kills + ' · Navbat: ' + Math.min(G.turn, MAXT) + '</small></div>' : "";
+    const chatBlock = mode === "online" ? chatHtml() : "";
+    return '<div class="imp-wrap">' +
+      '<div class="panel imp-stats"><b><span>Navbat</span> ' + Math.min(G.turn, MAXT) + '/' + MAXT + '</b> · ' + status + '<br>' +
+        '🪙 <b>' + p.gold + '</b> (+' + (i.g + TAX) + ') · 🌾 <b>' + p.food + '</b> (+' + i.f + ' − ' + rat + ') · ⚔️ <span>armiya</span> <b>' + n + '</b>/' + MAXU + '<br>' +
+        '🏰 Sizning shahar: <b>' + me.hp + '</b>/' + CITY_HP + ' · ' + (mode === "bot" ? "Bot" : "Raqib") + ' shahri: <b>' + en.hp + '</b>/' + CITY_HP +
+        (mode === "online" && room ? '<br><span class="mut">Xona kodi: <b>' + room.code + '</b></span>' : "") +
+        '<br><span class="mut"><span>Statistika:</span> <span>zarar</span> ' + stats.dealt + ' · <span>yo\'qotish</span> ' + stats.lost + ' · <span>yo\'q qilish</span> ' + stats.kills + ' · <span>resurs</span> ' + stats.captured + '</span></div>' +
+      '<div class="panel"><div class="imp-info">' + infoHtml() + '</div><div class="imp-board">' + board + '</div></div>' +
+      banner +
+      '<div class="panel"><h3>🏗 Qurilish</h3><div class="imp-grid">' + build + '</div></div>' +
+      '<div class="panel"><h3>⚔️ Armiya</h3><div class="imp-grid">' + train + '</div></div>' +
+      '<button class="btn imp-big" data-act="imp:end"' + (over || !myTurn ? " disabled" : "") + '>⏭ Navbatni tugatish</button>' +
+      '<button class="btn imp-ghost" data-act="imp:menu">🏠 Menyu</button>' +
+      chatBlock +
+      '<div class="panel"><h3>📜 Jurnal</h3>' + log + '</div>' +
+      '</div>';
+  }
+
+  function chatHtml() {
+    const list = chatMsgs.length
+      ? chatMsgs.map((m) => '<div class="imp-msg' + (m.s === ME ? " me" : "") + '"><b>' + esc(m.n || "O'yinchi") + ':</b> ' + esc(m.m) + '</div>').join("")
+      : '<div class="mut">Hali xabar yo\'q</div>';
+    return '<div class="panel"><h3>💬 Xona chati</h3><div class="imp-chat">' + list + '</div>' +
+      '<div class="imp-join"><input class="input" data-draft="impChat" maxlength="200" placeholder="Xabar yozing..." value="' + esc(ui.draft.impChat || "") + '">' +
+      '<button class="btn" data-act="imp:chat">➤</button></div></div>';
+  }
+
+  function openRoomsHtml() {
+    if (roomsList === null) return '<div class="mut">Ro\'yxatni yuklab bo\'lmadi (Firebase qoidasida mini/rooms ruxsatini tekshiring)</div>';
+    if (!roomsList.length) return '<div class="mut">Hozircha ochiq xona yo\'q. Yangi xona yarating.</div>';
+    const me = myId();
+    return roomsList.map((r) => {
+      const mine = r.p1 === me, joined = r.p2 === me;
+      return '<div class="imp-room"><div><b>' + esc(r.code) + '</b> · ' + (mine ? "Sizning xonangiz" : esc(r.p1name || "O'yinchi")) + '</div>' +
+        '<button class="btn" data-act="imp:join:' + esc(r.code) + '">' + ((mine || joined) ? "↩ Qayta kirish" : "➕ Kirish") + '</button></div>';
+    }).join("");
+  }
+
+  function lobbyHtml() {
+    const tabs = '<nav class="subtabs">' +
+      '<button class="' + (tab === "bot" ? "on" : "") + '" data-act="imp:tab:bot">🤖 Bot bilan</button>' +
+      '<button class="' + (tab === "online" ? "on" : "") + '" data-act="imp:tab:online">🌐 Onlayn</button></nav>';
+    let body;
+    if (tab === "bot") {
+      const d = Object.keys(DIFF).map((k) => '<button class="' + (k === diff ? "on" : "") + '" data-act="imp:diff:' + k + '">' + DIFF[k].name + '</button>').join("");
+      body = '<div class="imp-seg">' + d + '</div>' +
+        '<button class="btn imp-big" data-act="imp:bot">🤖 Bot bilan boshlash</button>';
+    } else if (room) {
+      body = '<div class="imp-center"><div class="mut">Xona kodi (raqibga yuboring):</div><div class="imp-code">' + esc(room.code) + '</div>' +
+        '<div class="mut">Raqib kutilmoqda...</div><button class="btn imp-ghost" data-act="imp:leave">🚪 Xonadan chiqish</button></div>' +
+        chatHtml();
+    } else {
+      body = '<button class="btn imp-big" data-act="imp:create">🌐 Onlayn xona yaratish</button>' +
+        '<div class="mut" style="margin:12px 0 6px">Yoki xona kodini kiriting:</div>' +
+        '<div class="imp-join"><input class="input" data-draft="impCode" maxlength="6" placeholder="KOD" value="' + esc(ui.draft.impCode || "") + '">' +
+        '<button class="btn" data-act="imp:join:' + esc(ui.draft.impCode || "") + '">➕ Kirish</button></div>' +
+        '<div class="panel" style="margin-top:12px"><h3>🔓 Ochiq xonalar</h3>' + openRoomsHtml() +
+        '<button class="btn imp-ghost" data-act="imp:refresh" style="margin-top:8px">↻ Yangilash</button></div>';
+    }
+    const resume = hasSave() ? '<button class="btn imp-ghost" data-act="imp:resume" style="margin-top:8px">▶ Saqlangan o\'yinni davom ettirish</button>' : "";
+    return '<div class="panel">' + tabs + body + resume + (lobbyMsg ? '<div class="err" style="margin-top:8px">' + esc(lobbyMsg) + '</div>' : "") + '</div>' +
+      '<details class="panel"><summary>📖 Qoidalar</summary><ul class="imp-rules">' +
+      '<li>Maqsad: raqibning shahrini (25 jon) yo\'q qilish yoki 60 navbatdan keyin kuchliroq bo\'lish.</li>' +
+      '<li>Birlikni tanlang, yashil katakka yuring (navbatda bir marta). Yurgandan keyin yonidagi dushmanga hujum qilishingiz mumkin.</li>' +
+      '<li>Suv o\'tib bo\'lmaydi. O\'rmon va tog\' himoya beradi, lekin yurish sarfi ko\'p.</li>' +
+      '<li>🪙 va 🌾 resurs katakchalarini egallasangiz, har navbatda daromad beradi. Shahar har navbatda 2 🪙 soliq beradi.</li>' +
+      '<li>3 tadan ortiq birlik har navbatda 1 🌾 oziq sarflaydi. Oziq yetmasa, birliklar zaiflashadi.</li>' +
+      '<li>🏹 Kamonchi 2 katakgacha otadi, unga javob zarbasi yo\'q.</li>' +
+      '<li>Har 6 navbatda tasodifiy voqea bo\'ladi (yomg\'ir, qurg\'oqchilik, yarmarka, vabo).</li>' +
+      '<li>Onlayn: ikkala o\'yinchi bir xil xona kodini kiritadi. Harakatlar darhol raqibga ko\'rinadi.</li></ul></details>';
+  }
+
+  function view() {
+    const head = '<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>🏰 Mini imperiya</h2>' +
+      '<p>Navbatli strategiya: bot bilan yoki do\'stlaringiz bilan onlayn.</p></section>';
+    return head + (G ? gameHtml() : lobbyHtml());
+  }
+
+  // ---------- Harakatlar (handleAct dan chaqiriladi) ----------
+  function act(a, b, c) {
+    switch (a) {
+      case "tab": tab = b; lobbyMsg = ""; if (!G && tab === "online") refreshRooms(); break;
+      case "diff": diff = b; break;
+      case "bot": startBot(); break;
+      case "create": createRoom(); break;
+      case "join": joinRoom(b || ui.draft.impCode); break;
+      case "refresh": refreshRooms(); break;
+      case "resume": if (resumeSave()) { lobbyMsg = ""; } break;
+      case "leave": leaveToMenu(); break;
+      case "menu": if (room && mode === "online" && !over && !confirm("Onlayn o'yindan chiqsangiz, raqib xonada yolg'iz qoladi. Chiqilsinmi?")) break; leaveToMenu(); break;
+      case "tile": onTile(+b, +c); afterAction(); break;
+      case "build": if (G && G.side === ME) { buildFor(ME, b); afterAction(); } break;
+      case "train": if (G && G.side === ME) { trainFor(ME, b); afterAction(); } break;
+      case "end": endTurn(); break;
+      case "chat": sendChat(); break;
+      default: break;
+    }
+  }
+
+  // ---------- Ishga tushirish: ekran ochilganda ----------
+  function enter() {
+    if (roomsT) clearInterval(roomsT);
+    roomsT = setInterval(() => { if (!G && ui.screen === "imp" && tab === "online") refreshRooms(); }, 5000);
+    if (!G && tab === "online") refreshRooms();
+    if (room && G && mode === "online" && !over) { startPoll(); startChat(); }
+  }
+
+  return { view, act, enter, resumeSave, saveGame, hasSave, getRoomStatus: () => (room ? room.code : "") };
+})();
+
+
+/* ===================== AI SUHBATCHI ===================== */
+// Yozma suhbat: AI_ENDPOINT — proksi manzili (ai-proxy/worker.js). Kalit brauzerda yo'q.
+const AIC = (() => {
+  const UNLOCK_VEX = 5000;
+  const MAX_HIST = 40;      // saqlanadigan xabarlar
+  const SEND_TURNS = 12;    // serverga yuboriladigan oxirgi xabarlar
+  const CHIPS = [
+    "Kafeni qanday boshlayman?",
+    "Game club qanday o'ynaladi?",
+    "VEX nima va qanday olinadi?",
+    "Mini imperiyada qanday g'alaba qozonaman?",
+  ];
+  // Suhbat tarixi har hisob uchun alohida: bir qurilmadagi boshqa hisob ko'rmasin
+  const histKey = () => { const a = loadAccount(); return NS + "ai-hist-v1:" + ((a && a.login) || "guest"); };
+  let hist = null;          // [{r: "user"|"assistant", t}]
+  let busy = false;
+  let lastErr = "";
+
+  const isOn = () => !!(S.ai && S.ai.unlocked);
+
+  function load() {
+    if (hist) return;
+    try {
+      const a = JSON.parse(localStorage.getItem(histKey()) || "[]");
+      hist = Array.isArray(a) ? a.filter((m) => m && (m.r === "user" || m.r === "assistant") && typeof m.t === "string").slice(-MAX_HIST) : [];
+    } catch (e) { hist = []; }
+  }
+  function save() { try { localStorage.setItem(histKey(), JSON.stringify(hist.slice(-MAX_HIST))); } catch (e) { } }
+  function scrollEnd() {
+    setTimeout(() => { const el = document.getElementById("aiMsgs"); if (el) el.scrollTop = el.scrollHeight; }, 0);
+  }
+
+  function lockView() {
+    const have = S.vex.money, ok = !!AI_ENDPOINT;
+    return '<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>🤖 AI suhbatchi</h2>' +
+      '<p>Yozma suhbat: o\'yinlarni tushuntiradi va qanday o\'ynashni o\'rgatadi.</p></section>' +
+      '<div class="panel"><h3>🔒 Ochilmagan</h3>' +
+      '<p>AI suhbatchi VEX bilan bir martalik ochiladi: <b>' + fmtVex(UNLOCK_VEX) + ' VEX</b>.</p>' +
+      '<p class="mut">Sizda: ' + fmtVex(have) + ' VEX</p>' +
+      '<p class="hint">U matn bilan javob beradi: kafe, club, Mafia va Mini imperiya qoidalarini tushuntiradi. Rasm va video yaratmaydi.</p>' +
+      (ok ? "" : '<p class="err">AI serveri hali ulanmagan. Admin AI_ENDPOINT manzilini sozlashi kerak.</p>') +
+      '<button class="btn imp-big" data-act="ai:unlock"' + (!ok || have < UNLOCK_VEX ? " disabled" : "") + '>🔓 Ochish (' + fmtVex(UNLOCK_VEX) + ' VEX)</button>' +
+      (have < UNLOCK_VEX ? '<p class="hint">Yana ' + fmtVex(UNLOCK_VEX - have) + ' VEX kerak. VEX Mafia g\'alabalari va promokodlar orqali olinadi.</p>' : "") +
+      '</div>';
+  }
+
+  function view() {
+    if (!isOn()) return lockView();
+    load();
+    const msgs = hist.length
+      ? hist.map((m) => '<div class="ai-msg' + (m.r === "user" ? " me" : "") + '"><b>' + (m.r === "user" ? "Siz" : "AI") + ':</b> ' + esc(m.t) + '</div>').join("")
+      : '<div class="mut">Salom! Savolingizni yozing yoki pastdagi tayyor savollardan birini tanlang.</div>';
+    const chips = CHIPS.map((c, i) => '<button class="btn ai-chip" data-act="ai:hint:' + i + '">' + esc(c) + '</button>').join("");
+    return '<section class="hero-home"><div class="eyebrow">Verox Games</div><h2>🤖 AI suhbatchi</h2>' +
+      '<p>Yozma savol-javob: o\'yinlarni tushuntiradi va o\'rgatadi.</p></section>' +
+      '<div class="panel"><div class="ai-msgs" id="aiMsgs">' + msgs + (busy ? '<div class="mut">Yozmoqda...</div>' : "") + '</div>' +
+      (lastErr ? '<div class="err">' + esc(lastErr) + '</div>' : "") +
+      '<div class="ai-chips">' + chips + '</div>' +
+      '<div class="imp-join"><input class="input" data-draft="aiChat" maxlength="500" placeholder="Savolingizni yozing..." value="' + esc(ui.draft.aiChat || "") + '">' +
+      '<button class="btn" data-act="ai:send"' + (busy ? " disabled" : "") + '>➤</button></div>' +
+      '<button class="btn imp-ghost" data-act="ai:clear" style="margin-top:8px">🗑 Suhbatni tozalash</button></div>';
+  }
+
+  function unlock() {
+    if (isOn()) return;
+    if (!AI_ENDPOINT) return toast("AI serveri hali ulanmagan", "bad");
+    if (S.vex.money < UNLOCK_VEX) return toast("❌ " + fmtVex(UNLOCK_VEX) + " VEX kerak", "bad");
+    S.vex.money -= UNLOCK_VEX;
+    S.ai = { unlocked: true, at: Date.now() };
+    saveState();
+    toast("🤖 AI suhbatchi ochildi!", "good");
+    render();
+  }
+
+  async function send(raw) {
+    if (!isOn() || busy) return;
+    const text = String(raw || "").trim().slice(0, 500);
+    if (!text) return;
+    if (!AI_ENDPOINT) { lastErr = "AI serveri sozlanmagan"; return render(); }
+    load();
+    hist.push({ r: "user", t: text });
+    ui.draft.aiChat = "";
+    busy = true; lastErr = ""; save(); render(); scrollEnd();
+    try {
+      const messages = hist.slice(-SEND_TURNS).map((m) => ({ role: m.r, content: m.t }));
+      const r = await fetchT(AI_ENDPOINT, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages, lang: LANG }), timeout: 30000,
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.reply) throw new Error(d.error || ("HTTP " + r.status));
+      hist.push({ r: "assistant", t: String(d.reply).slice(0, 4000) });
+    } catch (e) {
+      const m = String((e && e.message) || "");
+      lastErr = e && e.name === "AbortError" ? "Javob kechikdi. Qayta urinib ko'ring." : (/^Juda ko/.test(m) ? m : "AI javob bermadi. Keyinroq urinib ko'ring.");
+    } finally {
+      busy = false; save(); render(); scrollEnd();
+    }
+  }
+
+  function act(a, b) {
+    switch (a) {
+      case "unlock": unlock(); break;
+      case "send": send(ui.draft.aiChat); break;
+      case "hint": { const c = CHIPS[+b]; if (c) send(c); break; }
+      case "clear": load(); hist = []; lastErr = ""; save(); render(); break;
+      default: break;
+    }
+  }
+
+  function enter() { load(); }
+
+  return { view, act, enter };
+})();
+
 </script>
 </body>
 </html>
