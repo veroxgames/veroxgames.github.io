@@ -552,6 +552,12 @@ button.bs-c:hover{background:rgba(56,140,190,.42)}
 .mf-sum-row.mafia .mf-sum-info small{color:#fca5a5}
 .mf-sum-stat{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 .mf-sum-stat span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px}
+/* Kirpich buzish (2D arkada) — pullik o'yin */
+.brk-wrap{display:flex;justify-content:center;margin:8px 0}
+.brk-cv{display:block;width:min(84vw,290px);height:auto;aspect-ratio:9/16;border-radius:16px;background:#0b1224;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);touch-action:none}
+.brk-lock{text-align:center}
+.brk-lock-ico{font-size:40px}
+.brk-price{font-size:26px;font-weight:800;margin:8px 0}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -2706,7 +2712,8 @@ function viewPlay() {
     card("g-chess", "♟️", "Shaxmat", "Bot bilan yoki onlayn raqib bilan. Raqib topilganda o'yin avtomatik boshlanadi.", "go:chess", "🆓 Bepul o'yin") +
     card("g-checkers", "🏁", "Shashka", "Majburiy urish va dama bilan klassik shashka. Bot yoki onlayn raqib bilan.", "go:checkers", "🆓 Bepul o'yin") +
     card("g-battle", "🚢", "Dengiz jangi", "Flotingizni joylang va raqib kemalarini cho'ksin. Bot yoki onlayn raqib bilan.", "go:battle", "🆓 Bepul o'yin") +
-    card("g-imp", "🏰", "Mini imperiya", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn xonada.", "go:imp", "🆓 Bepul o'yin");
+    card("g-imp", "🏰", "Mini imperiya", "Navbatli strategiya: bot bilan yoki do'stlaringiz bilan onlayn xonada.", "go:imp", "🆓 Bepul o'yin") +
+    card("g-brick", "🧱", "Kirpich buzish", "2D arkada: to'pni qaytaring, kirpichlarni buzing. 8 ta daraja va kuchaytirgichlar.", "go:brick", brkCardStat());
 }
 
 function viewShop() {
@@ -3955,13 +3962,33 @@ function profileBlock() {
 function refReward(n) { return n >= CFG.REF_BONUS_FROM ? CFG.REF_BONUS : CFG.REF_BASE; }
 
 // Telegram Mini App havolasi: do'st Telegram ichida ochiladi (brauzerda emas).
-// BotFather'dagi bot username va Mini App qisqa nomini shu yerga yozing.
-const TG_BOT_USER = "";   // masalan: "veroxgames_bot" (@ belgisiz)
-const TG_APP_NAME = "";   // BotFather → Mini App → qisqa nom
+// Bot username va Mini App qisqa nomi Firebase'dagi /config/tg ({"bot":"...","app":"..."}) dan olinadi:
+// egasi shu yerni o'zgartirsa, saytni qayta joylash shart emas. Bu o'zgaruvchilar faqat loadTgCfg() da yoziladi.
+let TG_BOT_USER = "";   // masalan: "veroxgames_bot" (@ belgisiz)
+let TG_APP_NAME = "";   // BotFather → Mini App → qisqa nom
+const TG_NAME_OK = /^[A-Za-z0-9_]{3,64}$/;
+
+// Bot/Mini App nomini o'qiydi. Qiymat o'zgargan bo'lsa true qaytaradi (ekranni yangilash uchun).
+async function loadTgCfg() {
+  if (!FIREBASE_URL) return false;
+  try {
+    const r = await fetchT(fbUrl("/config/tg.json"));
+    if (!r.ok) return false;
+    const d = (await r.json()) || {};
+    const bot = String(d.bot || "").replace(/^@/, "").trim();
+    const app = String(d.app || "").trim();
+    const nb = TG_NAME_OK.test(bot) ? bot : "";
+    const na = TG_NAME_OK.test(app) ? app : "";
+    const changed = nb !== TG_BOT_USER || na !== TG_APP_NAME;
+    TG_BOT_USER = nb; TG_APP_NAME = na;
+    return changed;
+  } catch (e) { return false; }
+}
 
 function refLink(game, login) {
   if (!TG_BOT_USER || !TG_APP_NAME) return "";
-  return `https://t.me/${TG_BOT_USER}/${TG_APP_NAME}?startapp=ref_${game}_${encodeURIComponent(login)}`;
+  if (!/^(cafe|club)$/.test(game) || !/^[a-z0-9_]{3,20}$/.test(login)) return "";
+  return `https://t.me/${TG_BOT_USER}/${TG_APP_NAME}?startapp=ref_${game}_${login}`;
 }
 
 function isTyping() { return !!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)); }
@@ -3990,23 +4017,31 @@ function savedRef() {
 // Yangi ro'yxatdan o'tgan o'yinchi taklifini serverga yuboradi. Tarmoq uzilsa, keyinroq qayta yuboriladi.
 async function submitReferral(login, uid) {
   const r = savedRef();
-  try { localStorage.removeItem(REF_LINK_KEY); } catch (e) { /* ignore */ }
-  if (!r || !LOGIN_OK.test(r.ref) || r.ref === login) return;  // o'zini o'zi taklif qilib bo'lmaydi
+  if (!r || !/^(cafe|club)$/.test(r.game) || !LOGIN_OK.test(r.ref) || r.ref === login) {  // o'zini o'zi taklif qilib bo'lmaydi
+    try { localStorage.removeItem(REF_LINK_KEY); } catch (e) { /* ignore */ }
+    return;
+  }
   try {
+    // Avval taklif saqlanadi, keyin havola o'chiriladi: tarmoq uzilsa ham taklif yo'qolmaydi
     localStorage.setItem(REF_CLAIM_KEY, JSON.stringify({ login, claim: { game: r.game, ref: r.ref, uid, at: Date.now(), dev: getDeviceId(), tg: TG_UID } }));
-  } catch (e) { /* ignore */ }
+    localStorage.removeItem(REF_LINK_KEY);
+  } catch (e) { /* xotira yopiq */ }
   await flushRefClaim();
 }
 
+// Taklifni serverga yuboradi. Tarmoq xatosi (yoki 401/429) bo'lsa keyinroq qayta uriniladi;
+// boshqa 4xx (qoida rad etdi) bo'lsa, qayta urinish befoyda — taklif tashlab yuboriladi.
 async function flushRefClaim() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(REF_CLAIM_KEY) || "null"); } catch (e) { p = null; }
   if (!p || !FIREBASE_URL) return;
+  if (!LOGIN_OK.test(p.login || "")) { try { localStorage.removeItem(REF_CLAIM_KEY); } catch (e) { /* ignore */ } return; }
   try {
     await fbEnsure();
     const r = await fetchT(fbUrl("/ref_claims/" + p.login + ".json"), { method: "PUT", body: JSON.stringify(p.claim) });
-    if (r.ok) localStorage.removeItem(REF_CLAIM_KEY);
-  } catch (e) { /* keyingi urinishda qayta yuboriladi */ }
+    const transient = r.status === 401 || r.status === 408 || r.status === 429 || r.status >= 500;
+    if (r.ok || !transient) localStorage.removeItem(REF_CLAIM_KEY);
+  } catch (e) { /* tarmoq: keyingi urinishda qayta yuboriladi */ }
 }
 
 // Serverdagi taklif natijasini o'qiydi va yangi mukofotlarni balansga qo'shadi
@@ -4088,11 +4123,14 @@ function referralBlock(acc) {
   const card = (g, title, paid) => {
     const s = mine ? mine[g] : { count: 0, pending: 0 };
     const got = paid || 0;
+    const link = refLink(g, acc.login);
     return `<div class="mt"><b>${title}</b></div>
       ${kvHtml([["Taklif qilganlar", s.count], ["Keyingi mukofot", fmt(refReward(s.count + 1))],
         ["Olingan jami", fmt(got)], ["Kutilmoqda", fmt(Math.max(0, s.pending - got))]])}
-      <div class="field mt">${btn("🔗 Havolani nusxalash", "ref:copy:" + g, { cls: g === "cafe" ? "btn-gold" : "btn-teal", block: true })}</div>
-      <input class="input mt" readonly value="${esc(refLink(g, acc.login))}" onclick="this.select()" />`;
+      ${link
+        ? `<div class="field mt">${btn("🔗 Havolani nusxalash", "ref:copy:" + g, { cls: g === "cafe" ? "btn-gold" : "btn-teal", block: true })}</div>
+           <input class="input mt" readonly value="${esc(link)}" onclick="this.select()" />`
+        : `<p class="hint mt">🔗 Taklif havolasi hozircha sozlanmagan. Keyinroq urinib ko'ring.</p>`}`;
   };
   return `<h3 class="mt"><i class="ic">🤝</i> Do'stlarni taklif qilish</h3>
     <p class="hint">Havola orqali ro'yxatdan o'tgan har bir yangi o'yinchi uchun mukofot: 1–${CFG.REF_BONUS_FROM - 1} ta taklif ${fmt(CFG.REF_BASE)}, ${CFG.REF_BONUS_FROM}-taklifdan boshlab ${fmt(CFG.REF_BONUS)} har biri. Mukofot o'sha o'yin balansiga tushadi.</p>
@@ -4356,7 +4394,7 @@ function syncStart() {
   if (!syncOn()) { sy.ready = true; return; }
   syncPull();
   syncLive();
-  setInterval(() => { if (!document.hidden) { syncLive(); syncPull(); loadSiteRepl().then((c) => { if (c) render(); }); refreshReferrals(); flushRefClaim(); refreshBan(); } }, SYNC_POLL_MS);
+  setInterval(() => { if (!document.hidden) { syncLive(); syncPull(); loadSiteRepl().then((c) => { if (c) render(); }); loadTgCfg().then((c) => { if (c && !ui.modalOpen && !isTyping()) render(); }); refreshReferrals(); flushRefClaim(); refreshBan(); } }, SYNC_POLL_MS);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { if (sy.dirty) syncPushNow(true); }
     else { syncLive(); syncPull(); }
@@ -4922,6 +4960,7 @@ function currentResult() {
     if (ui.screen === "battle") return BS.result();
     if (ui.screen === "imp") return IMP.result();
     if (ui.screen === "mf") return mfResultInfo();
+    if (ui.screen === "gm") return GM.result();
   } catch (e) { /* natija oynasi o'yinni to'xtatmasin */ }
   return null;
 }
@@ -4966,6 +5005,7 @@ function render() {
   else if (ui.screen === "battle") html = BS.view();
   else if (ui.screen === "mf") html = viewMafia();
   else if (ui.screen === "imp") html = IMP.view();
+  else if (ui.screen === "brick") html = BRK.view();
   else html = viewHelp();
   if (isBanned()) html = viewBanned();
   html = LIVE.banner() + html;
@@ -5079,7 +5119,7 @@ function handleAct(act) {
     return;
   }
   switch (verb) {
-    case "go": if (a === "owner" && !isOwner()) break; ui.screen = a; ui.err = null; if (a === "acc") refreshReferrals(); if (a === "lb") fetchLB(); if (a === "mf") mfEnter(); if (a === "imp") IMP.enter(); if (a === "social" || a === "friends") { if (!ui.socTab) ui.socTab = "friends"; if (ui.socTab === "friends") FR.enter(); if (ui.socTab === "ref") refreshReferrals(); } if (a === "chess" || a === "checkers") GM.open(a); if (a === "battle") BS.open(); if (HOWTO.has(a)) HOWTO.show(a); break;
+    case "go": if (a === "owner" && !isOwner()) break; ui.screen = a; ui.err = null; if (a === "acc") refreshReferrals(); if (a === "lb") fetchLB(); if (a === "mf") mfEnter(); if (a === "imp") IMP.enter(); if (a === "social" || a === "friends") { if (!ui.socTab) ui.socTab = "friends"; if (ui.socTab === "friends") FR.enter(); if (ui.socTab === "ref") refreshReferrals(); } if (a === "chess" || a === "checkers") GM.open(a); if (a === "battle") BS.open(); if (a === "brick") BRK.open(); else if (HOWTO.has(a)) HOWTO.show(a); break;
     case "owner": ownerAct(a, b); break;
     case "reg": if (a === "reset") resetAccount(); else doRegister(); break;
     case "signin": doSignIn(); break;
@@ -5105,6 +5145,7 @@ function handleAct(act) {
     case "dish": buyDish(a); break;
     case "soc": ui.socTab = a; if (a === "friends") FR.enter(); if (a === "ref") refreshReferrals(); render(); break;
     case "fr": FR.act(a, b); break;
+    case "brk": BRK.act(a, b); break;
     case "gm": GM.act(a, b); break;
     case "bs": BS.act(a, b); break;
     case "live": LIVE.act(parts[1], parts[2], parts[3]); break;
@@ -5244,6 +5285,7 @@ function boot() {
   flushRefClaim();
   refreshReferrals();
   loadSiteRepl().then((c) => { if (c) render(); });
+  loadTgCfg().then((c) => { if (c) render(); });
   ui.rk = readyKey();
   if (!loadAccount()) ui.screen = "acc";  // hisob hali yo'q: avval ro'yxatdan o'tish
   if (TG) {
@@ -5552,7 +5594,7 @@ setTimeout(() => {
   try { const s = JSON.parse(localStorage.getItem(MF_KEY) || "null"); if (s && s.code) { MF.code = s.code; mfStartPoll(); mfRefresh(true); } } catch (e) { /* ignore */ }
 }, 2500);
 
-const NAV_OF = { cafe: "play", club: "play", mf: "play", imp: "play", friends: "social", social: "social", gm: "play", battle: "play", help: "acc", owner: "acc" };
+const NAV_OF = { cafe: "play", club: "play", mf: "play", imp: "play", friends: "social", social: "social", gm: "play", battle: "play", brick: "play", help: "acc", owner: "acc" };
 /* ===================== VEX TOKEN, O'YNASH HUBI, DO'KON, ROLLAR ===================== */
 // VEX — saytdagi o'yin tokeni. Manbalari: promokod va onlayn Mafia o'yinidagi natija. Narxlar shunga qarab belgilangan.
 const VEX_ITEMS = [
@@ -6379,7 +6421,7 @@ const GM = (() => {
 
   function finish(win, why) {
     if (G.over) return;
-    G.over = true; G.result = { win, why };
+    G.over = true; G.result = { win, why }; G.overAt = Date.now();
     if (G.mode === "online" && win === G.side) rewardWin();
   }
 
@@ -6546,6 +6588,26 @@ const GM = (() => {
     }
     return G.mode === "online" ? "⏳ Raqib yurishini kutyapti..." : "🤖 Bot o'ylayapti...";
   }
+  // Natija oynasi uchun ma'lumot (o'yin tugaganda)
+  function result() {
+    if (!G || !G.over || !G.result) return null;
+    const won = G.result.win === null || G.result.win === undefined ? null : G.result.win === G.side;
+    const opp = G.side === "w" ? "b" : "w";
+    let taken;
+    if (G.game === "chess") {
+      const INIT = { Q: 1, R: 2, B: 2, N: 2, P: 8 };
+      taken = Object.keys(INIT).reduce((n, k) => n + (INIT[k] - G.st.b.filter((p) => p === opp + k).length), 0);
+    } else {
+      taken = 12 - G.st.b.filter((p) => p && p.toLowerCase() === opp).length;
+    }
+    const stats = `<div class="gres-stats"><div><b>${G.hist.length}</b>yurish</div><div><b>${taken}</b>olingan dona</div></div>`;
+    const sub = whyTxt(G.result.why).replace(/^ · /, "") || (won === null ? "Hech kim yutmadi." : "");
+    const again = G.mode === "online"
+      ? btn("🔁 Yana o'ynash", "gm:again", { cls: "btn-gold", block: true })
+      : btn("🔁 Yana o'ynash", "gm:new", { cls: "btn-gold", block: true });
+    return { key: "gm" + (G.overAt || 0), won, title: won === true ? "🏆 Yutdingiz!" : won === false ? "😔 Yutqazdingiz" : "🤝 Durang", sub, stats, again };
+  }
+
   function whyTxt(why) {
     if (!why) return "";
     const t = (G.game === "checkers" && WHY_CHECKERS[why]) || WHY[why];
@@ -6852,10 +6914,360 @@ const GM = (() => {
     if (a === "leave") return leave();
   }
 
-  return { open, view, act, inviteFriend, acceptInvite, rewardWin };
+  return { open, view, act, inviteFriend, acceptInvite, rewardWin, result };
 })();
 
 
+
+/* ===================== KIRPICH BUZISH (2D arkada) — pullik o'yin: 5000 VEX bilan ochiladi ===================== */
+function brkOwned() { return vexInv("brick") > 0; }
+function brkCardStat() { return brkOwned() ? "✅ Ochilgan" : "🔒 5000 VEX"; }
+
+const BRK = (() => {
+  const PRICE = 5000;
+  const CW = 360, CH = 640;                          // mantiqiy o'lcham (9:16)
+  const COLS = 8, BW = 38, BH = 20, GAP = 4, TOP = 96, LEFT = 12;
+  const PY = CH - 52, PH = 12, PW = 84, PW_WIDE = 130;
+  const KEY_BEST = "brick-best-v1";
+  // 0 — bo'sh, 1..3 — kirpich mustahkamligi
+  const LAYOUTS = [
+    ["11111111", "11111111", "11111111", "11111111"],
+    ["12121212", "21212121", "12121212", "21212121"],
+    ["00011000", "00122100", "01233210", "12333321", "11111111"],
+    ["11111111", "13333331", "13022031", "13333331", "11111111"],
+    ["10010010", "01001001", "10010010", "01001001", "10010010"],
+    ["23232323", "32323232", "23232323", "32323232"],
+    ["01100110", "11211211", "12222221", "01222210", "00122100", "00012000"],
+    ["11011011", "11011011", "22022022", "33033033", "22022022"],
+  ];
+  const COLORS = { 1: ["#38bdf8", "#0369a1"], 2: ["#a78bfa", "#5b21b6"], 3: ["#f472b6", "#9d174d"] };
+  const PU_CHANCE = 0.12;
+
+  let B = null;                                       // joriy o'yin holati
+  let best = 0;
+  try { best = Number(localStorage.getItem(NS + KEY_BEST)) || 0; } catch (e) { best = 0; }
+  let loopOn = false, lastT = 0, cv = null, keyL = false, keyR = false;
+  let actx = null;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function beep(f, d = 0.05, type = "square", vol = 0.035) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.value = vol;
+      o.connect(g); g.connect(actx.destination);
+      o.start(); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d); o.stop(actx.currentTime + d);
+    } catch (e) { /* ovoz ishlamasa o'yin davom etadi */ }
+  }
+  const speed = (lvl) => 5.2 + 0.3 * Math.min(lvl - 1, 12);
+  const paddleW = (r = B) => (r.wideT > 0 ? PW_WIDE : PW);
+
+  // ---------- Holat ----------
+  function newRun() {
+    const r = { lvl: 1, score: 0, lives: 3, bricks: [], balls: [], px: CW / 2 - PW / 2, wideT: 0, pups: [], parts: [], texts: [], shake: 0, state: "ready", clearT: 0 };
+    r.balls = [stuckBall(r)];
+    buildLevel(r);
+    return r;
+  }
+  function stuckBall(r) {
+    return { x: r.px + PW / 2, y: PY - 8, vx: 0, vy: 0, r: 6, stuck: true };
+  }
+  function buildLevel(r) {
+    const lay = LAYOUTS[(r.lvl - 1) % LAYOUTS.length];
+    r.bricks = [];
+    lay.forEach((row, ri) => {
+      for (let c = 0; c < COLS; c++) {
+        const hp = Number(row[c]) || 0;
+        if (!hp) continue;
+        r.bricks.push({ x: LEFT + c * (BW + GAP), y: TOP + ri * (BH + GAP), w: BW, h: BH, hp, max: hp });
+      }
+    });
+  }
+  function launch(r) {
+    const b = r.balls.find((x) => x.stuck);
+    if (!b) return;
+    const sp = speed(r.lvl), ang = rand(-0.5, 0.5);
+    b.stuck = false; b.vx = sp * Math.sin(ang); b.vy = -sp * Math.cos(ang);
+    r.state = "play";
+  }
+  function loseLife(r) {
+    r.lives--; r.shake = 12; beep(180, 0.25, "sawtooth", 0.05);
+    if (r.lives <= 0) {
+      r.state = "over";
+      if (r.score > best) { best = r.score; try { localStorage.setItem(NS + KEY_BEST, String(best)); } catch (e) { /* xotira yopiq */ } }
+      return;
+    }
+    r.state = "ready"; r.balls = [stuckBall(r)]; r.pups = []; r.wideT = 0;
+  }
+
+  // ---------- Fizika ----------
+  function addParts(r, x, y, color, n) {
+    for (let i = 0; i < n; i++) r.parts.push({ x, y, vx: rand(-2.2, 2.2), vy: rand(-2.6, 0.6), life: rand(18, 34), color });
+  }
+  function addText(r, x, y, text, color) { r.texts.push({ x, y, text, life: 40, color }); }
+  function collidePaddle(r, b) {
+    const w = paddleW(r), left = r.px;
+    if (b.vy <= 0 || b.y + b.r < PY || b.y + b.r > PY + PH + 10) return false;
+    if (b.x < left - b.r || b.x > left + w + b.r) return false;
+    const rel = clamp((b.x - (left + w / 2)) / (w / 2), -1, 1);
+    const sp = Math.hypot(b.vx, b.vy) || speed(r.lvl);
+    let ang = rel * 1.05 + rand(-0.06, 0.06);
+    ang = clamp(ang, -1.2, 1.2);
+    b.vx = sp * Math.sin(ang); b.vy = -Math.abs(sp * Math.cos(ang));
+    if (Math.abs(b.vx) < 0.8) b.vx = (b.vx < 0 || (b.vx === 0 && Math.random() < 0.5) ? -0.8 : 0.8);
+    b.y = PY - b.r;
+    beep(440 + rel * 120, 0.04);
+    return true;
+  }
+  function collideBrick(r, b) {
+    for (let i = 0; i < r.bricks.length; i++) {
+      const k = r.bricks[i];
+      const nx = clamp(b.x, k.x, k.x + k.w), ny = clamp(b.y, k.y, k.y + k.h);
+      const dx = b.x - nx, dy = b.y - ny;
+      if (dx * dx + dy * dy > b.r * b.r) continue;
+      // Qaysi tomondan urilganini aniqlaymiz: kichik kirish chuqurligi bo'yicha
+      const ox = Math.min(b.x + b.r - k.x, k.x + k.w - (b.x - b.r));
+      const oy = Math.min(b.y + b.r - k.y, k.y + k.h - (b.y - b.r));
+      if (ox < oy) { b.vx = -b.vx; b.x += b.vx > 0 ? ox : -ox; }
+      else { b.vy = -b.vy; b.y += b.vy > 0 ? oy : -oy; }
+      k.hp--;
+      r.score += 10 + (r.lvl - 1) * 2;
+      if (k.hp <= 0) {
+        r.bricks.splice(i, 1);
+        r.score += 20;
+        addParts(r, k.x + k.w / 2, k.y + k.h / 2, COLORS[k.max][0], 14);
+        addText(r, k.x + k.w / 2, k.y + k.h / 2, "+" + (10 + (r.lvl - 1) * 2 + 20), "#fde68a");
+        r.shake = Math.max(r.shake, 3);
+        if (Math.random() < PU_CHANCE) r.pups.push({ x: k.x + k.w / 2, y: k.y + k.h / 2, t: Math.random() < 0.5 ? "W" : "M" });
+        beep(660 + k.max * 80, 0.06, "triangle");
+      } else {
+        addParts(r, b.x, b.y, COLORS[k.max][0], 4);
+        k.max = Math.max(k.max, k.hp);
+        beep(330, 0.03, "triangle", 0.025);
+      }
+      return true;
+    }
+    return false;
+  }
+  function stepBall(r, b, dt) {
+    const sp = Math.hypot(b.vx, b.vy);
+    const steps = Math.max(1, Math.ceil((sp * dt) / 4));
+    const k = dt / steps;
+    for (let s = 0; s < steps; s++) {
+      b.x += b.vx * k; b.y += b.vy * k;
+      if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx); }
+      if (b.x + b.r > CW) { b.x = CW - b.r; b.vx = -Math.abs(b.vx); }
+      if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy); }
+      collidePaddle(r, b);
+      collideBrick(r, b);
+    }
+  }
+  function applyPickup(r, p) {
+    if (p.t === "W") { r.wideT = 600; addText(r, CW / 2, PY - 30, "↔ Keng", "#86efac"); }
+    else {
+      const extra = [];
+      for (const b of r.balls) {
+        if (b.stuck || r.balls.length + extra.length >= 6) continue;
+        extra.push({ ...b, vx: -b.vx * 0.9 + 0.8, vy: b.vy });
+        extra.push({ ...b, vx: b.vx * 0.9 - 0.8, vy: b.vy });
+      }
+      r.balls.push(...extra.slice(0, 6 - r.balls.length));
+      addText(r, CW / 2, PY - 30, "⚽ Ko'p to'p", "#fde68a");
+    }
+    beep(880, 0.08, "triangle");
+  }
+  function update(r, dt) {
+    if (r.state === "cleared") {
+      r.clearT -= dt;
+      if (r.clearT <= 0) { r.lvl++; buildLevel(r); r.state = "ready"; r.balls = [stuckBall(r)]; r.pups = []; r.wideT = 0; }
+    }
+    if (keyL) r.px -= 7 * dt;
+    if (keyR) r.px += 7 * dt;
+    r.px = clamp(r.px, 0, CW - paddleW(r));
+    if (r.wideT > 0) r.wideT -= dt;
+    for (const b of r.balls) if (b.stuck) { b.x = r.px + PW / 2; b.y = PY - 8; }
+    if (r.state === "play") {
+      for (const b of r.balls) if (!b.stuck) stepBall(r, b, dt);
+      r.balls = r.balls.filter((b) => b.y - b.r <= CH);
+      if (!r.balls.length) return loseLife(r);
+      if (!r.bricks.length) { r.state = "cleared"; r.clearT = 90; addText(r, CW / 2, CH / 2, "Daraja o'tildi!", "#86efac"); }
+    }
+    for (let i = r.pups.length - 1; i >= 0; i--) {
+      const p = r.pups[i];
+      p.y += 2.2 * dt;
+      const w = paddleW(r);
+      if (p.y >= PY - 6 && p.y <= PY + PH && p.x >= r.px && p.x <= r.px + w) { applyPickup(r, p); r.pups.splice(i, 1); }
+      else if (p.y > CH) r.pups.splice(i, 1);
+    }
+    for (const p of r.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 0.12 * dt; p.life -= dt; }
+    r.parts = r.parts.filter((p) => p.life > 0);
+    for (const t of r.texts) { t.y -= 0.7 * dt; t.life -= dt; }
+    r.texts = r.texts.filter((t) => t.life > 0);
+    r.shake *= Math.pow(0.88, dt);
+    if (r.shake < 0.3) r.shake = 0;
+  }
+
+  // ---------- Chizish ----------
+  function draw(ctx, r) {
+    ctx.save();
+    if (r.shake > 0.5) ctx.translate(rand(-r.shake, r.shake), rand(-r.shake, r.shake));
+    const bg = ctx.createLinearGradient(0, 0, 0, CH);
+    bg.addColorStop(0, "#0b1224"); bg.addColorStop(1, "#1e1b4b");
+    ctx.fillStyle = bg; ctx.fillRect(-20, -20, CW + 40, CH + 40);
+    for (const k of r.bricks) {
+      const [c1, c2] = COLORS[k.max];
+      const g = ctx.createLinearGradient(0, k.y, 0, k.y + k.h);
+      g.addColorStop(0, c1); g.addColorStop(1, c2);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(k.x, k.y, k.w, k.h, 5) : ctx.rect(k.x, k.y, k.w, k.h); ctx.fill();
+      if (k.hp < k.max) { ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(k.x + 3, k.y + k.h - 5, k.w - 6, 2); }
+      ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "bold 11px system-ui";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(k.hp), k.x + k.w / 2, k.y + k.h / 2 + 1);
+    }
+    const w = paddleW(r);
+    const pg = ctx.createLinearGradient(r.px, 0, r.px + w, 0);
+    pg.addColorStop(0, "#fde68a"); pg.addColorStop(1, "#f59e0b");
+    ctx.fillStyle = pg;
+    ctx.shadowColor = "rgba(245,158,11,.7)"; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(r.px, PY, w, PH, 6) : ctx.rect(r.px, PY, w, PH); ctx.fill();
+    ctx.shadowBlur = 0;
+    for (const b of r.balls) {
+      ctx.fillStyle = "#ffffff"; ctx.shadowColor = "rgba(255,255,255,.9)"; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    for (const p of r.pups) {
+      ctx.fillStyle = p.t === "W" ? "#22c55e" : "#f97316";
+      ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 11px system-ui"; ctx.fillText(p.t, p.x, p.y + 1);
+    }
+    for (const p of r.parts) {
+      ctx.globalAlpha = Math.max(0, p.life / 34); ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+    }
+    ctx.globalAlpha = 1;
+    ctx.textAlign = "center";
+    for (const t of r.texts) {
+      ctx.globalAlpha = Math.min(1, t.life / 20);
+      ctx.fillStyle = t.color; ctx.font = "bold 16px system-ui"; ctx.fillText(t.text, t.x, t.y);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+    // HUD (silkinmaydi)
+    ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#f8fafc"; ctx.font = "bold 16px system-ui";
+    ctx.textAlign = "left"; ctx.fillText("⭐ " + r.score, 12, 28);
+    ctx.textAlign = "center"; ctx.fillText("Daraja " + r.lvl, CW / 2, 28);
+    ctx.textAlign = "right"; ctx.fillText("❤️".repeat(Math.max(0, r.lives)), CW - 12, 28);
+    ctx.font = "12px system-ui"; ctx.fillStyle = "#94a3b8"; ctx.textAlign = "left";
+    ctx.fillText("Rekord: " + Math.max(best, r.score), 12, 46);
+    ctx.textAlign = "center"; ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 18px system-ui";
+    if (r.state === "ready") ctx.fillText("👆 Bosing — to'pni uchirish", CW / 2, CH / 2 + 40);
+    if (r.state === "over") {
+      ctx.fillStyle = "rgba(2,6,23,.6)"; ctx.fillRect(0, CH / 2 - 70, CW, 130);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "bold 24px system-ui"; ctx.fillText("O'yin tugadi", CW / 2, CH / 2 - 30);
+      ctx.font = "bold 16px system-ui"; ctx.fillText("Ball: " + r.score, CW / 2, CH / 2 + 2);
+      ctx.font = "13px system-ui"; ctx.fillStyle = "#94a3b8"; ctx.fillText("Qayta boshlash uchun tugmani bosing", CW / 2, CH / 2 + 30);
+    }
+  }
+
+  // ---------- Kirish va sikl ----------
+  function toCanvasX(e, el) { const rc = el.getBoundingClientRect(); return (e.clientX - rc.left) * (CW / rc.width); }
+  function attach(el) {
+    cv = el;
+    el.style.touchAction = "none";
+    el.onpointermove = (e) => { if (B) B.px = clamp(toCanvasX(e, el) - paddleW() / 2, 0, CW - paddleW()); };
+    el.onpointerdown = (e) => {
+      if (!B) return;
+      B.px = clamp(toCanvasX(e, el) - paddleW() / 2, 0, CW - paddleW());
+      act("launch");
+    };
+  }
+  function frame(t) {
+    const el = document.getElementById("brk-cv");
+    if (!el || !B || ui.screen !== "brick") { loopOn = false; lastT = 0; return; }
+    if (el !== cv) attach(el);
+    const dt = lastT ? Math.min(2.5, (t - lastT) / 16.667) : 1;
+    lastT = t;
+    update(B, dt);
+    const ctx = el.getContext("2d");
+    if (ctx) draw(ctx, B);
+    requestAnimationFrame(frame);
+  }
+  function ensureLoop() { if (!loopOn) { loopOn = true; lastT = 0; requestAnimationFrame(frame); } }
+
+  // ---------- Sotib olish ----------
+  function buy() {
+    if (brkOwned()) return render();
+    if (S.vex.money < PRICE) return toast(`❌ VEX yetarli emas. Kerak: ${fmtVex(PRICE)} VEX`, "bad");
+    S.vex.money -= PRICE;
+    S.vex.inv = S.vex.inv || {};
+    S.vex.inv.brick = 1;
+    saveState();
+    toast("✅ Kirpich buzish ochildi!", "good");
+    HOWTO.show("brick");
+    if (!B) B = newRun();
+    render();
+    ensureLoop();
+  }
+
+  // ---------- Ko'rinish ----------
+  function lockView() {
+    const can = S.vex.money >= PRICE;
+    return `<section class="hero-home"><div class="eyebrow">Verox Games · Pullik o'yin</div><h2>🧱 Kirpich buzish</h2>
+        <p>2D arkada: to'pni paddle bilan qaytaring, kirpichlarni buzing, kuchaytirgichlarni yig'ing.</p></section>
+      <section class="panel brk-lock"><div class="brk-lock-ico">🔒</div>
+        <h3>Kirpich buzishni ochish</h3>
+        <p class="hint">Bir martalik to'lov. Ochilgandan keyin 8 xil daraja va cheksiz o'yin.</p>
+        <div class="brk-price">🪙 ${fmtVex(PRICE)} VEX</div>
+        <p class="hint">Sizda: 🪙 ${fmtVex(S.vex.money)} VEX</p>
+        ${btn(can ? "🔓 Ochish — " + fmtVex(PRICE) + " VEX" : "🔒 VEX yetarli emas", "brk:buy", { cls: "btn-gold", block: true, dis: !can })}
+        ${can ? "" : `<p class="hint">Yana 🪙 ${fmtVex(PRICE - S.vex.money)} VEX kerak.</p>`}
+      </section>
+      <div class="mt">${btn("⬅️ O'yinlar", "brk:leave", { small: true, cls: "btn-ghost" })}</div>`;
+  }
+  function view() {
+    if (!brkOwned()) return lockView();
+    return `<section class="hero-home"><div class="eyebrow">Verox Games · Pullik o'yin</div><h2>🧱 Kirpich buzish</h2>
+        <p>Harakat: ekranni suring yoki sichqoncha. Klaviatura: ← → va Bo'shliq.</p></section>
+      <div class="brk-wrap"><canvas id="brk-cv" class="brk-cv" width="${CW}" height="${CH}"></canvas></div>
+      <div class="gm-tools">${btn("▶️ Boshlash", "brk:launch", { small: true, cls: "btn-gold" })}${btn("🔁 Qayta boshlash", "brk:restart", { small: true, cls: "btn-ghost" })}${btn("⬅️ O'yinlar", "brk:leave", { small: true, cls: "btn-ghost" })}</div>
+      <p class="hint">Kuchaytirgichlar: 🟢 W — paddle kengayadi, 🟠 M — ko'p to'p.</p>`;
+  }
+
+  // ---------- Harakatlar ----------
+  function open() {
+    B = newRun();
+    ui.screen = "brick";
+    if (brkOwned()) HOWTO.show("brick");
+    render();
+    ensureLoop();
+  }
+  function act(a) {
+    if (a === "buy") return buy();
+    if (!B || !brkOwned()) return;
+    if (a === "launch") {
+      if (B.state === "ready") launch(B);
+      else if (B.state === "over") B = newRun();
+      return;
+    }
+    if (a === "restart") { B = newRun(); return; }
+    if (a === "leave") { B = null; ui.screen = "play"; render(); }
+  }
+  // Klaviatura: strelkalar va bo'shliq (faqat o'yin ekranida)
+  window.addEventListener("keydown", (e) => {
+    if (ui.screen !== "brick" || !B) return;
+    if (e.key === "ArrowLeft") { keyL = true; e.preventDefault(); }
+    else if (e.key === "ArrowRight") { keyR = true; e.preventDefault(); }
+    else if (e.key === " ") { act("launch"); e.preventDefault(); }
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft") keyL = false;
+    else if (e.key === "ArrowRight") keyR = false;
+  });
+
+  return { open, view, act, _engine: { newRun, update, launch, LAYOUTS, get state() { return B; }, set state(v) { B = v; } } };
+})();
 
 /* ===================== UMUMIY CHAT (barcha onlayn o'yinlar uchun) ===================== */
 const GCHAT = (() => {
@@ -7226,6 +7638,13 @@ const HOWTO = (() => {
       "Donalar diagonal bo'yicha oldinga yuradi.",
       "Raqib donasini urish majburiy.",
       "Raqibning barcha donalarini tugating yoki u yura olmaydigan qiling.",
+    ] },
+    brick: { t: "🧱 Kirpich buzish", s: [
+      "Paddle bilan to'pni qaytaring. Ekranni suring yoki sichqonchani harakatlantiring.",
+      "Bosing — to'p uchadi. Kirpichlar mustahkamligi 1–3, har urishda raqam kamayadi.",
+      "To'p pastdan o'tib ketsa, bitta hayot yo'qoladi. Hayot tugasa o'yin tugaydi.",
+      "🟢 W — paddle kengayadi. 🟠 M — ko'p to'p. Kirpich buzilganda tushishi mumkin.",
+      "Hamma kirpichlarni buzsangiz, keyingi darajaga o'tasiz. Daraja sari to'p tezlashadi.",
     ] },
     battle: { t: "🚢 Dengiz jangi", s: [
       "Flotni joylang: 1 ta 4 katakli, 2 ta 3 katakli, 3 ta 2 katakli va 4 ta 1 katakli kema.",
